@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { Chip } from "@/design/ui";
 import { db } from "@/lib/db";
+import { visitaUmana } from "@/lib/robot";
 import { fmt } from "@/lib/site";
 import { FAMIGLIE, classificaSorgente, type Famiglia } from "@/modules/directory/sorgenti";
 
@@ -64,6 +65,7 @@ export default async function TrafficoPage({ searchParams }: { searchParams: Sea
   const dentro = {
     createdAt: { gte: da },
     ...(conMie ? {} : { interna: false }),
+    ...visitaUmana,
     ...(ingresso ? { landingPath: ingresso } : {}),
   };
 

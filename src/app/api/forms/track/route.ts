@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { hashIp, recordStepEvent, recordVisit } from "@/modules/leadforms/tracking";
 import { COOKIE_INTERNO } from "@/app/api/interno/route";
+import { eRobot } from "@/lib/robot";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,9 @@ export async function POST(req: Request) {
   }
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
   const interna = (await cookies()).get(COOKIE_INTERNO)?.value === "1";
+  // I robot non lasciano righe: niente visita, niente passi del modulo.
+  const userAgent = req.headers.get("user-agent");
+  if (eRobot(userAgent)) return NextResponse.json({ ok: true, visitId: null });
 
   if (body.type === "visit") {
     const t = body.tracking ?? {};
@@ -43,7 +47,7 @@ export async function POST(req: Request) {
       device: t.device,
       network: t.network,
       ipHash: hashIp(ip),
-      userAgent: req.headers.get("user-agent") ?? undefined,
+      userAgent: userAgent ?? undefined,
     });
     return NextResponse.json({ ok: true, visitId });
   }

@@ -11,6 +11,7 @@
 
 import { createHash, randomBytes } from "node:crypto";
 import { db } from "@/lib/db";
+import { visitaUmana } from "@/lib/robot";
 import { classificaSorgente, type Famiglia } from "@/modules/directory/sorgenti";
 
 // ---------- chiavi ----------
@@ -182,7 +183,7 @@ export async function esegui(nome: string, argomenti: Argomenti = {}): Promise<u
   const giorni = numero(argomenti, "giorni", 30);
   const da = new Date(Date.now() - giorni * 24 * 3600 * 1000);
   const periodo = { createdAt: { gte: da } };
-  const visiteVere = { ...periodo, interna: false };
+  const visiteVere = { ...periodo, interna: false, ...visitaUmana };
   const eventiVeri = { ...periodo, interno: false };
 
   switch (nome) {

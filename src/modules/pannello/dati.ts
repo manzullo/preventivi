@@ -14,6 +14,7 @@ import { esegui } from "@/modules/analisi/motore";
 import { FAMIGLIE, classificaSorgente } from "@/modules/directory/sorgenti";
 import { type Campi, campiDa, provenienza, risposte } from "@/modules/pannello/campi";
 import { campiPagina, paginaDi, titoliPagine } from "@/modules/pannello/pagine";
+import { visitaUmana } from "@/lib/robot";
 
 const VOCI = 50;
 const RIGHE = 50;
@@ -388,7 +389,7 @@ function linee(righe: { giorno: string; gruppo: string }[], giorni: string[], ma
 async function provenienzeNelTempo(): Promise<Analisi> {
   const giorni = ultimiGiorni();
   const visite = await db.visit.findMany({
-    where: { interna: false, createdAt: { gte: inizioPeriodo() } },
+    where: { interna: false, ...visitaUmana, createdAt: { gte: inizioPeriodo() } },
     select: { createdAt: true, referrer: true, utmSource: true, utmMedium: true, gclid: true },
   });
   const nome = new Map(FAMIGLIE.map((f) => [f.chiave as string, f.nome]));
@@ -410,7 +411,7 @@ async function conversioneNelTempo(): Promise<Analisi> {
   const giorni = ultimiGiorni();
   const dal = inizioPeriodo();
   const [visite, lead] = await Promise.all([
-    db.visit.findMany({ where: { interna: false, createdAt: { gte: dal } }, select: { createdAt: true } }),
+    db.visit.findMany({ where: { interna: false, ...visitaUmana, createdAt: { gte: dal } }, select: { createdAt: true } }),
     db.lead.findMany({ where: { createdAt: { gte: dal } }, select: { createdAt: true } }),
   ]);
   const conta = (righe: { createdAt: Date }[]) => {
