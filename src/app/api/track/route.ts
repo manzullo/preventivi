@@ -6,6 +6,7 @@ import { cookies } from "next/headers";
 import type { Prisma } from "@/generated/prisma";
 import { db } from "@/lib/db";
 import { COOKIE_INTERNO } from "@/app/api/interno/route";
+import { eRobot } from "@/lib/robot";
 
 export const dynamic = "force-dynamic";
 const WITH_AGENCY = new Set(["impression", "card_click", "contact_click"]);
@@ -18,6 +19,8 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { events?: Ev[]; sessionId?: string } | null;
   const events = (body?.events ?? []).filter((e) => (WITH_AGENCY.has(e.type) && typeof e.agency === "string") || WITHOUT_AGENCY.has(e.type)).slice(0, 50);
   if (!events.length) return NextResponse.json({ ok: false }, { status: 400 });
+  // Le pagine aperte dai robot non sono pagine viste.
+  if (eRobot(req.headers.get("user-agent"))) return NextResponse.json({ ok: true });
   const slugs = [...new Set(events.map((e) => e.agency).filter((x): x is string => Boolean(x)))];
   const agencies = slugs.length ? await db.agency.findMany({ where: { slug: { in: slugs } }, select: { id: true, slug: true } }) : [];
   const byId = new Map(agencies.map((a) => [a.slug, a.id]));

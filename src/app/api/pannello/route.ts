@@ -13,10 +13,12 @@
 //
 // Solo lettura. Senza la chiave giusta risponde 401 e basta; se la chiave non
 // è impostata nel .env l'indirizzo resta spento. Le visite di chi gestisce il
-// sito sono escluse, come nel resto delle statistiche.
+// sito sono escluse, come nel resto delle statistiche, e così quelle dei robot
+// (lib/robot.ts).
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { ROBOT_SQL } from "@/lib/robot";
 import { analisi, elenchi, paginaDiElenco, richieste as ultimeRichieste } from "@/modules/pannello/dati";
 
 export const dynamic = "force-dynamic";
@@ -65,6 +67,7 @@ export async function GET(req: Request) {
       SELECT to_char(("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS g, count(*)::int AS n
       FROM "Visit"
       WHERE interna = false AND "createdAt" >= ${dal}
+        AND "userAgent" IS NOT NULL AND "userAgent" !~* ${ROBOT_SQL}
       GROUP BY g`,
     db.$queryRaw<{ g: string; n: number }[]>`
       SELECT to_char(("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS g, count(*)::int AS n
