@@ -9,6 +9,8 @@
 // accetta): è quella descrizione che permette a un assistente di scegliere da
 // solo la domanda giusta partendo da una richiesta a parole.
 
+import { percorsoPubblico } from "@/lib/percorso-pubblico";
+import { soloNoto } from "@/modules/leads/etichette";
 import { createHash, randomBytes } from "node:crypto";
 import { db } from "@/lib/db";
 import { visitaUmana } from "@/lib/robot";
@@ -243,7 +245,7 @@ export async function esegui(nome: string, argomenti: Argomenti = {}): Promise<u
       const scelte = filtro ? visite.filter((v) => classificaSorgente(v).famiglia === (filtro as Famiglia)) : visite;
       const conta = new Map<string, number>();
       for (const v of scelte) {
-        const k = v.landingPath ?? "(non registrata)";
+        const k = percorsoPubblico(v.landingPath) ?? "(non registrata)";
         conta.set(k, (conta.get(k) ?? 0) + 1);
       }
       const { conta: leadDi, totale: richiesteTotali, senzaVisita } = await ingressoDelleRichieste(periodo);
@@ -332,7 +334,7 @@ export async function esegui(nome: string, argomenti: Argomenti = {}): Promise<u
             return {
               professionista: a.name,
               citta: a.city?.name ?? null,
-              scheda: `/agenzia/${a.slug}/`,
+              scheda: `/professionista/${a.slug}/`,
               comparsa: v._count,
               aperta: aperture,
               aperture_su_cento: v._count > 0 ? Number(((aperture / v._count) * 100).toFixed(1)) : 0,
@@ -370,11 +372,11 @@ export async function esegui(nome: string, argomenti: Argomenti = {}): Promise<u
           servizio: l.service?.plural ?? null,
           citta: l.city?.name ?? null,
           agenzia_richiesta: l.agency?.name ?? null,
-          budget: l.budget,
-          tempi: l.timing,
+          budget: soloNoto(l.budget),
+          tempi: soloNoto(l.timing),
           stato: l.status,
           venduto_a: l.soldPrice,
-          pagina_di_invio: l.landingPath,
+          pagina_di_invio: percorsoPubblico(l.landingPath),
           da_google_ads: gclidPlausibile(l.gclid),
           identificativo_clic_sospetto: Boolean(l.gclid) && !gclidPlausibile(l.gclid),
           campagna: l.utmSource,
@@ -444,7 +446,8 @@ export async function esegui(nome: string, argomenti: Argomenti = {}): Promise<u
         const suoi = eventi.filter((e) => e.sessionId === v.sessionId);
         const pagine: string[] = [];
         for (const e of suoi) {
-          if (e.path && !pagine.includes(e.path)) pagine.push(e.path);
+          const p = percorsoPubblico(e.path);
+          if (p && !pagine.includes(p)) pagine.push(p);
         }
         // Le pagine viste dopo quella d'ingresso: sono la prova che la pagina
         // di atterraggio ha invogliato a restare invece di far chiudere.
@@ -464,7 +467,7 @@ export async function esegui(nome: string, argomenti: Argomenti = {}): Promise<u
         return {
           quando: v.createdAt.toISOString(),
           sorgente: classificaSorgente(v).nome,
-          pagina_di_ingresso: v.landingPath,
+          pagina_di_ingresso: percorsoPubblico(v.landingPath),
           pagine_aperte: pagine.length,
           poi_ha_visto: pagine.slice(1, 8),
           schede_aperte: schede,

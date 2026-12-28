@@ -8,6 +8,15 @@ import { firma } from "@/lib/crypto";
 import { BASE_URL, SITE_NAME, paths } from "@/lib/site";
 import { sendEmail } from "./email";
 
+/**
+ * Il nome per il saluto. Solo se sembra un nome: il modulo è aperto a tutti, e
+ * un indirizzo web scritto al posto del nome arriverebbe a uno sconosciuto.
+ */
+export function nomeProprio(name: string | null | undefined): string {
+  const primo = name?.trim().split(/\s+/)[0] ?? "";
+  return /^[\p{L}'’-]{1,30}$/u.test(primo) ? primo : "";
+}
+
 /** Link alla pagina della richiesta per il cliente, firmato: niente login. */
 export function linkRichiesta(leadId: string): string {
   return `${BASE_URL}${paths.request(leadId, firma(leadId))}`;
@@ -18,7 +27,7 @@ export async function sendBuyerConfirmation(leadId: string): Promise<boolean> {
   if (!smtp.host || !smtp.from) return false;
   const l = await db.lead.findUnique({ where: { id: leadId }, include: { service: true, city: true, submission: { select: { testMode: true } } } });
   if (!l?.email || l.submission?.testMode) return false;
-  const first = l.name?.split(" ")[0] ?? "";
+  const first = nomeProprio(l.name);
   const what = [l.service?.plural, l.city?.name].filter(Boolean).join(" a ");
   const text = [
     `Ciao${first ? ` ${first}` : ""},`,
@@ -61,7 +70,7 @@ export async function sendBuyerAccepted(assignmentId: string): Promise<boolean> 
   });
   const l = a?.lead;
   if (!a || !l?.email || l.submission?.testMode) return false;
-  const first = l.name?.split(" ")[0] ?? "";
+  const first = nomeProprio(l.name);
   const what = [l.service?.plural, l.city?.name].filter(Boolean).join(" a ");
   const voto = a.agency.rating && a.agency.reviewCount ? ` (${a.agency.rating.toFixed(1).replace(".", ",")} su 5, ${a.agency.reviewCount} recensioni)` : "";
   const text = [

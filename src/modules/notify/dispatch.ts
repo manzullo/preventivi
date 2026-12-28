@@ -4,6 +4,7 @@
 import type { Prisma } from "@/generated/prisma";
 import { db } from "@/lib/db";
 import { BASE_URL } from "@/lib/site";
+import { budgetLeggibile, tempiLeggibili } from "@/modules/leads/etichette";
 import { sendEmail } from "./email";
 import { sendWhatsapp } from "./whatsapp";
 
@@ -13,7 +14,7 @@ export function leadText(l: { id: string; name: string | null; company: string |
   return [
     `Nuovo lead: ${l.name ?? "senza nome"}${l.company ? ` (${l.company})` : ""}`,
     `${l.service?.plural ?? "servizio n.d."} a ${l.city?.name ?? "città n.d."}`,
-    `Budget: ${l.budget ?? "-"} · Tempi: ${l.timing ?? "-"}`,
+    `Budget: ${budgetLeggibile(l.budget) ?? "-"} · Tempi: ${tempiLeggibili(l.timing) ?? "-"}`,
     `Email: ${l.email ?? "-"} · Tel: ${l.phone ?? "-"}`,
     l.description ? `Note: ${l.description.slice(0, 300)}` : null,
     `Origine: ${l.gclid ? "Google Ads" : l.utmSource ?? "diretto"}${l.clientId ? ` · ${l.clientId}` : ""}`,

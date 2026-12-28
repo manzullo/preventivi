@@ -24,7 +24,9 @@
     "places": "tsx scripts/apify-places.ts",
     "scrape": "tsx scripts/scrape.ts",
     "competenze:vocabolario": "tsx scripts/vocabolario-competenze.ts",
-    "competenze": "tsx scripts/competenze.ts"
+    "competenze": "tsx scripts/competenze.ts",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts",
+    "test:giro": "tsx --env-file=.env tests/giro.ts"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",

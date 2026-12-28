@@ -6,7 +6,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { Prisma } from "@/generated/prisma";
-import { isAdmin } from "@/lib/auth";
+import { requireScrittura } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { parseFaqText } from "@/modules/directory/faq";
 import { rebuildLandingPages } from "@/modules/directory/pages";
@@ -16,7 +16,7 @@ import { normalizeDomain, resolveCity, uniqueAgencySlug } from "@/modules/ingest
 import { recalcAllScores } from "@/modules/ranking/score";
 
 async function guard() {
-  if (!(await isAdmin())) throw new Error("Non autorizzato");
+  await requireScrittura();
 }
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const opt = (fd: FormData, k: string) => str(fd, k) || null;

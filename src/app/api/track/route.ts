@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import type { Prisma } from "@/generated/prisma";
 import { db } from "@/lib/db";
+import { percorsoPubblico } from "@/lib/percorso-pubblico";
 import { COOKIE_INTERNO } from "@/app/api/interno/route";
 import { eRobot } from "@/lib/robot";
 
@@ -30,7 +31,7 @@ export async function POST(req: Request) {
   const interno = (await cookies()).get(COOKIE_INTERNO)?.value === "1";
   const rows: Prisma.AnalyticsEventCreateManyInput[] = [];
   for (const e of events) {
-    const path = e.path?.slice(0, 300);
+    const path = typeof e.path === "string" ? percorsoPubblico(e.path.slice(0, 300)) : undefined;
     if (WITH_AGENCY.has(e.type)) {
       const agencyId = byId.get(e.agency as string);
       if (agencyId) rows.push({ type: e.type, agencyId, path, sessionId, interno });

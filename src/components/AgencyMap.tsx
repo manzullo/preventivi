@@ -3,6 +3,7 @@
 // Mappa dei professionisti con Leaflet (licenza BSD, gratuito).
 // Si carica solo quando l'utente la apre: chi non la usa non la scarica.
 import "leaflet/dist/leaflet.css";
+import { paths } from "@/lib/site";
 import { useEffect, useRef, useState } from "react";
 
 export type MapPoint = { slug: string; name: string; lat: number; lng: number; rating: number | null; reviewCount: number; city: string | null };
@@ -26,6 +27,9 @@ const ATTRIB =
 // i numeri blu delle sedi restano leggibili. Vale solo per le tessere, non per
 // i segnaposto. Con un fondo già grigio basta mettere "none".
 const FILTRO = process.env.NEXT_PUBLIC_TILE_FILTER || "saturate(0.3) brightness(1.06) contrast(0.92)";
+
+// I nomi arrivano anche da fonti esterne: dentro l'HTML del fumetto vanno resi innocui.
+const testo = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 function pin(position: number) {
   return `<span style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--color-action,#0B57D0);color:#fff;font:600 12px/1 system-ui;box-shadow:0 1px 4px rgba(0,0,0,.35)">${position}</span>`;
@@ -55,7 +59,7 @@ export function AgencyMap({ points, height = 420 }: { points: MapPoint[]; height
         L.marker([p.lat, p.lng], { icon: L.divIcon({ html: pin(i + 1), className: "", iconSize: [26, 26], iconAnchor: [13, 13] }), title: p.name })
           .addTo(map)
           .bindPopup(
-            `<strong>${p.name}</strong><br>${p.city ?? ""}${p.rating && p.reviewCount ? ` · ${p.rating.toFixed(1)} su ${p.reviewCount} recensioni` : ""}<br><a href="/agenzia/${p.slug}/">Vedi la scheda</a>`,
+            `<strong>${testo(p.name)}</strong><br>${testo(p.city ?? "")}${p.rating && p.reviewCount ? ` · ${p.rating.toFixed(1)} su ${p.reviewCount} recensioni` : ""}<br><a href="${paths.agency(encodeURIComponent(p.slug))}">Vedi la scheda</a>`,
           );
       });
       map.fitBounds(gruppo, { padding: [30, 30], maxZoom: 15 });

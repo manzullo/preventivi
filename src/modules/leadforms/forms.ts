@@ -65,7 +65,7 @@ async function resolveStep(config: StepConfig): Promise<StepConfig> {
   return config;
 }
 
-export async function getPublicForm(slug: string, opts: { includeDraft?: boolean } = {}): Promise<PublicForm | null> {
+export async function getPublicForm(slug: string, opts: { includeDraft?: boolean; interno?: boolean } = {}): Promise<PublicForm | null> {
   const form = await db.form.findUnique({
     where: { slug },
     include: { steps: { orderBy: { position: "asc" } } },
@@ -80,12 +80,16 @@ export async function getPublicForm(slug: string, opts: { includeDraft?: boolean
     if (!parsed) continue;
     steps.push({ id: s.id, key: s.key, position: s.position, config: await resolveStep(parsed) });
   }
+  const config = parseFormConfig(form.config);
+  // Il modulo arriva intero al browser: l'indirizzo del webhook no, chi lo legge
+  // potrebbe mandarci richieste finte.
+  if (!opts.interno) delete config.webhookUrl;
   return {
     id: form.id,
     slug: form.slug,
     name: form.name,
     testMode: form.testMode,
-    config: parseFormConfig(form.config),
+    config,
     steps,
   };
 }

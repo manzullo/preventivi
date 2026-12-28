@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { cn } from "@/design/ui";
 import { PHONE_PREFIXES, PHONE_PREFIX_DEFAULT, type Contact, type StepConfig } from "../schema";
 
@@ -10,7 +10,7 @@ type ContactConfig = Extract<StepConfig, { type: "contact" }>;
 // Aspetto comune dei campi, senza larghezza: la larghezza la decide chi lo usa,
 // altrimenti due classi di larghezza si scontrano e vince quella sbagliata.
 const CAMPO =
-  "rounded-slot border-[1.5px] bg-canvas px-4 py-3 text-[15px] text-ink outline-none placeholder:text-ink-3 focus:border-action focus-visible:ring-3 focus-visible:ring-action/25";
+  "rounded-slot border-[1.5px] bg-canvas px-4 py-3 text-base text-ink outline-none placeholder:text-ink-2 focus:border-action focus-visible:ring-3 focus-visible:ring-action/70";
 const FIELD = `w-full ${CAMPO}`;
 
 export function ContactStep({ config, value, onChange, errors, onClearError }: { config: ContactConfig; value: Contact; onChange: (v: Contact) => void; errors: Record<string, string>; onClearError?: (k: string) => void }) {
@@ -20,6 +20,7 @@ export function ContactStep({ config, value, onChange, errors, onClearError }: {
     // il campo è davvero da sistemare.
     if (errors[k]) onClearError?.(k);
   };
+  const uid = useId();
   const box = useRef<HTMLDivElement>(null);
   // Lo stato più recente, per il controllo periodico qui sotto: senza questo
   // riferimento il controllo lavorerebbe sulla fotografia del primo disegno e
@@ -60,28 +61,33 @@ export function ContactStep({ config, value, onChange, errors, onClearError }: {
   }, []);
 
   return (
-    <div ref={box} className="grid gap-4 sm:grid-cols-2">
+    <div ref={box} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {config.fields.map((f) => {
         const err = errors[f.key];
-        const border = err ? "border-brand" : "border-line";
+        const border = err ? "border-brand" : "border-ink-3";
         const wide = f.type === "textarea";
+        const id = `${uid}-${f.key}`;
+        const nota = err ? `${id}-errore` : f.hint ? `${id}-nota` : undefined;
+        const aria = { id, "aria-required": f.required || undefined, "aria-invalid": err ? true : undefined, "aria-describedby": nota };
         return (
-          <label key={f.key} className={cn("block", wide && "sm:col-span-2")}>
-            <span className="t-meta mb-1.5 block text-ink">
+          // L'etichetta punta al campo con "for": quando avvolgeva tutto, quella
+          // del telefono finiva sul prefisso e il numero restava senza nome.
+          <div key={f.key} className={cn(wide && "sm:col-span-2")}>
+            <label htmlFor={id} className="t-meta mb-1.5 block text-ink">
               {f.label}
               {f.required && <span aria-hidden> *</span>}
-            </span>
+            </label>
             {f.type === "textarea" ? (
-              <textarea name={f.key} className={cn(FIELD, border, "min-h-28")} placeholder={f.placeholder} defaultValue={value[f.key] ?? ""} onChange={(e) => set(f.key, e.target.value)} />
+              <textarea {...aria} name={f.key} className={cn(FIELD, border, "min-h-28")} placeholder={f.placeholder} defaultValue={value[f.key] ?? ""} onChange={(e) => set(f.key, e.target.value)} />
             ) : f.type === "tel" ? (
               // Prefisso e numero stanno dentro una cornice sola: sono un campo
               // unico, e il prefisso occupa il minimo indispensabile.
-              <span className={cn("flex items-stretch overflow-hidden rounded-slot border-[1.5px] bg-canvas focus-within:border-action focus-within:ring-3 focus-within:ring-action/25", border)}>
+              <span className={cn("flex items-stretch overflow-hidden rounded-slot border-[1.5px] bg-canvas focus-within:border-action focus-within:ring-3 focus-within:ring-action/70", border)}>
                 <select
                   name={`${f.key}_prefisso`}
                   aria-label="Prefisso internazionale"
                   autoComplete="tel-country-code"
-                  className="w-[5.5rem] shrink-0 border-0 bg-transparent py-3 pl-3 pr-1 text-[15px] text-ink outline-none"
+                  className="w-[5.75rem] shrink-0 rounded-l-slot border-0 bg-transparent py-3 pl-3 pr-1 text-base text-ink outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-action"
                   defaultValue={value[`${f.key}_prefisso`] ?? PHONE_PREFIX_DEFAULT}
                   onChange={(e) => set(`${f.key}_prefisso`, e.target.value)}
                 >
@@ -93,11 +99,12 @@ export function ContactStep({ config, value, onChange, errors, onClearError }: {
                 </select>
                 <span aria-hidden className="my-2 w-px shrink-0 bg-line" />
                 <input
+                  {...aria}
                   name={f.key}
                   type="tel"
                   inputMode="tel"
                   autoComplete="tel-national"
-                  className="min-w-0 flex-1 border-0 bg-transparent px-3 py-3 text-[15px] text-ink outline-none placeholder:text-ink-3"
+                  className="w-0 min-w-0 flex-1 border-0 bg-transparent px-3 py-3 text-base text-ink outline-none placeholder:text-ink-2"
                   placeholder={f.placeholder || "333 1234567"}
                   defaultValue={value[f.key] ?? ""}
                   onChange={(e) => set(f.key, e.target.value)}
@@ -105,6 +112,7 @@ export function ContactStep({ config, value, onChange, errors, onClearError }: {
               </span>
             ) : (
               <input
+                {...aria}
                 name={f.key}
                 type={f.type === "email" ? "email" : "text"}
                 inputMode={f.type === "email" ? "email" : "text"}
@@ -115,28 +123,37 @@ export function ContactStep({ config, value, onChange, errors, onClearError }: {
                 onChange={(e) => set(f.key, e.target.value)}
               />
             )}
-            {f.hint && !err && <span className="t-meta mt-1 block text-ink-3">{f.hint}</span>}
-            {err && <span className="mt-1 block text-sm font-semibold text-brand">{err}</span>}
-          </label>
+            {f.hint && !err && <p id={`${id}-nota`} className="t-meta mt-1">{f.hint}</p>}
+            {err && (
+              <p id={`${id}-errore`} role="alert" className="mt-1 text-sm font-semibold text-brand">
+                <span className="sr-only">{f.label}: </span>
+                {err}
+              </p>
+            )}
+          </div>
         );
       })}
 
-      {/* Honeypot: invisibile agli umani, i bot lo compilano. */}
-      <label className="absolute -left-[9999px] top-0 h-0 w-0 overflow-hidden" aria-hidden tabIndex={-1}>
+      {/* Honeypot: invisibile agli umani, i bot lo compilano. "inert" lo toglie a
+          tastiera, lettori di schermo e riempimento automatico; gli attributi
+          data-* sono per i gestori di password. Se lo riempisse il browser, la
+          richiesta di una persona vera verrebbe rifiutata. */}
+      <label className="absolute -left-[9999px] top-0 h-0 w-0 overflow-hidden" aria-hidden inert>
         Sito web
-        <input type="text" name="hp" autoComplete="off" tabIndex={-1} defaultValue={value.hp ?? ""} onChange={(e) => set("hp", e.target.value)} />
+        <input type="text" name="hp" autoComplete="off" tabIndex={-1} data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" defaultValue={value.hp ?? ""} onChange={(e) => set("hp", e.target.value)} />
       </label>
 
-      <label className="flex items-start gap-3 sm:col-span-2">
-        <input type="checkbox" className="mt-1 h-4 w-4 accent-[var(--color-action)]" checked={value.consenso === "1"} onChange={(e) => set("consenso", e.target.checked ? "1" : "")} />
+      <label className="flex min-h-11 items-start gap-3 sm:col-span-2">
+        <input type="checkbox" aria-required aria-invalid={errors.consenso ? true : undefined} aria-describedby={errors.consenso ? `${uid}-consenso-errore` : undefined} className="h-6 w-6 shrink-0 accent-[var(--color-action)]" checked={value.consenso === "1"} onChange={(e) => set("consenso", e.target.checked ? "1" : "")} />
         <span className="t-body text-ink-2">
           {config.consentText}{" "}
           <Link href="/privacy/" target="_blank" className="font-semibold text-action underline">
             Informativa privacy
+            <span className="sr-only"> (si apre in una nuova scheda)</span>
           </Link>
         </span>
       </label>
-      {errors.consenso && <p className="text-sm font-semibold text-brand sm:col-span-2">{errors.consenso}</p>}
+      {errors.consenso && <p id={`${uid}-consenso-errore`} role="alert" className="text-sm font-semibold text-brand sm:col-span-2">{errors.consenso}</p>}
     </div>
   );
 }

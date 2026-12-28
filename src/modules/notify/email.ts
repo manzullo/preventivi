@@ -13,5 +13,6 @@ export async function sendEmail(to: string[], subject: string, text: string): Pr
   // Il mittente resta l'indirizzo del dominio che ha la posta configurata; il
   // nome visibile è quello del sito, così chi riceve legge "Mister Wolf".
   const from = s.fromName ? `"${s.fromName.replace(/"/g, "")}" <${s.from}>` : s.from;
-  await transport.sendMail({ from, to: to.join(", "), subject, text, ...(s.replyTo ? { replyTo: s.replyTo } : {}) });
+  await transport.sendMail({ from, // Indirizzi già separati: una virgola dentro un indirizzo non ne crea un altro.
+    to: to.map((address) => ({ name: "", address })), subject, text, ...(s.replyTo ? { replyTo: s.replyTo } : {}) });
 }

@@ -37,7 +37,7 @@ export function PartialsTable({ drafts }: { drafts: Draft[] }) {
         <tbody>
           {drafts.map((d) => {
             const c = d.contact ?? {};
-            const who = [c.name, c.email, c.phone].filter(Boolean).join(" · ");
+            const who = [c.nome, c.email, [c.telefono_prefisso, c.telefono].filter(Boolean).join(" ")].filter(Boolean).join(" · ");
             return (
               <tr key={d.id} className="border-b border-line align-top last:border-0">
                 <td className="whitespace-nowrap px-3 py-2 text-ink-2">{new Date(d.updatedAt).toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" })}</td>

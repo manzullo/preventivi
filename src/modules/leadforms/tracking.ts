@@ -3,11 +3,12 @@
 import { createHash } from "node:crypto";
 import type { Prisma } from "@/generated/prisma";
 import { db } from "@/lib/db";
+import { percorsoPubblico } from "@/lib/percorso-pubblico";
+import { appSecret } from "@/lib/segreto";
 
 export function hashIp(ip: string | null | undefined): string | null {
   if (!ip) return null;
-  const salt = process.env.APP_SECRET || "dev-salt";
-  return createHash("sha256").update(`${salt}:${ip}`).digest("hex").slice(0, 32);
+  return createHash("sha256").update(`${appSecret()}:${ip}`).digest("hex").slice(0, 32);
 }
 
 export type VisitInput = {
@@ -43,7 +44,7 @@ export async function recordVisit(v: VisitInput): Promise<string> {
   const row = await db.visit.create({
     data: {
       sessionId: v.sessionId.slice(0, 80),
-      landingPath: trim(v.landingPath),
+      landingPath: trim(percorsoPubblico(v.landingPath)),
       referrer: trim(v.referrer),
       clientId: trim(v.clientId),
       utmSource,
@@ -87,7 +88,7 @@ export async function recordStepEvent(e: StepEventInput): Promise<void> {
   const inc = e.type === "step_view" ? { views: { increment: 1 } } : { completions: { increment: 1 } };
   await db.$transaction([
     db.analyticsEvent.create({
-      data: { type: e.type, formId: e.formId, stepId: e.stepId, sessionId: e.sessionId, path: e.path, meta: e.meta },
+      data: { type: e.type, formId: e.formId, stepId: e.stepId, sessionId: e.sessionId, path: percorsoPubblico(e.path), meta: e.meta },
     }),
     db.stepAnalytics.upsert({
       where: { formId_stepId_day: { formId: e.formId, stepId: e.stepId, day } },

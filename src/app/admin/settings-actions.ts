@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import type { Prisma } from "@/generated/prisma";
-import { isAdmin } from "@/lib/auth";
+import { requireRuolo } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { settings, smtpSchema, seoSchema, siteSchema, trackingSchema, whatsappSchema } from "@/lib/settings";
 import { leadText } from "@/modules/notify/dispatch";
@@ -10,7 +10,7 @@ import { sendEmail } from "@/modules/notify/email";
 import { sendWhatsapp } from "@/modules/notify/whatsapp";
 
 async function guard() {
-  if (!(await isAdmin())) throw new Error("Non autorizzato");
+  await requireRuolo("owner");
 }
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 

@@ -1,8 +1,10 @@
 "use server";
 
 import { randomBytes } from "node:crypto";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
+import { consenti, ipDi } from "@/lib/limiti";
 import { BASE_URL } from "@/lib/site";
 import { EMAIL_RE } from "@/modules/leadforms/schema";
 import { sendEmail } from "@/modules/notify/email";
@@ -22,6 +24,7 @@ export async function requestClaim(fd: FormData) {
   if (!a!.domain) back("Questa scheda non ha un sito web: scrivici e verifichiamo a mano.");
   const domain = email.split("@")[1];
   if (domain !== a!.domain && !domain.endsWith(`.${a!.domain}`)) back(`Serve un'email sul dominio ${a!.domain}.`);
+  if (!consenti("linkIp", ipDi(await headers())) || !consenti("linkEmail", email)) back("Troppe richieste: riprova tra un'ora.");
   const token = randomBytes(24).toString("hex");
   await db.agencyClaim.create({ data: { agencyId: a!.id, email, token, role: ruolo, phone: telefono } });
   try {
@@ -50,7 +53,7 @@ export async function confirmClaim(slug: string, token: string): Promise<{ ok: b
     await sendEmail(
       [process.env.ADMIN_EMAIL ?? ""],
       `Rivendicazione da verificare: ${c.agency.name}`,
-      `${c.email} ha confermato l'indirizzo per ${c.agency.name} (${BASE_URL}/agenzia/${c.agency.slug}/).\nRuolo dichiarato: ${c.role ?? "non indicato"}\nTelefono: ${c.phone ?? "non indicato"}\n\nApprova o respingi da ${BASE_URL}/admin/rivendicazioni/`,
+      `${c.email} ha confermato l'indirizzo per ${c.agency.name} (${BASE_URL}/professionista/${c.agency.slug}/).\nRuolo dichiarato: ${c.role ?? "non indicato"}\nTelefono: ${c.phone ?? "non indicato"}\n\nApprova o respingi da ${BASE_URL}/admin/rivendicazioni/`,
     );
   } catch { /* la pratica resta comunque in elenco nell'admin */ }
   return {

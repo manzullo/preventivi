@@ -147,7 +147,8 @@ export function jobOptions(config: StepConfig, answers: Answers): Option[] | nul
 /** Se un passo va mostrato (e quindi risposto) con queste risposte. Stessa regola nel browser e al submit. */
 export function stepVisible(config: StepConfig, answers: Answers, prefilled: Record<string, string>, key: string): boolean {
   if (!conditionMet(config.condition, answers)) return false;
-  if (config.skipIfPrefilled && prefilled[key]) return false;
+  // I contatti si chiedono sempre: un parametro nell'indirizzo non li sostituisce.
+  if (config.type !== "contact" && config.skipIfPrefilled && prefilled[key]) return false;
   const lavori = jobOptions(config, answers);
   return lavori === null || lavori.length > 0;
 }
@@ -177,7 +178,8 @@ export function conditionMet(c: Condition | undefined, answers: Answers): boolea
   }
 }
 
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Un indirizzo solo: virgole, punti e virgola e parentesi ne aggiungerebbero altri.
+export const EMAIL_RE = /^[^\s@,;<>()"\\]+@[^\s@,;<>()"\\]+\.[^\s@,;<>()"\\]+$/;
 // Servono almeno sei cifre vere: "+39 " o "---" non sono numeri.
 export const PHONE_RE = /^[\d\s+\-().]{6,25}$/;
 export const contaCifre = (s: string) => (s.match(/\d/g) ?? []).length;

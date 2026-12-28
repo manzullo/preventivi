@@ -113,9 +113,9 @@ export async function SiteHeader() {
             {PRO_CTA_QUESTION}
             <span className="block font-bold text-ink">{PRO_CTA_LABEL}</span>
           </Link>
-          <Button href={paths.quote()} arrow className="min-h-10 whitespace-nowrap px-2.5 py-2.5 text-[13px] sm:px-5 sm:text-sm">
+          <Button href={paths.quote()} arrow className="min-h-10 whitespace-nowrap px-3! py-2.5 text-[13px] sm:px-5! sm:text-sm">
             {/* Sui telefoni il testo lungo spinge il bottone fuori dallo schermo. */}
-            <span className="sm:hidden">Mister Wolf</span>
+            <span className="sm:hidden">Preventivi</span>
             <span className="hidden sm:inline">{CTA_LABEL}</span>
           </Button>
           <MenuMobile

@@ -1,3 +1,4 @@
+import { appSecret } from "@/lib/segreto";
 import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
 import { BASE_URL } from "@/lib/site";
@@ -9,7 +10,7 @@ function validState(state: string | null): boolean {
   if (!state) return false;
   const [ts, sig] = state.split(".");
   if (!ts || !sig || Date.now() - Number(ts) > 15 * 60_000) return false;
-  const want = createHmac("sha256", process.env.APP_SECRET || "dev-secret-change-me").update(`gads:${ts}`).digest("hex").slice(0, 32);
+  const want = createHmac("sha256", appSecret()).update(`gads:${ts}`).digest("hex").slice(0, 32);
   return want === sig;
 }
 

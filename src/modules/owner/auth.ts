@@ -4,11 +4,12 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
+import { appSecret } from "@/lib/segreto";
 
 export const OWNER_COOKIE = "ma_owner";
 const TTL_MS = 1000 * 60 * 60 * 24 * 30;
 
-const secret = () => process.env.APP_SECRET || "dev-secret-change-me";
+const secret = appSecret;
 const sign = (p: string) => createHmac("sha256", secret()).update(p).digest("hex");
 
 export function makeOwnerToken(agencyId: string): string {
@@ -44,11 +45,18 @@ async function loadOwnerAgency(id: string) {
   });
 }
 
-/** Il professionista di chi è collegato; senza cookie valido si torna all'accesso. */
-export async function requireOwner() {
+/** Il professionista collegato, se il suo accesso vale ancora. */
+export async function currentOwner() {
   const id = await currentOwnerId();
-  if (!id) redirect("/area/");
-  const a = await loadOwnerAgency(id);
-  if (!a) redirect("/area/?msg=Scheda+non+trovata");
+  // Il cookie dura trenta giorni: se nel frattempo la rivendicazione viene
+  // respinta, l'accesso finisce subito.
+  if (!id || !(await db.agencyClaim.findFirst({ where: { agencyId: id, status: "approved" }, select: { id: true } }))) return null;
+  return loadOwnerAgency(id);
+}
+
+/** Come sopra; senza accesso valido si torna all'ingresso. */
+export async function requireOwner() {
+  const a = await currentOwner();
+  if (!a) redirect("/area/");
   return a;
 }

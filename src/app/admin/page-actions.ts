@@ -3,7 +3,7 @@
 // Pagine CMS (statiche e blog) e override SEO delle landing page.
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/auth";
+import { requireScrittura } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { RESERVED_SLUGS } from "@/lib/site";
 
@@ -22,7 +22,7 @@ function slugify(s: string): string {
 const pagePath = (kind: string, slug: string) => (kind === "blog" ? `/blog/${slug}/` : `/${slug}/`);
 
 export async function savePage(fd: FormData) {
-  await requireAdmin();
+  await requireScrittura();
   const id = str(fd, "id");
   const back = (msg: string) => redirect(`/admin/pagine/${id || "nuova"}/?msg=${encodeURIComponent(msg)}`);
   const kind = str(fd, "kind") === "blog" ? "blog" : "static";
@@ -67,7 +67,7 @@ export async function savePage(fd: FormData) {
 }
 
 export async function removePage(fd: FormData) {
-  await requireAdmin();
+  await requireScrittura();
   const id = str(fd, "id");
   const page = await db.page.findUnique({ where: { id } });
   if (page) {
@@ -79,7 +79,7 @@ export async function removePage(fd: FormData) {
 }
 
 export async function saveLandingMeta(fd: FormData) {
-  await requireAdmin();
+  await requireScrittura();
   const id = str(fd, "id");
   const row = await db.landingPage.update({
     where: { id },

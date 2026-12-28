@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/auth";
+import { requireRuolo } from "@/lib/auth";
 import { deleteNotification, saveNotification, saveSeo, saveSite, saveSmtp, saveTracking, saveWhatsapp, testNotification } from "@/app/admin/settings-actions";
 import { gadsDisconnect, gadsTest, saveGads, setDefaultCustomer } from "@/app/admin/ads-actions";
 import { saveAi, testAi } from "@/app/admin/settings-actions";
@@ -35,7 +35,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function SettingsPage({ searchParams }: { searchParams: Search }) {
-  await requireAdmin();
+  await requireRuolo("owner");
   const sp = await searchParams;
   const gadsMsg = typeof sp.gads === "string" ? sp.gads : "";
   const [gads, connected, ai] = await Promise.all([settings.gads(), isConnected(), settings.ai()]);

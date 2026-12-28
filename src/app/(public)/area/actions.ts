@@ -1,35 +1,32 @@
 "use server";
 
 import { randomBytes } from "node:crypto";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
+import { consenti, ipDi } from "@/lib/limiti";
 import { BASE_URL } from "@/lib/site";
 import { EMAIL_RE } from "@/modules/leadforms/schema";
+import { respondAsOwner } from "@/modules/leads/assign";
 import { sendEmail } from "@/modules/notify/email";
-import { OWNER_COOKIE, currentOwnerId } from "@/modules/owner/auth";
+import { OWNER_COOKIE, requireOwner } from "@/modules/owner/auth";
 
 /** Manda il link di accesso a un'email sul dominio del professionista. */
 export async function requestOwnerLink(fd: FormData) {
   const email = String(fd.get("email") ?? "").trim().toLowerCase();
   const back = (m: string) => redirect(`/area/?msg=${encodeURIComponent(m)}`);
   if (!EMAIL_RE.test(email)) back("Email non valida");
-  const dominio = email.split("@")[1];
-  // Si accettano solo le schede con quel dominio: è la stessa prova della rivendicazione.
-  const professionisti = await db.agency.findMany({
-    where: { published: true, OR: [{ domain: dominio }, { domain: { endsWith: `.${dominio}` } }] },
-    select: { id: true, name: true, slug: true },
-    take: 5,
+  if (!consenti("linkIp", ipDi(await headers())) || !consenti("linkEmail", email)) back("Troppe richieste: riprova tra un'ora.");
+  // Si entra solo con l'indirizzo che ha rivendicato la scheda e che una persona
+  // ha approvato: avere una casella sullo stesso dominio non basta, dentro ci
+  // sono i contatti dei clienti.
+  const mia = await db.agencyClaim.findFirst({
+    where: { status: "approved", email, agency: { published: true } },
+    orderBy: { approvedAt: "desc" },
+    select: { agency: { select: { id: true, name: true } } },
   });
-  if (professionisti.length === 0) back("Nessuna scheda con questo dominio: rivendicala prima da /rivendica/");
-  // Si entra solo dove la rivendicazione è stata approvata da una persona.
-  const approvate = await db.agencyClaim.findMany({
-    where: { status: "approved", agencyId: { in: professionisti.map((x) => x.id) } },
-    select: { agencyId: true, email: true },
-  });
-  const mia = approvate.find((c) => c.email === email) ?? approvate[0];
-  if (!mia) back("Questa scheda non è ancora approvata: rivendicala da /rivendica/ e ti verifichiamo a mano.");
-  const a = professionisti.find((x) => x.id === mia!.agencyId)!;
+  if (!mia) back("Nessuna scheda approvata con questo indirizzo: usa l'email della rivendicazione, oppure rivendicala da /rivendica/.");
+  const a = mia!.agency;
   const token = randomBytes(24).toString("hex");
   await db.ownerLogin.create({ data: { agencyId: a.id, email, token } });
   try {
@@ -52,8 +49,7 @@ export async function ownerLogout() {
 
 /** Salva i dati della scheda. Solo il professionista collegata, solo i campi suoi. */
 export async function saveOwnerAgency(fd: FormData) {
-  const id = await currentOwnerId();
-  if (!id) redirect("/area/");
+  const { id } = await requireOwner();
   const testo = (k: string) => String(fd.get(k) ?? "").trim();
   const numero = (k: string) => { const n = Number(testo(k)); return Number.isFinite(n) && n > 0 ? Math.round(n) : null; };
   const lista = (k: string) => testo(k).split(",").map((x) => x.trim()).filter(Boolean).slice(0, 24);
@@ -79,7 +75,7 @@ export async function saveOwnerAgency(fd: FormData) {
       phone: testo("phone") || null,
       whatsapp: testo("whatsapp") || null,
       email: testo("email") || null,
-      website: testo("website") || null,
+      website: /^https?:\/\//i.test(testo("website")) ? testo("website") : testo("website") ? `https://${testo("website").replace(/^[a-z]+:\/*/i, "")}` : null,
       street: testo("street") || null,
       postalCode: testo("postalCode") || null,
       foundedYear: numero("foundedYear"),
@@ -95,16 +91,9 @@ export async function saveOwnerAgency(fd: FormData) {
 
 /** Il professionista accetta o rifiuta una richiesta ricevuta. */
 export async function respondFromArea(fd: FormData) {
-  const id = await currentOwnerId();
-  if (!id) redirect("/area/");
-  const assignmentId = String(fd.get("id") ?? "");
+  const { id } = await requireOwner();
   const azione = String(fd.get("azione") ?? "");
-  const a = await db.leadAssignment.findUnique({ where: { id: assignmentId }, select: { id: true, agencyId: true, status: true } });
-  if (!a || a.agencyId !== id) redirect("/area/richieste/?msg=Richiesta+non+trovata");
-  if (a.status === "accepted" || a.status === "declined") redirect("/area/richieste/?msg=Richiesta+già+chiusa");
-  await db.leadAssignment.update({
-    where: { id: a.id },
-    data: { status: azione === "accetta" ? "accepted" : "declined", respondedAt: new Date() },
-  });
-  redirect(`/area/richieste/?msg=${azione === "accetta" ? "Richiesta+accettata" : "Richiesta+rifiutata"}`);
+  if (azione !== "accetta" && azione !== "rifiuta") redirect("/area/richieste/");
+  const r = await respondAsOwner(id, String(fd.get("id") ?? ""), azione === "accetta" ? "accepted" : "declined");
+  redirect(`/area/richieste/?msg=${encodeURIComponent(r.message)}`);
 }
