@@ -64,12 +64,17 @@ function Tendina({ label, voci }: { label: string; voci: Voce[] }) {
 }
 
 export async function SiteHeader() {
-  const posts = await db.page.count({ where: { kind: "blog", published: true } });
+  const [posts, alternativa] = await Promise.all([
+    db.page.count({ where: { kind: "blog", published: true } }),
+    // Il primo concorrente in elenco, preso dal database: un indirizzo scritto
+    // a mano qui è un 404 su ogni pagina il giorno che il concorrente cambia.
+    db.landingPage.findFirst({ where: { kind: "alternative", published: true }, orderBy: { competitor: { position: "asc" } }, select: { path: true } }),
+  ]);
 
   const trovare: Voce[] = [
     { href: "/cerca/", label: "Cerca per nome", hint: "hai già un professionista in mente" },
-    { href: "/#servizi", label: "Per servizio", hint: "SEO, Ads, social, siti, video" },
-    { href: "/competenze/", label: "Per competenza", hint: "WordPress, link building, video" },
+    { href: "/#servizi", label: "Per servizio", hint: "idraulici, elettricisti, fotografi e altri" },
+    { href: "/competenze/", label: "Per competenza", hint: "riparazione caldaia, sblocco scarichi" },
     { href: "/#citta", label: "Per città", hint: "Roma, Milano, Torino e altre" },
     { href: "/recensioni/", label: "Tutte le recensioni", hint: "con fonte e link all'originale" },
     { href: "/mappa/", label: "Sulla mappa", hint: "dove hanno la sede" },
@@ -84,7 +89,7 @@ export async function SiteHeader() {
   const risorse: Voce[] = [
     { href: paths.methodology(), label: "Metodologia", hint: "come nasce l'ordine delle classifiche" },
     ...(posts > 0 ? [{ href: "/blog/", label: "Guide e confronti", hint: "prezzi reali e criteri di scelta" }] : []),
-    { href: "/alternative-a-sortlist/", label: "Alternative ai portali", hint: "Sortlist, Clutch, DesignRush" },
+    ...(alternativa ? [{ href: alternativa.path, label: "Alternative ai portali", hint: "ProntoPro, Instapro e gli altri" }] : []),
     { href: "/chi-siamo/", label: "Chi siamo" },
   ];
 

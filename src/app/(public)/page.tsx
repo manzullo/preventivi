@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AgencyCard } from "@/components/AgencyCard";
 import { HeroSearch } from "@/components/HeroSearch";
@@ -7,12 +8,15 @@ import { Button, Chip, Kicker, SectionHead } from "@/design/ui";
 import { HOW_IT_WORKS, PRO_CTA_LABEL, PRO_CTA_QUESTION } from "@/lib/cta";
 import { db } from "@/lib/db";
 import { excerpt } from "@/lib/markdown";
-import { fmt, paths, plural } from "@/lib/site";
+import { absoluteUrl, fmt, paths, plural } from "@/lib/site";
 import { agencyCardSelect, topAgencies } from "@/modules/directory/listing";
 import { publishedPages } from "@/modules/directory/pages";
 import { competenze } from "@/modules/directory/skills";
 
 export const revalidate = 3600;
+
+// Titolo e descrizione sono quelli del layout: qui manca solo l'indirizzo ufficiale.
+export const metadata: Metadata = { alternates: { canonical: absoluteUrl("/") } };
 
 export default async function Home() {
   const [agencies, reviews, cities, services, cityPages, pairPages, top, fresh, posts] = await Promise.all([
