@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { addKeywordAction, addNegativeAction, changeMatchAction, keywordBidAction, keywordStatusAction } from "@/app/admin/ads-actions";
 import { Badge, Button, Chip } from "@/design/ui";
@@ -22,6 +23,7 @@ function Hidden({ customerId, back }: { customerId: string; back: string }) {
 }
 
 export default async function KeywordsPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const msg = first(sp.msg);
   if (!(await isConnected())) {

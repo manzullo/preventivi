@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { duplicateForm, importForm } from "@/app/admin/actions";
 import { Badge, Button } from "@/design/ui";
@@ -7,6 +8,7 @@ export const dynamic = "force-dynamic";
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function FormsPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const forms = await db.form.findMany({
     orderBy: { createdAt: "asc" },

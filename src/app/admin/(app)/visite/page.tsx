@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { backfillSearchTerms, checkTrackingTemplate } from "@/app/admin/ads-actions";
 import { Badge, Button, Chip } from "@/design/ui";
@@ -16,6 +17,7 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 const TD = "px-3 py-2 align-top";
 
 export default async function VisitsPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const filter = first(sp.filtro) ?? "tutte";
   const page = Math.max(1, Number(sp.page) || 1);

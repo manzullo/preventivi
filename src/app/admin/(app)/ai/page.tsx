@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { settings } from "@/lib/settings";
 import { isConnected } from "@/modules/ads/google-ads";
@@ -9,6 +10,7 @@ type Search = Promise<Record<string, string | string[] | undefined>>;
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export default async function AiPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const [ai, connected, forms] = await Promise.all([settings.ai(), isConnected(), db.form.findMany({ select: { id: true, name: true }, orderBy: { name: "asc" } })]);
   const accounts = connected ? await getAccessibleAccountsWithInfo().catch(() => []) : [];

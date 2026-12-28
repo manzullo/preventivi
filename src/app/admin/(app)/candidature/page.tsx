@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import { reviewApplication } from "@/app/admin/agency-actions";
 import { Badge, Button, Chip } from "@/design/ui";
 import { db } from "@/lib/db";
@@ -6,6 +7,7 @@ export const dynamic = "force-dynamic";
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function ApplicationsPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const status = typeof sp.stato === "string" ? sp.stato : "pending";
   const rows = await db.application.findMany({ where: status === "tutte" ? {} : { status }, orderBy: { createdAt: "desc" }, take: 100 });

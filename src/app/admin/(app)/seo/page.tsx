@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { saveLandingMeta } from "@/app/admin/page-actions";
 import { Button } from "@/design/ui";
@@ -10,6 +11,7 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 const IN = "w-full rounded-slot border-[1.5px] border-line bg-canvas px-3 py-1.5 text-sm outline-none focus:border-action";
 
 export default async function SeoAdmin({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const q = first(sp.q)?.trim() ?? "";
   const page = Math.max(1, Number(sp.page) || 1);

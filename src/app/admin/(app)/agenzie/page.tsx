@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { importCsvAction } from "@/app/admin/agency-actions";
 import { Badge, Button, Chip } from "@/design/ui";
@@ -11,6 +12,7 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 const IN = "rounded-slot border-[1.5px] border-line bg-canvas px-3 py-2 text-sm outline-none focus:border-action";
 
 export default async function AgenciesPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const q = first(sp.q)?.trim() ?? "";
   const stato = first(sp.stato) ?? "tutte";

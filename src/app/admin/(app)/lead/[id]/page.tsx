@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { setLeadStatus } from "@/app/admin/actions";
@@ -23,6 +24,7 @@ function Row({ k, v }: { k: string; v: React.ReactNode }) {
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function LeadDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Search }) {
+  await requireAdmin();
   const { id } = await params;
   const sp = await searchParams;
   const msg = typeof sp.msg === "string" ? sp.msg : "";

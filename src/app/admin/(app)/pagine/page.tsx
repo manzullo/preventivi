@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { Badge, Button, Chip } from "@/design/ui";
 import { db } from "@/lib/db";
@@ -7,6 +8,7 @@ type Search = Promise<Record<string, string | string[] | undefined>>;
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export default async function PagesAdmin({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const kind = first(sp.tipo) === "blog" ? "blog" : first(sp.tipo) === "static" ? "static" : undefined;
   const rows = await db.page.findMany({ where: kind ? { kind } : {}, orderBy: [{ kind: "asc" }, { updatedAt: "desc" }] });

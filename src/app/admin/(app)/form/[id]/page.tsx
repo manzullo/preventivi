@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { parseFormConfig } from "@/modules/leadforms/schema";
@@ -6,6 +7,7 @@ import { FormBuilder, type BuilderInitial } from "./FormBuilder";
 export const dynamic = "force-dynamic";
 
 export default async function FormEditPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdmin();
   const { id } = await params;
   let initial: BuilderInitial;
   if (id === "nuovo") {

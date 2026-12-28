@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { fmt } from "@/lib/site";
@@ -16,6 +17,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
 }
 
 export default async function AdminHome() {
+  await requireAdmin();
   const since7 = new Date(Date.now() - 7 * 864e5);
   const since30 = new Date(Date.now() - 30 * 864e5);
   const [leads7, leads30, sold30, visits7, agencies, pages, forms, recent] = await Promise.all([

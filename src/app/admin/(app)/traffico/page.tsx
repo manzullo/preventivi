@@ -7,6 +7,7 @@
 // serve quando si parla di visibilità a pagamento, perché dice chi riceve
 // attenzione e chi no.
 
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { Chip } from "@/design/ui";
 import { db } from "@/lib/db";
@@ -50,6 +51,7 @@ function Scheda({ titolo, valore, nota }: { titolo: string; valore: string; nota
 }
 
 export default async function TrafficoPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const chiave = first(sp.periodo) ?? "30";
   const periodo = PERIODI[chiave] ?? PERIODI["30"];
