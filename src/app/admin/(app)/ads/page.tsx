@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { applyTrackingTemplate, campaignStatusAction, clearGadsCache, retryUploads } from "@/app/admin/ads-actions";
 import { Badge, Button, Chip } from "@/design/ui";
@@ -29,6 +30,7 @@ const TH = "px-3 py-2 text-left font-semibold";
 const TD = "px-3 py-2";
 
 export default async function AdsPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const msg = first(sp.msg);
   const connected = await isConnected();

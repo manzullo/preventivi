@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import { Chip } from "@/design/ui";
 import { db } from "@/lib/db";
 
@@ -6,6 +7,7 @@ type Search = Promise<Record<string, string | string[] | undefined>>;
 const AREAS = ["form", "ads", "settings", "lead", "ingest"];
 
 export default async function ChangelogPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const area = typeof sp.area === "string" && AREAS.includes(sp.area) ? sp.area : undefined;
   const rows = await db.changelogEntry.findMany({ where: area ? { area } : {}, orderBy: { createdAt: "desc" }, take: 200 });

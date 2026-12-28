@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { Chip } from "@/design/ui";
 import { db } from "@/lib/db";
@@ -36,6 +37,7 @@ function Bars({ rows, max }: { rows: { label: string; value: number; hint?: stri
 const day = (d: Date) => d.toISOString().slice(0, 10);
 
 export default async function PerformancePage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const forms = await db.form.findMany({ orderBy: { createdAt: "asc" }, select: { id: true, name: true, slug: true, abGroup: true, abWeight: true, steps: { orderBy: { position: "asc" }, select: { id: true, key: true, type: true, position: true } } } });
   const formId = typeof sp.form === "string" && forms.some((f) => f.id === sp.form) ? sp.form : forms[0]?.id;

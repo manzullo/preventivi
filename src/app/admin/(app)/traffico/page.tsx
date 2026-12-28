@@ -7,6 +7,7 @@
 // serve quando si parla di visibilità a pagamento, perché dice chi riceve
 // attenzione e chi no.
 
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { Chip } from "@/design/ui";
 import { db } from "@/lib/db";
@@ -50,6 +51,7 @@ function Scheda({ titolo, valore, nota }: { titolo: string; valore: string; nota
 }
 
 export default async function TrafficoPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const chiave = first(sp.periodo) ?? "30";
   const periodo = PERIODI[chiave] ?? PERIODI["30"];
@@ -79,20 +81,18 @@ export default async function TrafficoPage({ searchParams }: { searchParams: Sea
   const conSorgente = tutte.map((v) => ({ ...v, sorgente: classificaSorgente(v) }));
   const selezionate = sorgente ? conSorgente.filter((v) => v.sorgente.famiglia === sorgente) : conSorgente;
   const sessioniSorgente = new Set(selezionate.map((v) => v.sessionId));
-  // Gli eventi hanno una loro colonna e non conoscono la provenienza: quando si
-  // filtra per sorgente o per pagina di ingresso, le sessioni ammesse arrivano
-  // dalle visite.
+  // Gli eventi non conoscono né il browser né la provenienza: le sessioni
+  // ammesse arrivano sempre dalle visite. Così le pagine aperte dai robot
+  // spariscono insieme alle loro visite, anche quelle già in archivio.
   // I lead non hanno né la colonna delle visite interne né la provenienza:
   // l'unico filtro che li riguarda è il periodo, più la pagina da cui hanno
   // inviato quando si sta guardando una pagina di ingresso precisa.
   const dentroLead = { createdAt: { gte: da }, ...(ingresso ? { landingPath: ingresso } : {}) };
 
-  const filtraPerVisita = Boolean(sorgente || ingresso);
-  const sessioniAmmesse = filtraPerVisita ? [...sessioniSorgente] : null;
   const dentroEventi = {
     createdAt: { gte: da },
     ...(conMie ? {} : { interno: false }),
-    ...(sessioniAmmesse ? { sessionId: { in: sessioniAmmesse } } : {}),
+    sessionId: { in: [...sessioniSorgente] },
   };
 
   const [sessioni, pagineViste, lead, viste, schede, click, leadPerIngresso] =

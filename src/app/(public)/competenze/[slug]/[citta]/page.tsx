@@ -18,8 +18,9 @@ import { Chip } from "@/design/ui";
 import { db } from "@/lib/db";
 import { CURRENT_YEAR, PAGE_SIZE, fmt, paths, plural } from "@/lib/site";
 import { agencyCardSelect, agencyOrder, cityScopeIds, parsePage } from "@/modules/directory/listing";
+import { pagineEsistenti } from "@/modules/directory/pages";
 import { collectionPageJsonLd, pageMeta } from "@/modules/directory/seo";
-import { SKILL_CITY_MIN, cittaDiCompetenza, competenzaDaSlug, servizioPrevalente, whereCompetenza } from "@/modules/directory/skills";
+import { SKILL_CITY_MIN, SKILL_MIN, cittaDiCompetenza, competenzaDaSlug, servizioPrevalente, whereCompetenza } from "@/modules/directory/skills";
 
 export const revalidate = 3600;
 
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     path: paths.skillCity(d.c.slug, d.city.slug),
   });
   // Poche schede: la pagina serve a chi ci arriva, non ai motori di ricerca.
-  return d.totale >= SKILL_CITY_MIN ? meta : { ...meta, robots: { index: false, follow: true } };
+  return d.totale >= SKILL_CITY_MIN && d.c.totale >= SKILL_MIN && d.city.isCapital ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
 export default async function CompetenzaCittaPage({ params, searchParams }: { params: Params; searchParams: Search }) {
@@ -95,6 +96,8 @@ export default async function CompetenzaCittaPage({ params, searchParams }: { pa
           take: PAGE_SIZE,
         })
       : [];
+  const tutti = servizio ? paths.serviceCity(servizio.slug, city.slug) : null;
+  const tuttiEsiste = tutti ? (await pagineEsistenti([tutti])).has(tutti) : false;
   const vicine = altreCitta.filter((x) => x.slug !== city.slug).slice(0, 11);
 
   return (
@@ -165,9 +168,11 @@ export default async function CompetenzaCittaPage({ params, searchParams }: { pa
         <section className="mt-12">
           <div className="mb-5 flex items-center justify-between border-b border-line pb-3">
             <p className="t-kicker">Altri {servizio.plural.toLowerCase()} a {city.name}</p>
-            <Link href={paths.serviceCity(servizio.slug, city.slug)} className="t-kicker text-action hover:underline">
-              Tutti →
-            </Link>
+            {tutti && tuttiEsiste && (
+              <Link href={tutti} className="t-kicker text-action hover:underline">
+                Tutti →
+              </Link>
+            )}
           </div>
           <p className="t-meta mb-4 max-w-3xl">
             Non scrivono di fare {c.nome.toLowerCase()}, ma lavorano nella stessa categoria: chiedi nel preventivo.

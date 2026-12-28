@@ -1,5 +1,7 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { visitaUmana } from "@/lib/robot";
 import { fmt } from "@/lib/site";
 import { LeadTable } from "./lead/LeadTable";
 
@@ -16,13 +18,14 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
 }
 
 export default async function AdminHome() {
+  await requireAdmin();
   const since7 = new Date(Date.now() - 7 * 864e5);
   const since30 = new Date(Date.now() - 30 * 864e5);
   const [leads7, leads30, sold30, visits7, agencies, pages, forms, recent] = await Promise.all([
     db.lead.count({ where: { createdAt: { gte: since7 }, status: { not: "rejected" } } }),
     db.lead.count({ where: { createdAt: { gte: since30 }, status: { not: "rejected" } } }),
     db.lead.aggregate({ where: { status: "sold", soldAt: { gte: since30 } }, _sum: { soldPrice: true }, _count: true }),
-    db.visit.count({ where: { createdAt: { gte: since7 } } }),
+    db.visit.count({ where: { createdAt: { gte: since7 }, interna: false, ...visitaUmana } }),
     db.agency.count({ where: { published: true } }),
     db.landingPage.count({ where: { published: true } }),
     db.form.count({ where: { status: "active" } }),

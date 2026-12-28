@@ -12,7 +12,7 @@ export async function GET() {
     db.review.count(),
     db.city.count({ where: { agencies: { some: { published: true } } } }),
     db.service.findMany({ where: { active: true }, select: { slug: true, plural: true }, orderBy: { position: "asc" } }),
-    db.landingPage.findMany({ where: { published: true }, select: { path: true }, take: 40, orderBy: { updatedAt: "desc" } }),
+    db.landingPage.findMany({ where: { published: true, kind: "service_city" }, select: { path: true }, take: 40, orderBy: [{ resultCount: "desc" }, { path: "asc" }] }),
   ]);
 
   const righe = [

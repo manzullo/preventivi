@@ -13,7 +13,10 @@ import { QuoteBox } from "@/components/QuoteCta";
 import { Rating } from "@/design/ui";
 import { db } from "@/lib/db";
 import { absoluteUrl, fmt, paths, plural } from "@/lib/site";
-import { pageMeta } from "@/modules/directory/seo";
+import { settings } from "@/lib/settings";
+import { recensioniIndicizzabili } from "@/modules/directory/indicizzazione";
+import { pagineEsistenti } from "@/modules/directory/pages";
+import { pageMeta, recensioniJsonLd } from "@/modules/directory/seo";
 import { parseExternal } from "@/modules/ranking/score";
 
 export const revalidate = 1800;
@@ -32,6 +35,10 @@ async function getAgenzia(slug: string) {
       slug: true,
       name: true,
       published: true,
+      description: true,
+      claimed: true,
+      verified: true,
+      _count: { select: { reviews: true } },
       rating: true,
       reviewCount: true,
       logoUrl: true,
@@ -64,6 +71,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       ? `Tutte le ${fmt(n)} recensioni di ${a.name}${dove}: voto, autore, mese e link all'originale. Filtra per fonte e per stelle.`
       : `Recensioni di ${a.name}${dove}. Nessuna recensione pubblica registrata finora: qui compaiono appena arrivano, con la fonte.`,
     path: percorso(a.slug),
+    noindex: !recensioniIndicizzabili(a, a._count.reviews, await settings.seo()),
   });
 }
 
@@ -142,43 +150,21 @@ export default async function RecensioniAgenzia({ params, searchParams }: { para
 
   const crumbs = [
     { name: "Home", href: "/" },
-    ...(a.city ? [{ name: a.city.name, href: paths.city(a.city.slug) }] : []),
+    ...(a.city && (await pagineEsistenti([paths.city(a.city.slug)])).size ? [{ name: a.city.name, href: paths.city(a.city.slug) }] : []),
     { name: a.name, href: paths.agency(a.slug) },
     { name: "Recensioni", href: base },
   ];
 
-  // Dati strutturati: le recensioni di questa pagina, appese al professionista.
-  // Serve a farsi citare con il voto anche quando in SERP compare questa pagina.
+  // Dati strutturati: la stessa entità della scheda, con le sole recensioni
+  // raccolte da noi (recensioniJsonLd spiega perché).
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": `${absoluteUrl(paths.agency(a.slug))}#professionista`,
     name: a.name,
     url: absoluteUrl(paths.agency(a.slug)),
     ...(a.city ? { address: { "@type": "PostalAddress", addressLocality: a.city.name, addressCountry: "IT" } } : {}),
-    ...(media && totaleTutte
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: Number(media.toFixed(1)),
-            reviewCount: totaleTutte,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        }
-      : {}),
-    ...(righe.length
-      ? {
-          review: righe.slice(0, 10).map((r) => ({
-            "@type": "Review",
-            ...(r.author ? { author: { "@type": "Person", name: r.author } } : {}),
-            reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-            ...(r.text ? { reviewBody: r.text.slice(0, 600) } : {}),
-            ...(r.publishedAt ? { datePublished: r.publishedAt.toISOString().slice(0, 10) } : {}),
-            ...(r.sourceUrl ? { url: r.sourceUrl } : {}),
-            publisher: { "@type": "Organization", name: etichetta(r.source) },
-          })),
-        }
-      : {}),
+    ...recensioniJsonLd(righe),
   };
 
   return (

@@ -3,8 +3,10 @@
 // si pubblica. Sitemap e footer leggono da qui, i listing contano dal vivo.
 
 import { db } from "@/lib/db";
-import { pageMeta } from "./seo";
+import { settings } from "@/lib/settings";
 import { PUBLISH_THRESHOLD, paths } from "@/lib/site";
+import { elencoIndicizzabile } from "./indicizzazione";
+import { pageMeta } from "./seo";
 import { descriptions, titles } from "./seo";
 
 type Upsert = {
@@ -148,10 +150,18 @@ export async function rebuildLandingPages(): Promise<{
     data: { published: false, resultCount: 0 },
   });
 
+  // Si scrivono solo le pagine cambiate: riscriverle tutte segnava la stessa
+  // data su ogni riga, e updatedAt finisce nella sitemap.
+  const esistenti = new Map((await db.landingPage.findMany()).map((p) => [p.path, p]));
+  const cambiate = rows.filter((r) => {
+    const gia = esistenti.get(r.path);
+    return !gia || (Object.keys(r) as (keyof Upsert)[]).some((k) => (r[k] ?? null) !== (gia[k] ?? null));
+  });
+
   const CHUNK = 200;
-  for (let i = 0; i < rows.length; i += CHUNK) {
+  for (let i = 0; i < cambiate.length; i += CHUNK) {
     await db.$transaction(
-      rows.slice(i, i + CHUNK).map((r) =>
+      cambiate.slice(i, i + CHUNK).map((r) =>
         db.landingPage.upsert({
           where: { path: r.path },
           create: r,
@@ -214,9 +224,9 @@ export async function pagineEsistenti(percorsi: string[]): Promise<Set<string>> 
   return new Set(righe.map((r) => r.path));
 }
 
-/** Override manuale di title/description di una LandingPage (admin "SEO pagine"). */
+/** Override manuale di title/description di una LandingPage (admin "SEO pagine") e quante schede ha. */
 export async function landingMeta(path: string) {
-  return db.landingPage.findUnique({ where: { path }, select: { metaTitle: true, metaDescription: true } });
+  return db.landingPage.findUnique({ where: { path }, select: { metaTitle: true, metaDescription: true, resultCount: true } });
 }
 
 /**
@@ -229,7 +239,20 @@ export async function landingIntro(path: string): Promise<string | null> {
   return r?.intro?.trim() || null;
 }
 
-export async function pageMetaWithOverride(o: { title: string; description: string; path: string; noindex?: boolean }) {
+/**
+ * Metadata di una pagina con i testi del pannello. Per gli elenchi si passa
+ * `schede`, quante ne ha adesso: sotto soglia la pagina si dichiara noindex.
+ * Se la LandingPage ha già il suo conteggio vale quello, che è lo stesso letto
+ * dalla sitemap: le due cose non devono mai contraddirsi. `elenco` è la pagina
+ * da cui prenderlo quando l'indirizzo è un altro modo di chiamarla.
+ */
+export async function pageMetaWithOverride(o: { title: string; description: string; path: string; noindex?: boolean; schede?: number; elenco?: string }) {
+  const { schede, elenco, ...meta } = o;
   const ov = await landingMeta(o.path);
-  return pageMeta({ ...o, title: ov?.metaTitle?.trim() || o.title, description: ov?.metaDescription?.trim() || o.description });
+  let noindex = o.noindex;
+  if (schede !== undefined && !noindex) {
+    const [seo, riga] = await Promise.all([settings.seo(), elenco ? landingMeta(elenco) : ov]);
+    noindex = !elencoIndicizzabile(riga?.resultCount ?? schede, seo);
+  }
+  return pageMeta({ ...meta, noindex, title: ov?.metaTitle?.trim() || o.title, description: ov?.metaDescription?.trim() || o.description });
 }

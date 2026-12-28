@@ -41,6 +41,12 @@ export async function SiteFooter() {
   });
 
   const posts = await db.page.count({ where: { kind: "blog", published: true } });
+  // Privacy e cookie sono pagine del pannello: il link c'è quando la pagina c'è.
+  const legali = await db.page.findMany({
+    where: { slug: { in: ["privacy", "cookie"] }, published: true, kind: { not: "blog" } },
+    select: { slug: true },
+    orderBy: { slug: "desc" },
+  });
   const regionNames = new Map(
     (await db.region.findMany({ select: { slug: true, name: true } })).map((r) => [paths.region(r.slug), r.name]),
   );
@@ -113,12 +119,11 @@ export async function SiteFooter() {
           <span>
             © {CURRENT_YEAR} {SITE_NAME}
           </span>
-          <Link href="/privacy/" className="hover:text-action">
-            Privacy
-          </Link>
-          <Link href="/cookie/" className="hover:text-action">
-            Cookie
-          </Link>
+          {legali.map(({ slug }) => (
+            <Link key={slug} href={`/${slug}/`} className="hover:text-action">
+              {slug === "privacy" ? "Privacy" : "Cookie"}
+            </Link>
+          ))}
         </p>
       </div>
     </footer>

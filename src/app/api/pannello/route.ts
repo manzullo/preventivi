@@ -18,7 +18,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { ROBOT_SQL } from "@/lib/robot";
+import { BROWSER_VECCHIO_SQL, ROBOT_SQL } from "@/lib/robot";
 import { analisi, elenchi, paginaDiElenco, richieste as ultimeRichieste } from "@/modules/pannello/dati";
 
 export const dynamic = "force-dynamic";
@@ -68,6 +68,7 @@ export async function GET(req: Request) {
       FROM "Visit"
       WHERE interna = false AND "createdAt" >= ${dal}
         AND "userAgent" IS NOT NULL AND "userAgent" !~* ${ROBOT_SQL}
+        AND NOT ("userAgent" ~ ${BROWSER_VECCHIO_SQL} AND referrer IS NULL AND "utmSource" IS NULL AND gclid IS NULL)
       GROUP BY g`,
     db.$queryRaw<{ g: string; n: number }[]>`
       SELECT to_char(("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Europe/Rome', 'YYYY-MM-DD') AS g, count(*)::int AS n

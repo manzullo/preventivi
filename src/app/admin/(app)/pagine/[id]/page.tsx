@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { removePage, savePage } from "@/app/admin/page-actions";
@@ -12,6 +13,7 @@ function F({ label, children, wide }: { label: string; children: React.ReactNode
 }
 
 export default async function PageEdit({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Search }) {
+  await requireAdmin();
   const { id } = await params;
   const sp = await searchParams;
   const isNew = id === "nuova";
