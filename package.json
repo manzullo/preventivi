@@ -13,6 +13,7 @@
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
     "pages:rebuild": "tsx scripts/rebuild-pages.ts",
+    "seo:misura": "tsx scripts/seo-misura.ts",
     "score": "tsx scripts/recalc-score.ts",
     "fixture": "tsx scripts/seed-fixture.ts",
     "fixture:clear": "tsx scripts/seed-fixture.ts --clear",

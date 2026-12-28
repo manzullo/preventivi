@@ -21,6 +21,7 @@ import { budgetStats, recentRequests, relatedPosts } from "@/modules/directory/p
 import { settings } from "@/lib/settings";
 import { db } from "@/lib/db";
 import { landingIntro, pageMetaWithOverride, publishedPages } from "@/modules/directory/pages";
+import { lavoriInCitta } from "@/modules/directory/skills";
 import { resolveTwo } from "@/modules/directory/resolve";
 import { descriptions, headings, sottotitoli, titles } from "@/modules/directory/seo";
 
@@ -42,12 +43,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       title: `${r.alias.label} a ${r.city.name}: ${fmt(n)} professionisti a confronto`,
       description: `${chi} a ${r.city.name}: ${fmt(n)} professionisti ordinati per recensioni pubbliche, con fonte e link. Preventivi gratis.`,
       path: `/${r.alias.slug}/${r.city.slug}/`,
+      schede: n,
+      elenco: paths.serviceCity(r.service.slug, r.city.slug),
     });
   }
   return pageMetaWithOverride({
     title: titles.serviceCity(r.service.plural, r.city.name),
     description: descriptions.serviceCity(r.service.plural, r.city.name, n),
     path: paths.serviceCity(r.service.slug, r.city.slug),
+    schede: n,
   });
 }
 
@@ -93,11 +97,12 @@ export default async function Page({ params, searchParams }: { params: Params; s
   // Link interno: città vicine con la stessa pagina pubblicata, altri servizi
   // nella stessa città.
   const near = await nearestCapitals(city, 8);
-  const [nearPages, otherServices] = await Promise.all([
+  const [nearPages, otherServices, lavori] = await Promise.all([
     near.length
       ? publishedPages({ kind: "service_city", serviceId: service.id, cityIds: near.map((c) => c.id) })
       : Promise.resolve([]),
     publishedPages({ kind: "service_city", cityId: city.id, take: 8 }),
+    lavoriInCitta(service.slug, city.slug, ids),
   ]);
   const nearOrdered = near
     .map((c) => nearPages.find((p) => p.city?.slug === c.slug))
@@ -152,6 +157,19 @@ export default async function Page({ params, searchParams }: { params: Params; s
         recent={recent}
         heroStile={site.heroStyle}
       />
+
+      {lavori.length > 0 && (
+        <section className="mt-14">
+          <SectionHead kicker="Il lavoro preciso" title={`Lavori richiesti a ${city.name}`} />
+          <div className="flex flex-wrap gap-2">
+            {lavori.map((l) => (
+              <Chip key={l.href} href={l.href}>
+                {l.nome}
+              </Chip>
+            ))}
+          </div>
+        </section>
+      )}
 
       {(nearOrdered.length > 0 || others.length > 0) && (
         <section className="mt-14 grid gap-10 md:grid-cols-2">

@@ -186,7 +186,11 @@ export async function esegui(nome: string, argomenti: Argomenti = {}): Promise<u
   const da = new Date(Date.now() - giorni * 24 * 3600 * 1000);
   const periodo = { createdAt: { gte: da } };
   const visiteVere = { ...periodo, interna: false, ...visitaUmana };
-  const eventiVeri = { ...periodo, interno: false };
+  // Gli eventi non conoscono il browser: valgono quelli delle visite che contano.
+  const eventiVeri = async () => {
+    const sessioni = await db.visit.findMany({ where: visiteVere, select: { sessionId: true }, distinct: ["sessionId"] });
+    return { ...periodo, interno: false, sessionId: { in: sessioni.map((v) => v.sessionId) } };
+  };
 
   switch (nome) {
     case "riepilogo_traffico": {
@@ -204,10 +208,11 @@ export async function esegui(nome: string, argomenti: Argomenti = {}): Promise<u
       // però con sé la pagina su cui è avvenuto, quindi una pagina aperta si
       // riconosce anche nelle visite più vecchie: si contano le coppie
       // visita-pagina distinte, che è poi la definizione di pagina vista.
+      const eventi = await eventiVeri();
       const [visite, aperture, lead, venduti] = await Promise.all([
         db.visit.count({ where: visiteVere }),
         db.analyticsEvent.findMany({
-          where: { ...eventiVeri, path: { not: null } },
+          where: { ...eventi, path: { not: null } },
           select: { sessionId: true, path: true },
           distinct: ["sessionId", "path"],
         }),
@@ -295,17 +300,18 @@ export async function esegui(nome: string, argomenti: Argomenti = {}): Promise<u
 
     case "agenzie_piu_viste": {
       const quante = numero(argomenti, "quante", 20);
+      const eventi = await eventiVeri();
       const [viste, click] = await Promise.all([
         db.analyticsEvent.groupBy({
           by: ["agencyId"],
-          where: { ...eventiVeri, type: "impression", agencyId: { not: null } },
+          where: { ...eventi, type: "impression", agencyId: { not: null } },
           _count: true,
           orderBy: { _count: { agencyId: "desc" } },
           take: quante,
         }),
         db.analyticsEvent.groupBy({
           by: ["agencyId"],
-          where: { ...eventiVeri, type: "card_click", agencyId: { not: null } },
+          where: { ...eventi, type: "card_click", agencyId: { not: null } },
           _count: true,
         }),
       ]);

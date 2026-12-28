@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         title: titles.service(r.service.plural),
         description: descriptions.service(r.service.plural, n),
         path: paths.service(r.service.slug),
+        schede: n,
       });
     }
     case "city": {
@@ -40,6 +41,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         title: titles.city(r.city.name),
         description: descriptions.city(r.city.name, n),
         path: paths.city(r.city.slug),
+        schede: n,
       });
     }
     case "region": {
@@ -48,6 +50,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         title: titles.region(r.region.name, n),
         description: descriptions.region(r.region.name, n),
         path: paths.region(r.region.slug),
+        schede: n,
       });
     }
     case "comparison": {
@@ -56,6 +59,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         title: titles.comparison(r.service.plural),
         description: descriptions.comparison(r.service.plural, n),
         path: paths.comparison(r.service.slug),
+        schede: n,
       });
     }
     case "alternative":
@@ -76,6 +80,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         title: `${r.alias.label}: ${fmt(n)} professionisti a confronto (${CURRENT_YEAR})`,
         description: r.alias.intro?.slice(0, 155) ?? descriptions.service(r.service.plural, n),
         path: `/${r.alias.slug}/`,
+        schede: n,
+        elenco: paths.service(r.service.slug),
       });
     }
   }

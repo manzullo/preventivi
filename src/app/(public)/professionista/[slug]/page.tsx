@@ -14,7 +14,10 @@ import { topAgencies } from "@/modules/directory/listing";
 import { agencyJsonLd, descriptions, pageMeta, titles } from "@/modules/directory/seo";
 import { factSummary } from "@/modules/directory/summary";
 import { agencyFaq, faqJsonLd } from "@/modules/directory/faq";
-import { publishedPages } from "@/modules/directory/pages";
+import { schedaIndicizzabile } from "@/modules/directory/indicizzazione";
+import { pagineEsistenti } from "@/modules/directory/pages";
+import { paginaCompetenzaCitta } from "@/modules/directory/skills";
+import { slugify } from "@/modules/ingest/normalize";
 import { settings } from "@/lib/settings";
 import { parseExternal } from "@/modules/ranking/score";
 
@@ -42,6 +45,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: a.metaTitle?.trim() || titles.agency(a.name, a.city?.name),
     description: a.metaDescription?.trim() || descriptions.agency(a.name, a.city?.name, a.services.map((s) => s.service.name)),
     path: paths.agency(a.slug),
+    noindex: !schedaIndicizzabile(a, await settings.seo()),
   });
 }
 
@@ -62,22 +66,40 @@ export default async function AgencyPage({ params, searchParams }: { params: Par
       })
     : [];
 
-  // Link interni keyword-rich solo verso pagine servizio × città pubblicate.
-  const cityPages = a.city ? await publishedPages({ kind: "service_city", cityId: a.city.id }) : [];
-  const hasPair = (serviceSlug: string) => cityPages.some((p) => p.service?.slug === serviceSlug);
-  const bodyLinks = a.city ? a.services.filter((s) => hasPair(s.service.slug)).slice(0, 3) : [];
+  // Link interni solo verso pagine che esistono. Chi sta in un comune piccolo,
+  // che di suo non ha elenchi, rimanda a quelli del capoluogo: la sua scheda è
+  // lì dentro, e senza questo passaggio resterebbe senza un elenco sopra.
+  const capoluogo = a.city && !a.city.isCapital && a.city.capitalSlug
+    ? await db.city.findUnique({ where: { slug: a.city.capitalSlug }, select: { slug: true, name: true } })
+    : null;
+  const zone = [a.city, capoluogo].filter((c) => c !== null);
+  const esistono = await pagineEsistenti([
+    ...a.services.map((s) => paths.service(s.service.slug)),
+    ...zone.flatMap((c) => [paths.city(c.slug), ...a.services.map((s) => paths.serviceCity(s.service.slug, c.slug))]),
+  ]);
+  const elencoDi = (serviceSlug: string) => {
+    const c = zone.find((z) => esistono.has(paths.serviceCity(serviceSlug, z.slug)));
+    return c ? { href: paths.serviceCity(serviceSlug, c.slug), citta: c.name } : null;
+  };
+  const elencoPrimario = primary ? elencoDi(primary.slug) : null;
+  const bodyLinks = a.services.flatMap((s) => {
+    const e = elencoDi(s.service.slug);
+    return e ? [{ slug: s.service.slug, plural: s.service.plural, ...e }] : [];
+  }).slice(0, 3);
 
   const crumbs = [{ name: "Home", href: "/" }];
-  if (primary) crumbs.push({ name: primary.plural, href: paths.service(primary.slug) });
-  if (a.city && primary) {
-    // La pagina servizio × città esiste solo sopra PUBLISH_THRESHOLD: dove non
-    // c'è, la briciola porta alla pagina della città, che esiste sempre.
-    crumbs.push({
-      name: a.city.name,
-      href: hasPair(primary.slug) ? paths.serviceCity(primary.slug, a.city.slug) : paths.city(a.city.slug),
-    });
+  if (primary && esistono.has(paths.service(primary.slug))) crumbs.push({ name: primary.plural, href: paths.service(primary.slug) });
+  if (elencoPrimario) crumbs.push({ name: elencoPrimario.citta, href: elencoPrimario.href });
+  else {
+    const c = zone.find((z) => esistono.has(paths.city(z.slug)));
+    if (c) crumbs.push({ name: c.name, href: paths.city(c.slug) });
   }
   crumbs.push({ name: a.name, href: paths.agency(a.slug) });
+
+  // Le competenze che in zona hanno una pagina loro diventano link.
+  const pagineCompetenza = await paginaCompetenzaCitta();
+  const linkCompetenza = (nome: string) =>
+    zone.map((c) => paths.skillCity(slugify(nome), c.slug)).find((href) => pagineCompetenza.has(href));
 
   const quoteHref = paths.quote({ professionista: a.slug, servizio: primary?.slug, citta: a.city?.slug });
   const site = await settings.site();
@@ -132,15 +154,17 @@ export default async function AgencyPage({ params, searchParams }: { params: Par
           )}
           {a.services.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-2">
-              {a.services.map((s) => (
-                <Link
-                  key={s.service.slug}
-                  href={a.city && hasPair(s.service.slug) ? paths.serviceCity(s.service.slug, a.city.slug) : paths.service(s.service.slug)}
-                  className="rounded-pill bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink hover:bg-tonal hover:text-action"
-                >
-                  {s.service.name}
-                </Link>
-              ))}
+              {a.services.map(({ service: s }) => {
+                const href = elencoDi(s.slug)?.href ?? (esistono.has(paths.service(s.slug)) ? paths.service(s.slug) : null);
+                const stile = "rounded-pill bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink";
+                return href ? (
+                  <Link key={s.slug} href={href} className={`${stile} hover:bg-tonal hover:text-action`}>
+                    {s.name}
+                  </Link>
+                ) : (
+                  <span key={s.slug} className={stile}>{s.name}</span>
+                );
+              })}
             </div>
           )}
           {(a.description ?? factSummary(a)) && (
@@ -150,20 +174,26 @@ export default async function AgencyPage({ params, searchParams }: { params: Par
             <div className="mt-6">
               <p className="t-kicker mb-2">Competenze</p>
               <div className="flex flex-wrap gap-1.5">
-                {skills.map((sk) => (
-                  <span key={sk} className="rounded-pill border border-line px-2.5 py-1 text-xs font-semibold text-ink-2">{sk}</span>
-                ))}
+                {skills.map((sk) => {
+                  const href = linkCompetenza(sk);
+                  const stile = "rounded-pill border border-line px-2.5 py-1 text-xs font-semibold";
+                  return href ? (
+                    <Link key={sk} href={href} className={`${stile} text-action hover:border-ink/25`}>{sk}</Link>
+                  ) : (
+                    <span key={sk} className={`${stile} text-ink-2`}>{sk}</span>
+                  );
+                })}
               </div>
             </div>
           )}
-          {bodyLinks.length > 0 && a.city && (
+          {bodyLinks.length > 0 && (
             <p className="t-meta mt-5 max-w-3xl">
               Confronta {a.name} con le altre{" "}
               {bodyLinks.map((s, i) => (
-                <span key={s.service.slug}>
+                <span key={s.slug}>
                   {i > 0 && (i === bodyLinks.length - 1 ? " e " : ", ")}
-                  <Link href={paths.serviceCity(s.service.slug, a.city!.slug)} className="font-semibold text-action">
-                    {s.service.plural.toLowerCase()} a {a.city!.name}
+                  <Link href={s.href} className="font-semibold text-action">
+                    {s.plural.toLowerCase()} a {s.citta}
                   </Link>
                 </span>
               ))}
@@ -323,9 +353,9 @@ export default async function AgencyPage({ params, searchParams }: { params: Par
             action={
               // Senza la pagina servizio × città il link non si mostra: le
               // professionisti simili restano, il rimando a una pagina che non esiste no.
-              primary && hasPair(primary.slug) && (
-                <Link href={paths.serviceCity(primary.slug, a.city.slug)} className="t-meta font-bold text-action">
-                  Tutte le {primary.plural.toLowerCase()} a {a.city.name} →
+              primary && elencoPrimario && (
+                <Link href={elencoPrimario.href} className="t-meta font-bold text-action">
+                  Tutte le {primary.plural.toLowerCase()} a {elencoPrimario.citta} →
                 </Link>
               )
             }

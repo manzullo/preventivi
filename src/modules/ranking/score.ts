@@ -86,7 +86,7 @@ export async function recalcAllScores(): Promise<{ agencies: number; globalMean:
   const C = await globalMean();
   const now = new Date();
   const agencies = await db.agency.findMany({
-    select: { id: true, externalRatings: true, reviews: { select: { rating: true, publishedAt: true, createdAt: true } } },
+    select: { id: true, rating: true, reviewCount: true, updatedAt: true, externalRatings: true, reviews: { select: { rating: true, publishedAt: true, createdAt: true } } },
   });
 
   const CHUNK = 200;
@@ -96,9 +96,12 @@ export async function recalcAllScores(): Promise<{ agencies: number; globalMean:
       slice.map((a) => {
         // Recensione importata senza data: vale la data in cui l'abbiamo letta dalla fonte.
         const s = computeScore(a.reviews.map((r) => ({ rating: r.rating, publishedAt: r.publishedAt ?? r.createdAt })), C, now, parseExternal(a.externalRatings));
+        // Il punteggio scende da solo con il tempo: non è una modifica della
+        // scheda. updatedAt si muove solo se cambia ciò che si legge in pagina.
+        const cambiata = s.rating !== a.rating || s.reviewCount !== a.reviewCount;
         return db.agency.update({
           where: { id: a.id },
-          data: { score: s.score, rating: s.rating, reviewCount: s.reviewCount, scoredAt: now },
+          data: { score: s.score, rating: s.rating, reviewCount: s.reviewCount, scoredAt: now, updatedAt: cambiata ? now : a.updatedAt },
         });
       }),
     );

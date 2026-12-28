@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { visitaUmana } from "@/lib/robot";
 import { fmt } from "@/lib/site";
 import { LeadTable } from "./lead/LeadTable";
 
@@ -24,7 +25,7 @@ export default async function AdminHome() {
     db.lead.count({ where: { createdAt: { gte: since7 }, status: { not: "rejected" } } }),
     db.lead.count({ where: { createdAt: { gte: since30 }, status: { not: "rejected" } } }),
     db.lead.aggregate({ where: { status: "sold", soldAt: { gte: since30 } }, _sum: { soldPrice: true }, _count: true }),
-    db.visit.count({ where: { createdAt: { gte: since7 } } }),
+    db.visit.count({ where: { createdAt: { gte: since7 }, interna: false, ...visitaUmana } }),
     db.agency.count({ where: { published: true } }),
     db.landingPage.count({ where: { published: true } }),
     db.form.count({ where: { status: "active" } }),

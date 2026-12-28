@@ -2,6 +2,7 @@
 // Sono un elenco di testi dentro Agency.skills, non una tabella: qui si contano,
 // si trasformano in indirizzi leggibili e si interrogano.
 import { db } from "@/lib/db";
+import { paths } from "@/lib/site";
 import { slugify } from "@/modules/ingest/normalize";
 
 /** Sotto questa soglia una competenza non merita una pagina: troppo poche schede. */
@@ -160,4 +161,43 @@ export async function servizioPrevalente(nome: string, cityIds?: string[]): Prom
     else conta.set(r.service.slug, { s: r.service, n: 1 });
   }
   return [...conta.values()].sort((a, b) => b.n - a.n)[0]?.s ?? null;
+}
+
+/** Le coppie competenza × città con una pagina loro, rilette al massimo ogni ora: le chiede ogni scheda. */
+let coppieLette: { quando: number; insieme: Promise<Set<string>> } | null = null;
+const ORA = 3600_000;
+
+export function paginaCompetenzaCitta(): Promise<Set<string>> {
+  if (!coppieLette || Date.now() - coppieLette.quando > ORA) {
+    const insieme = coppieCompetenzaCitta().then((l) => new Set(l.map((x) => paths.skillCity(x.skill, x.citta))));
+    // Una lettura fallita non resta in memoria per un'ora.
+    insieme.catch(() => { coppieLette = null; });
+    coppieLette = { quando: Date.now(), insieme };
+  }
+  return coppieLette.insieme;
+}
+
+/**
+ * I lavori precisi che i professionisti di un servizio dichiarano in una città
+ * ("Riparazione caldaia" dentro Idraulici a Roma), solo se hanno una pagina.
+ */
+export async function lavoriInCitta(serviceSlug: string, cittaSlug: string, cityIds: string[], quanti = 12): Promise<{ nome: string; href: string; totale: number }[]> {
+  const [pagine, righe] = await Promise.all([
+    paginaCompetenzaCitta(),
+    db.agency.findMany({
+      where: { published: true, cityId: { in: cityIds }, services: { some: { service: { slug: serviceSlug } } } },
+      select: { skills: true },
+    }),
+  ]);
+  const conta = new Map<string, { nome: string; href: string; totale: number }>();
+  for (const r of righe) {
+    for (const nome of new Set(Array.isArray(r.skills) ? r.skills.map((s) => String(s).trim()) : [])) {
+      const href = paths.skillCity(slugify(nome), cittaSlug);
+      if (!pagine.has(href)) continue;
+      const c = conta.get(href);
+      if (c) c.totale += 1;
+      else conta.set(href, { nome, href, totale: 1 });
+    }
+  }
+  return [...conta.values()].sort((a, b) => b.totale - a.totale || a.nome.localeCompare(b.nome)).slice(0, quanti);
 }
