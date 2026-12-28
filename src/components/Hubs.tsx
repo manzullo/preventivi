@@ -20,7 +20,7 @@ import { contaFiltri,
   topAgencies,
 } from "@/modules/directory/listing";
 import { aliasFaq, listingFaq, listingGuide, varianti } from "@/modules/directory/listingFaq";
-import { landingIntro, publishedPages } from "@/modules/directory/pages";
+import { landingIntro, pagineEsistenti, publishedPages } from "@/modules/directory/pages";
 import { budgetStats, recentRequests, relatedPosts } from "@/modules/directory/proof";
 import { settings } from "@/lib/settings";
 import { headings, itemListJsonLd, sottotitoli, titles } from "@/modules/directory/seo";
@@ -210,7 +210,7 @@ export async function CityHub({ city, sp }: { city: City & { region: Region | nu
   ]);
   const ctx = { cityName: city.name, total: listing.total, reviewCount: reviews._sum.reviewCount ?? 0, budgetMedian: budget.median, budgetSamples: budget.samples };
   const crumbs = [{ name: "Home", href: "/" }];
-  if (city.region) crumbs.push({ name: city.region.name, href: paths.region(city.region.slug) });
+  if (city.region && (await pagineEsistenti([paths.region(city.region.slug)])).size) crumbs.push({ name: city.region.name, href: paths.region(city.region.slug) });
   crumbs.push({ name: city.name, href: paths.city(city.slug) });
   return (
     <Shell>

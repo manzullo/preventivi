@@ -15,6 +15,7 @@ import { db } from "@/lib/db";
 import { absoluteUrl, fmt, paths, plural } from "@/lib/site";
 import { settings } from "@/lib/settings";
 import { recensioniIndicizzabili } from "@/modules/directory/indicizzazione";
+import { pagineEsistenti } from "@/modules/directory/pages";
 import { pageMeta } from "@/modules/directory/seo";
 import { parseExternal } from "@/modules/ranking/score";
 
@@ -149,7 +150,7 @@ export default async function RecensioniAgenzia({ params, searchParams }: { para
 
   const crumbs = [
     { name: "Home", href: "/" },
-    ...(a.city ? [{ name: a.city.name, href: paths.city(a.city.slug) }] : []),
+    ...(a.city && (await pagineEsistenti([paths.city(a.city.slug)])).size ? [{ name: a.city.name, href: paths.city(a.city.slug) }] : []),
     { name: a.name, href: paths.agency(a.slug) },
     { name: "Recensioni", href: base },
   ];
