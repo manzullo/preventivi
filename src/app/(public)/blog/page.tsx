@@ -10,8 +10,8 @@ import { pageMeta } from "@/modules/directory/seo";
 export const revalidate = 3600;
 
 export const metadata: Metadata = pageMeta({
-  title: "Blog: come scegliere il professionista giusta",
-  description: "Guide pratiche per scegliere professionisti SEO, Google Ads, social e web in Italia: cosa chiedere, quanto costa, come leggere le recensioni.",
+  title: "Guide ai prezzi: quanto costano i lavori in casa",
+  description: "Quanto costano i lavori in casa, con la fonte di ogni prezzo: cosa fa salire il conto, cosa chiedere nel preventivo e quando il lavoro non serve.",
   path: "/blog/",
 });
 
@@ -26,8 +26,8 @@ export default async function BlogIndex() {
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog/" }]} />
       <header className="mb-8">
         <Kicker className="mb-2">Blog</Kicker>
-        <h1 className="t-h1">Guide per scegliere bene</h1>
-        <p className="t-lead mt-3 max-w-3xl">Cosa chiedere a un professionista, quanto costa davvero, come leggere le recensioni.</p>
+        <h1 className="t-h1">Quanto costano i lavori in casa</h1>
+        <p className="t-lead mt-3 max-w-3xl">Ogni prezzo ha la sua fonte. Trovi anche cosa chiedere nel preventivo e quando il lavoro non serve.</p>
       </header>
       {posts.length === 0 ? (
         <EmptyState title="Nessun articolo ancora." text="Intanto puoi descrivere il lavoro: ti proponiamo una selezione di professionisti." primary={{ href: paths.quote(), label: "Chiedi un preventivo" }} />

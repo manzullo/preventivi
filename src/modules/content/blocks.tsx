@@ -4,7 +4,8 @@
 //   [classifica servizio="seo" citta="roma" numero="10"]  tabella numerata
 //   [numeri servizio="seo" citta="roma"]  quanti professionisti, recensioni, budget mediano
 //   [faq servizio="seo" citta="roma"]  domande e risposte dai dati
-//   [preventivi]  riquadro per il modulo multi-preventivo
+//   [preventivi]  riquadro per il modulo multi-preventivo; con servizio="idraulici"
+//     (e lavoro="Riparazione perdite acqua", citta="roma") il modulo parte già compilato
 //   [link servizio="seo" citta="roma" testo="professionisti SEO a Roma"]  link interno
 //   [citta servizio="agenzie-seo" numero="12"]  le città dove esiste la pagina
 import Link from "next/link";
@@ -42,6 +43,18 @@ export function parseBlocks(body: string): Block[] {
   if (last < body.length) out.push({ kind: "md", text: body.slice(last) });
   return out;
 }
+
+/**
+ * La richiesta di preventivo di un articolo: gli attributi del primo
+ * [preventivi ...]. Serve anche all'invito in fondo alla pagina, che così porta
+ * allo stesso modulo già compilato senza campi in più nel database.
+ */
+export function richiestaDi(body: string): { servizio?: string; lavoro?: string; citta?: string } {
+  const b = parseBlocks(body).find((x) => x.kind === "code" && x.name === "preventivi");
+  return b?.kind === "code" ? parametriRichiesta(b.attrs) : {};
+}
+
+const parametriRichiesta = ({ servizio, lavoro, citta }: Record<string, string>) => ({ servizio, lavoro, citta });
 
 async function scope(attrs: Record<string, string>) {
   const serviceSlug = attrs.servizio || undefined;
@@ -258,7 +271,7 @@ export async function ArticleBody({ body }: { body: string }) {
       {await Promise.all(
         blocks.map(async (b, i) => {
           if (b.kind === "md") return <div key={i} dangerouslySetInnerHTML={{ __html: renderMarkdown(b.text) }} />;
-          if (b.name === "preventivi") return <div key={i} className="not-prose my-10"><QuoteBox href={paths.quote()} position="mid" /></div>;
+          if (b.name === "preventivi") return <div key={i} className="not-prose my-10"><QuoteBox href={paths.quote(parametriRichiesta(b.attrs))} position="mid" /></div>;
           if (b.name === "professionisti") return <Agenzie key={i} attrs={b.attrs} />;
           if (b.name === "classifica") return <Classifica key={i} attrs={b.attrs} />;
           if (b.name === "citta") return <Citta key={i} attrs={b.attrs} />;

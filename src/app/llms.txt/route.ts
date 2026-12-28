@@ -7,12 +7,13 @@ import { SITE_NAME, absoluteUrl, fmt } from "@/lib/site";
 export const revalidate = 86400;
 
 export async function GET() {
-  const [professionisti, recensioni, citta, servizi, pagine] = await Promise.all([
+  const [professionisti, recensioni, citta, servizi, pagine, guide] = await Promise.all([
     db.agency.count({ where: { published: true } }),
     db.review.count(),
     db.city.count({ where: { agencies: { some: { published: true } } } }),
     db.service.findMany({ where: { active: true }, select: { slug: true, plural: true }, orderBy: { position: "asc" } }),
     db.landingPage.findMany({ where: { published: true }, select: { path: true }, take: 40, orderBy: { updatedAt: "desc" } }),
+    db.page.findMany({ where: { kind: "blog", published: true }, select: { slug: true, title: true, description: true }, orderBy: { publishedAt: "desc" } }),
   ]);
 
   const righe = [
@@ -34,6 +35,7 @@ export async function GET() {
     "",
     ...servizi.map((s) => `- [${s.plural}](${absoluteUrl(`/${s.slug}/`)})`),
     "",
+    ...(guide.length ? ["## Guide ai prezzi (ogni prezzo con la sua fonte)", "", ...guide.map((g) => `- [${g.title}](${absoluteUrl(`/blog/${g.slug}/`)})${g.description ? `: ${g.description}` : ""}`), ""] : []),
     "## Pagine servizio per città (esempi)",
     "",
     ...pagine.map((p) => `- ${absoluteUrl(p.path)}`),

@@ -83,7 +83,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
     db.agency.aggregate({ where: scope, _sum: { reviewCount: true } }),
     budgetStats(scope),
     recentRequests({ serviceId: service.id, cityId: city.id }),
-    relatedPosts([service.name, service.plural]),
+    relatedPosts([service.name, service.plural], 3, service.slug),
   ]);
   // Su un modo di dire le domande vanno scritte con il suo nome dei professionisti,
   // altrimenti la pagina ripete parola per parola quella del servizio e i

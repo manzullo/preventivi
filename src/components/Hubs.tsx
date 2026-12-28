@@ -151,7 +151,7 @@ export async function ServiceHub({ service, sp }: { service: Service; sp: SP }) 
     db.agency.aggregate({ where: scope, _sum: { reviewCount: true } }),
     budgetStats(scope),
     recentRequests({ serviceId: service.id }),
-    relatedPosts([service.name, service.plural]),
+    relatedPosts([service.name, service.plural], 3, service.slug),
   ]);
   const ctx = { servicePlural: service.plural, serviceName: service.name, serviceSingular: service.singular, serviceGender: service.gender, total: listing.total, reviewCount: reviews._sum.reviewCount ?? 0, budgetMedian: budget.median, budgetSamples: budget.samples };
   return (

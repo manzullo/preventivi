@@ -18,6 +18,7 @@
     "fixture:clear": "tsx scripts/seed-fixture.ts --clear",
     "seed:form": "tsx scripts/seed-form.ts",
     "ingest": "tsx scripts/ingest.ts",
+    "guide": "tsx scripts/guide-import.ts",
     "form:sync": "tsx scripts/sync-default-form.ts",
     "discover": "tsx scripts/apify-discover.ts",
     "places": "tsx scripts/apify-places.ts",
