@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { Chip } from "@/design/ui";
 import { db } from "@/lib/db";
@@ -9,6 +10,7 @@ export const dynamic = "force-dynamic";
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function LeadsPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const status = typeof sp.stato === "string" && sp.stato in STATUS_LABEL ? sp.stato : undefined;
   const page = Math.max(1, Number(sp.page) || 1);

@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { removeAgency, saveAgency } from "@/app/admin/agency-actions";
@@ -15,6 +16,7 @@ function F({ label, children, wide }: { label: string; children: React.ReactNode
 }
 
 export default async function AgencyEdit({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Search }) {
+  await requireAdmin();
   const { id } = await params;
   const sp = await searchParams;
   const isNew = id === "nuova";

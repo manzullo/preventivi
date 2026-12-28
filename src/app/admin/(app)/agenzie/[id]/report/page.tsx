@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
@@ -9,6 +10,7 @@ import { fmt } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 export default async function AgencyReport({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdmin();
   const { id } = await params;
   const a = await db.agency.findUnique({ where: { id }, select: { id: true, name: true, slug: true } });
   if (!a) notFound();

@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth";
 import { clearDebugLog } from "@/app/admin/ads-actions";
 import { Badge, Button, Chip } from "@/design/ui";
 import { db } from "@/lib/db";
@@ -8,6 +9,7 @@ export const dynamic = "force-dynamic";
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function DebugPage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const level = typeof sp.livello === "string" && ["info", "warn", "error"].includes(sp.livello) ? sp.livello : undefined;
   const [rows, g, counts] = await Promise.all([

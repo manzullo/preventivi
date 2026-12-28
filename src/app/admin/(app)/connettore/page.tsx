@@ -1,4 +1,5 @@
 // Le chiavi del connettore: si creano qui, si incollano in Claude o ChatGPT.
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { BASE_URL } from "@/lib/site";
@@ -12,6 +13,7 @@ const IN = "w-full rounded-slot border-[1.5px] border-line bg-canvas px-3 py-2 t
 const TD = "px-3 py-2 align-top";
 
 export default async function ConnettorePage({ searchParams }: { searchParams: Search }) {
+  await requireAdmin();
   const sp = await searchParams;
   const msg = first(sp.msg);
   const appena = first(sp.chiave);
