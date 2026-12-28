@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import type { Prisma } from "@/generated/prisma";
 import { isAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { settings, smtpSchema, siteSchema, trackingSchema, whatsappSchema } from "@/lib/settings";
+import { settings, smtpSchema, seoSchema, siteSchema, trackingSchema, whatsappSchema } from "@/lib/settings";
 import { leadText } from "@/modules/notify/dispatch";
 import { sendEmail } from "@/modules/notify/email";
 import { sendWhatsapp } from "@/modules/notify/whatsapp";
@@ -64,6 +64,19 @@ export async function saveSite(fd: FormData) {
     faqAuto: fd.get("faqAuto") === "on",
     heroTest: fd.get("heroTest") === "on",
     heroStyle: str(fd, "heroStyle") || "auto",
+  }));
+  revalidatePath("/", "layout");
+}
+
+export async function saveSeo(fd: FormData) {
+  await guard();
+  await settings.saveSeo(seoSchema.parse({
+    noindexAttivo: fd.get("noindexAttivo") === "on",
+    // Campo vuoto = valore di base; lo zero invece si rispetta.
+    minSchedeElenco: str(fd, "minSchedeElenco") || undefined,
+    minRecensioniScheda: str(fd, "minRecensioniScheda") || undefined,
+    minDescrizioneScheda: str(fd, "minDescrizioneScheda") || undefined,
+    minRecensioniPagina: str(fd, "minRecensioniPagina") || undefined,
   }));
   revalidatePath("/", "layout");
 }

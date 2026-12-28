@@ -14,6 +14,7 @@ import { topAgencies } from "@/modules/directory/listing";
 import { agencyJsonLd, descriptions, pageMeta, titles } from "@/modules/directory/seo";
 import { factSummary } from "@/modules/directory/summary";
 import { agencyFaq, faqJsonLd } from "@/modules/directory/faq";
+import { schedaIndicizzabile } from "@/modules/directory/indicizzazione";
 import { publishedPages } from "@/modules/directory/pages";
 import { settings } from "@/lib/settings";
 import { parseExternal } from "@/modules/ranking/score";
@@ -42,6 +43,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: a.metaTitle?.trim() || titles.agency(a.name, a.city?.name),
     description: a.metaDescription?.trim() || descriptions.agency(a.name, a.city?.name, a.services.map((s) => s.service.name)),
     path: paths.agency(a.slug),
+    noindex: !schedaIndicizzabile(a, await settings.seo()),
   });
 }
 

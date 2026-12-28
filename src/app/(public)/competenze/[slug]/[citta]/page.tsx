@@ -19,7 +19,7 @@ import { db } from "@/lib/db";
 import { CURRENT_YEAR, PAGE_SIZE, fmt, paths, plural } from "@/lib/site";
 import { agencyCardSelect, agencyOrder, cityScopeIds, parsePage } from "@/modules/directory/listing";
 import { collectionPageJsonLd, pageMeta } from "@/modules/directory/seo";
-import { SKILL_CITY_MIN, cittaDiCompetenza, competenzaDaSlug, servizioPrevalente, whereCompetenza } from "@/modules/directory/skills";
+import { SKILL_CITY_MIN, SKILL_MIN, cittaDiCompetenza, competenzaDaSlug, servizioPrevalente, whereCompetenza } from "@/modules/directory/skills";
 
 export const revalidate = 3600;
 
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     path: paths.skillCity(d.c.slug, d.city.slug),
   });
   // Poche schede: la pagina serve a chi ci arriva, non ai motori di ricerca.
-  return d.totale >= SKILL_CITY_MIN ? meta : { ...meta, robots: { index: false, follow: true } };
+  return d.totale >= SKILL_CITY_MIN && d.c.totale >= SKILL_MIN && d.city.isCapital ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
 export default async function CompetenzaCittaPage({ params, searchParams }: { params: Params; searchParams: Search }) {

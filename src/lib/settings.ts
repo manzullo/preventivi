@@ -103,6 +103,25 @@ export const HERO_STYLES: { valore: SiteSettings["heroStyle"]; nome: string; not
 ];
 export type SiteSettings = z.infer<typeof siteSchema>;
 
+/**
+ * Quali pagine offrire a Google (modules/directory/indicizzazione.ts). Sotto
+ * soglia la pagina resta online con noindex e fuori dalla sitemap.
+ */
+const soglia = (max: number, base: number) => z.coerce.number().int().min(0).max(max).default(base);
+export const seoSchema = z.object({
+  /** Spento: si indicizza tutto, come prima. */
+  noindexAttivo: z.boolean().default(true),
+  /** Schede minime in un elenco (categoria, città, categoria × città, regione). */
+  minSchedeElenco: soglia(100, 5),
+  /** Recensioni che bastano da sole a una scheda. */
+  minRecensioniScheda: soglia(100, 1),
+  /** Oppure lunghezza della descrizione, in caratteri. */
+  minDescrizioneScheda: soglia(5000, 80),
+  /** Recensioni leggibili per indicizzare la pagina "recensioni" di una scheda. */
+  minRecensioniPagina: soglia(100, 3),
+});
+export type SeoSettings = z.infer<typeof seoSchema>;
+
 const SECRET_FIELDS: Record<string, string[]> = {
   ai: ["claudeKey", "openaiKey", "geminiKey", "deepseekKey", "kieaiKey"],
   smtp: ["pass"],
@@ -136,6 +155,8 @@ async function write(key: string, value: Record<string, unknown>): Promise<void>
 export const settings = {
   site: () => read("site", siteSchema),
   saveSite: (v: SiteSettings) => write("site", v),
+  seo: () => read("seo", seoSchema),
+  saveSeo: (v: SeoSettings) => write("seo", v),
   ai: () => read("ai", aiSchema),
   saveAi: (v: AiSettings) => write("ai", v),
   gads: () => read("gads", gadsSchema),

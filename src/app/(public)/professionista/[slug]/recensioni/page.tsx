@@ -13,6 +13,8 @@ import { QuoteBox } from "@/components/QuoteCta";
 import { Rating } from "@/design/ui";
 import { db } from "@/lib/db";
 import { absoluteUrl, fmt, paths, plural } from "@/lib/site";
+import { settings } from "@/lib/settings";
+import { recensioniIndicizzabili } from "@/modules/directory/indicizzazione";
 import { pageMeta } from "@/modules/directory/seo";
 import { parseExternal } from "@/modules/ranking/score";
 
@@ -32,6 +34,10 @@ async function getAgenzia(slug: string) {
       slug: true,
       name: true,
       published: true,
+      description: true,
+      claimed: true,
+      verified: true,
+      _count: { select: { reviews: true } },
       rating: true,
       reviewCount: true,
       logoUrl: true,
@@ -64,6 +70,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       ? `Tutte le ${fmt(n)} recensioni di ${a.name}${dove}: voto, autore, mese e link all'originale. Filtra per fonte e per stelle.`
       : `Recensioni di ${a.name}${dove}. Nessuna recensione pubblica registrata finora: qui compaiono appena arrivano, con la fonte.`,
     path: percorso(a.slug),
+    noindex: !recensioniIndicizzabili(a, a._count.reviews, await settings.seo()),
   });
 }
 

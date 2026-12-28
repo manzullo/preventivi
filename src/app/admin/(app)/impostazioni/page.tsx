@@ -1,4 +1,4 @@
-import { deleteNotification, saveNotification, saveSite, saveSmtp, saveTracking, saveWhatsapp, testNotification } from "@/app/admin/settings-actions";
+import { deleteNotification, saveNotification, saveSeo, saveSite, saveSmtp, saveTracking, saveWhatsapp, testNotification } from "@/app/admin/settings-actions";
 import { gadsDisconnect, gadsTest, saveGads, setDefaultCustomer } from "@/app/admin/ads-actions";
 import { saveAi, testAi } from "@/app/admin/settings-actions";
 import { PROVIDERS } from "@/modules/ai/provider";
@@ -7,7 +7,8 @@ import { getAccessibleAccountsWithInfo } from "@/modules/ads/google-ads-reports"
 import { Button } from "@/design/ui";
 import { db } from "@/lib/db";
 import { HERO_STYLES, settings } from "@/lib/settings";
-import { BASE_URL } from "@/lib/site";
+import { BASE_URL, fmt } from "@/lib/site";
+import { misuraIndicizzazione } from "@/modules/directory/indicizzazione";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +39,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Sea
   const [gads, connected, ai] = await Promise.all([settings.gads(), isConnected(), settings.ai()]);
   const aiMsg = typeof sp.ai === "string" ? sp.ai : "";
   const accounts = connected ? await getAccessibleAccountsWithInfo().catch(() => []) : [];
-  const site = await settings.site();
+  const [site, seo] = await Promise.all([settings.site(), settings.seo()]);
+  const misura = await misuraIndicizzazione(seo);
   const [smtp, wa, tr, forms, notifications, logs] = await Promise.all([
     settings.smtp(),
     settings.whatsapp(),
@@ -108,6 +110,29 @@ export default async function SettingsPage({ searchParams }: { searchParams: Sea
           </div>
           <div className="flex items-end"><Button type="submit" className="min-h-10 px-5 py-2 text-sm">Salva</Button></div>
         </form>
+      </Card>
+
+      <Card title="Google: quali pagine mostrare">
+        <p className="t-meta mb-3">
+          Le pagine con poco contenuto restano online, ma chiedono a Google di non mostrarle (noindex) ed escono dalla sitemap.
+          Rientrano da sole appena superano la soglia.
+        </p>
+        <form action={saveSeo} className="grid gap-3 sm:grid-cols-2">
+          <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="noindexAttivo" defaultChecked={seo.noindexAttivo} /> regola attiva (spenta: Google può mostrare tutte le pagine)</label>
+          <F label="Schede minime in un elenco" hint="categoria, città, categoria × città, regione"><input name="minSchedeElenco" type="number" min={0} max={100} className={IN} defaultValue={seo.minSchedeElenco} /></F>
+          <F label="Recensioni minime di una scheda" hint="oppure basta la descrizione, o un titolare che l'ha rivendicata"><input name="minRecensioniScheda" type="number" min={0} max={100} className={IN} defaultValue={seo.minRecensioniScheda} /></F>
+          <F label="Descrizione minima di una scheda" hint="in caratteri, se mancano le recensioni"><input name="minDescrizioneScheda" type="number" min={0} max={5000} className={IN} defaultValue={seo.minDescrizioneScheda} /></F>
+          <F label="Recensioni leggibili per la pagina recensioni"><input name="minRecensioniPagina" type="number" min={0} max={100} className={IN} defaultValue={seo.minRecensioniPagina} /></F>
+          <div className="sm:col-span-2"><Button type="submit" className="min-h-10 px-5 py-2 text-sm">Salva e ricalcola</Button></div>
+        </form>
+        <table className="mt-4 w-full max-w-md text-sm">
+          <thead className="t-kicker text-left"><tr><th className="py-1">Pagine</th><th>Totale</th><th>Mostrate</th><th>Non mostrate</th></tr></thead>
+          <tbody>
+            {misura.map((m) => (
+              <tr key={m.gruppo} className="border-t border-line"><td className="py-1">{m.gruppo}</td><td>{fmt(m.totale)}</td><td>{fmt(m.totale - m.fuori)}</td><td>{fmt(m.fuori)}</td></tr>
+            ))}
+          </tbody>
+        </table>
       </Card>
 
       <Card title="Tracking di default">

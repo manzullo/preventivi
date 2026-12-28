@@ -42,12 +42,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       title: `${r.alias.label} a ${r.city.name}: ${fmt(n)} professionisti a confronto`,
       description: `${chi} a ${r.city.name}: ${fmt(n)} professionisti ordinati per recensioni pubbliche, con fonte e link. Preventivi gratis.`,
       path: `/${r.alias.slug}/${r.city.slug}/`,
+      schede: n,
+      elenco: paths.serviceCity(r.service.slug, r.city.slug),
     });
   }
   return pageMetaWithOverride({
     title: titles.serviceCity(r.service.plural, r.city.name),
     description: descriptions.serviceCity(r.service.plural, r.city.name, n),
     path: paths.serviceCity(r.service.slug, r.city.slug),
+    schede: n,
   });
 }
 

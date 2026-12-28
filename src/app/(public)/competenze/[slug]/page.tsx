@@ -13,7 +13,7 @@ import { db } from "@/lib/db";
 import { CURRENT_YEAR, PAGE_SIZE, fmt, paths, plural } from "@/lib/site";
 import { agencyCardSelect, agencyOrder, parsePage } from "@/modules/directory/listing";
 import { collectionPageJsonLd, pageMeta } from "@/modules/directory/seo";
-import { cittaDiCompetenza, competenzaDaSlug, competenze, whereCompetenza } from "@/modules/directory/skills";
+import { SKILL_MIN, cittaDiCompetenza, competenzaDaSlug, competenze, whereCompetenza } from "@/modules/directory/skills";
 
 export const revalidate = 3600;
 
@@ -32,6 +32,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `${c.nome}: ${fmt(c.totale)} professionisti a confronto, città per città (${CURRENT_YEAR})`,
     description: `${c.nome}: ${fmt(c.totale)} professionisti in Italia che lo fanno, ordinati per recensioni con la fonte e con i contatti diretti. Preventivi gratis in due minuti.`,
     path: `/competenze/${c.slug}/`,
+    // Sotto questa soglia non è nella sitemap: qui si dice la stessa cosa.
+    noindex: c.totale < SKILL_MIN,
   });
 }
 
