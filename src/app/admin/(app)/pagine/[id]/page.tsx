@@ -25,6 +25,7 @@ export default async function PageEdit({ params, searchParams }: { params: Promi
       <div className="mt-2 mb-4 flex flex-wrap items-center gap-3">
         <h1 className="t-h1">{isNew ? "Nuova pagina" : p!.title}</h1>
         {p?.published && path && <Link href={path} className="t-meta font-bold text-action">Vedi sul sito →</Link>}
+        {p?.kind === "blog" && !p.published && <Link href={`/admin/pagine/${p.id}/anteprima/`} className="t-meta font-bold text-action">Anteprima della bozza →</Link>}
       </div>
       {msg && <p className="mb-4 rounded-slot bg-tonal px-4 py-2 text-sm font-semibold text-action">{msg}</p>}
       <form action={savePage} className="grid gap-4 rounded-card border border-line bg-canvas p-5 sm:grid-cols-2">
@@ -41,7 +42,7 @@ export default async function PageEdit({ params, searchParams }: { params: Promi
             <li><code>[classifica servizio=&quot;seo&quot; citta=&quot;roma&quot; numero=&quot;10&quot;]</code> tabella numerata</li>
             <li><code>[numeri servizio=&quot;seo&quot; citta=&quot;roma&quot;]</code> quanti professionisti, recensioni, budget mediano</li>
             <li><code>[faq servizio=&quot;seo&quot; citta=&quot;roma&quot;]</code> domande e risposte dai dati</li>
-            <li><code>[preventivi]</code> riquadro del modulo multi-preventivo</li>
+            <li><code>[preventivi]</code> riquadro del modulo multi-preventivo; con <code>servizio</code> e <code>lavoro</code> parte già compilato</li>
             <li><code>[link servizio=&quot;seo&quot; citta=&quot;roma&quot; testo=&quot;professionisti SEO a Roma&quot;]</code> link interno</li>
           </ul>
           <p className="t-meta mt-1">Gli attributi <code>servizio</code> e <code>citta</code> sono gli slug delle pagine (es. <code>social-media</code>, <code>milano</code>); si possono omettere per l&apos;Italia intera.</p>

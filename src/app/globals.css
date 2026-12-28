@@ -104,8 +104,13 @@ body {
 }
 
 /* Testi lunghi (metodologia, schede, pagine statiche). */
-.prose-basic > * + * {
+.prose-basic > * + *,
+/* Negli articoli il testo sta dentro un div per blocco (ArticleBody). */
+.prose-basic > div:where(:not(.not-prose)) > * + * {
   margin-top: 0.9em;
+}
+.prose-basic > div:where(:not(.not-prose)) > :is(ul, ol) > li + li {
+  margin-top: 0.35em;
 }
 .prose-basic h2 {
   margin-top: 1.8em;

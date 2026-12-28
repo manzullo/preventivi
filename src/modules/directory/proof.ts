@@ -19,7 +19,22 @@ export async function recentRequests(opts: { serviceId?: string; cityId?: string
   return n >= SOCIAL_PROOF_MIN ? n : null;
 }
 
-export async function relatedPosts(terms: string[], take = 3) {
+/**
+ * Gli articoli di una categoria. Prima le guide che chiedono un preventivo proprio
+ * per quel servizio; solo se non ce ne sono, quelli che ne citano il nome:
+ * "idraulico" compare anche nella guida sul bagno, che non parla di idraulici.
+ */
+export async function relatedPosts(terms: string[], take = 3, serviceSlug?: string) {
+  const select = { slug: true, title: true, description: true, publishedAt: true } as const;
+  if (serviceSlug) {
+    const guide = await db.page.findMany({
+      where: { kind: "blog", published: true, body: { contains: `[preventivi servizio="${serviceSlug}"` } },
+      orderBy: { publishedAt: "desc" },
+      take,
+      select,
+    });
+    if (guide.length) return guide;
+  }
   const words = terms.map((t) => t.trim()).filter((t) => t.length > 2);
   if (words.length === 0) return [];
   return db.page.findMany({
@@ -30,7 +45,7 @@ export async function relatedPosts(terms: string[], take = 3) {
     },
     orderBy: { publishedAt: "desc" },
     take,
-    select: { slug: true, title: true, description: true, publishedAt: true },
+    select,
   });
 }
 

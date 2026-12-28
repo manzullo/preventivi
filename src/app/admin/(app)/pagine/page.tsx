@@ -40,7 +40,7 @@ export default async function PagesAdmin({ searchParams }: { searchParams: Searc
                   <td className="px-3 py-2"><code className="text-xs">{path}</code></td>
                   <td className="px-3 py-2"><Badge tone={p.published ? "ok" : "neutral"}>{p.published ? "pubblicata" : "bozza"}</Badge></td>
                   <td className="px-3 py-2 text-ink-2">{p.updatedAt.toLocaleDateString("it-IT")}</td>
-                  <td className="px-3 py-2">{p.published && <Link href={path} className="text-ink-2 hover:text-action">Vedi</Link>}</td>
+                  <td className="px-3 py-2">{p.published ? <Link href={path} className="text-ink-2 hover:text-action">Vedi</Link> : p.kind === "blog" && <Link href={`/admin/pagine/${p.id}/anteprima/`} className="text-ink-2 hover:text-action">Anteprima</Link>}</td>
                 </tr>
               );
             })}
