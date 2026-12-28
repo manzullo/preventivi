@@ -16,7 +16,7 @@ import { absoluteUrl, fmt, paths, plural } from "@/lib/site";
 import { settings } from "@/lib/settings";
 import { recensioniIndicizzabili } from "@/modules/directory/indicizzazione";
 import { pagineEsistenti } from "@/modules/directory/pages";
-import { pageMeta } from "@/modules/directory/seo";
+import { pageMeta, recensioniJsonLd } from "@/modules/directory/seo";
 import { parseExternal } from "@/modules/ranking/score";
 
 export const revalidate = 1800;
@@ -155,38 +155,16 @@ export default async function RecensioniAgenzia({ params, searchParams }: { para
     { name: "Recensioni", href: base },
   ];
 
-  // Dati strutturati: le recensioni di questa pagina, appese al professionista.
-  // Serve a farsi citare con il voto anche quando in SERP compare questa pagina.
+  // Dati strutturati: la stessa entità della scheda, con le sole recensioni
+  // raccolte da noi (recensioniJsonLd spiega perché).
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": `${absoluteUrl(paths.agency(a.slug))}#professionista`,
     name: a.name,
     url: absoluteUrl(paths.agency(a.slug)),
     ...(a.city ? { address: { "@type": "PostalAddress", addressLocality: a.city.name, addressCountry: "IT" } } : {}),
-    ...(media && totaleTutte
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: Number(media.toFixed(1)),
-            reviewCount: totaleTutte,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        }
-      : {}),
-    ...(righe.length
-      ? {
-          review: righe.slice(0, 10).map((r) => ({
-            "@type": "Review",
-            ...(r.author ? { author: { "@type": "Person", name: r.author } } : {}),
-            reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-            ...(r.text ? { reviewBody: r.text.slice(0, 600) } : {}),
-            ...(r.publishedAt ? { datePublished: r.publishedAt.toISOString().slice(0, 10) } : {}),
-            ...(r.sourceUrl ? { url: r.sourceUrl } : {}),
-            publisher: { "@type": "Organization", name: etichetta(r.source) },
-          })),
-        }
-      : {}),
+    ...recensioniJsonLd(righe),
   };
 
   return (

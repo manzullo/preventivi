@@ -118,9 +118,35 @@ export function breadcrumbJsonLd(items: Crumb[]) {
   };
 }
 
+/**
+ * Le recensioni che possono stare nei dati strutturati: solo quelle raccolte
+ * da noi. Google vieta di riportare lì voti e recensioni presi da altri siti
+ * (Google Maps, ProntoPro, PagineGialle), e chi lo fa rischia un'azione
+ * manuale. In pagina restano tutte, con la loro fonte.
+ * https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+ */
+const FONTI_PROPRIE = new Set(["buyer_form"]);
+
+type RecensioneLd = { author: string | null; rating: number; text: string | null; publishedAt: Date | null; source: string };
+
+export function recensioniJsonLd(recensioni: RecensioneLd[]) {
+  const nostre = recensioni.filter((r) => FONTI_PROPRIE.has(r.source));
+  if (!nostre.length) return {};
+  return {
+    // Niente media: chi chiama passa solo le recensioni della pagina, non tutte.
+    review: nostre.slice(0, 10).map((r) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.author ?? "Cliente" },
+      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+      ...(r.text ? { reviewBody: r.text.slice(0, 800) } : {}),
+      ...(r.publishedAt ? { datePublished: r.publishedAt.toISOString().slice(0, 10) } : {}),
+    })),
+  };
+}
+
 export function itemListJsonLd(
   name: string,
-  items: { name: string; slug: string; rating?: number | null; reviewCount?: number; city?: { name: string } | null }[],
+  items: { name: string; slug: string; city?: { name: string } | null }[],
   offset = 0,
 ) {
   return {
@@ -132,17 +158,13 @@ export function itemListJsonLd(
     itemListElement: items.map((a, i) => ({
       "@type": "ListItem",
       position: offset + i + 1,
-      // L'elemento punta all'entità della scheda: gli assistenti risalgono a voto,
-      // recensioni e città senza dover aprire la pagina.
+      // L'elemento punta all'entità della scheda, che ha lo stesso @id.
       item: {
         "@type": "ProfessionalService",
         "@id": `${absoluteUrl(paths.agency(a.slug))}#professionista`,
         name: a.name,
         url: absoluteUrl(paths.agency(a.slug)),
         ...(a.city ? { address: { "@type": "PostalAddress", addressLocality: a.city.name, addressCountry: "IT" } } : {}),
-        ...(a.rating && a.reviewCount
-          ? { aggregateRating: { "@type": "AggregateRating", ratingValue: a.rating, reviewCount: a.reviewCount, bestRating: 5, worstRating: 1 } }
-          : {}),
       },
     })),
   };
@@ -187,8 +209,6 @@ export function agencyJsonLd(a: {
   website: string | null;
   phone: string | null;
   description: string | null;
-  rating: number | null;
-  reviewCount: number;
   street: string | null;
   postalCode: string | null;
   city: { name: string } | null;
@@ -203,7 +223,8 @@ export function agencyJsonLd(a: {
   social?: unknown;
   skills?: unknown;
   services?: { service: { name: string } }[];
-  reviews?: { author: string | null; rating: number; text: string | null; publishedAt: Date | null; source: string; sourceUrl: string | null }[];
+  /** Tutte: quelle prese da altri siti le scarta recensioniJsonLd. */
+  reviews?: RecensioneLd[];
 }) {
   // social è salvato come oggetto {facebook: url, linkedin: url, ...}
   const social = Array.isArray(a.social)
@@ -217,6 +238,7 @@ export function agencyJsonLd(a: {
     "@context": "https://schema.org",
     // ProfessionalService: sottotipo di LocalBusiness, è ciò che gli assistenti si aspettano da una scheda professionista.
     "@type": "ProfessionalService",
+    "@id": `${absoluteUrl(paths.agency(a.slug))}#professionista`,
     name: a.name,
     url: absoluteUrl(paths.agency(a.slug)),
     ...(sameAs.length ? { sameAs } : {}),
@@ -234,19 +256,7 @@ export function agencyJsonLd(a: {
           })),
         }
       : {}),
-    ...(a.reviews?.length
-      ? {
-          review: a.reviews.slice(0, 5).map((r) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: r.author ?? "Cliente" },
-            reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-            ...(r.text ? { reviewBody: r.text.slice(0, 800) } : {}),
-            ...(r.publishedAt ? { datePublished: r.publishedAt.toISOString().slice(0, 10) } : {}),
-            ...(r.sourceUrl ? { url: r.sourceUrl } : {}),
-            publisher: { "@type": "Organization", name: r.source },
-          })),
-        }
-      : {}),
+    ...recensioniJsonLd(a.reviews ?? []),
     ...(a.phone ? { telephone: a.phone } : {}),
     ...(a.description ? { description: a.description } : {}),
     ...(a.city
@@ -262,17 +272,6 @@ export function agencyJsonLd(a: {
       : {}),
     ...(a.lat !== null && a.lng !== null
       ? { geo: { "@type": "GeoCoordinates", latitude: a.lat, longitude: a.lng } }
-      : {}),
-    ...(a.reviewCount > 0 && a.rating !== null
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: a.rating,
-            reviewCount: a.reviewCount,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        }
       : {}),
   };
 }
