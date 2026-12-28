@@ -96,13 +96,14 @@ export function FormEngine({ form, prefilled = {}, preview = false, clientId, su
       .catch(() => undefined);
   }, [preview, cid, form.config.customParams, form.slug]);
 
-  // Salvataggio bozza a ogni cambio (debounce): recupero degli abbandoni.
+  // Salvataggio bozza a ogni cambio (debounce): recupero degli abbandoni. Nome,
+  // email e telefono partono solo dopo la spunta del consenso.
   const draftTimer = useRef<number | undefined>(undefined);
   useEffect(() => {
     if (preview || Object.keys(answers).length === 0) return;
     window.clearTimeout(draftTimer.current);
     draftTimer.current = window.setTimeout(() => {
-      void fetch("/api/forms/draft/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ formSlug: form.slug, sessionId: sessionId(), answers, contact, lastStepKey: step?.key, clientId: cid, landingPath: visitRef.current.tracking.landing_path }), keepalive: true });
+      void fetch("/api/forms/draft/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ formSlug: form.slug, sessionId: sessionId(), answers, contact: contact.consenso === "1" ? contact : undefined, lastStepKey: step?.key, clientId: cid, landingPath: visitRef.current.tracking.landing_path }), keepalive: true });
     }, 900);
     return () => window.clearTimeout(draftTimer.current);
   }, [answers, contact, preview, form.slug, cid, step?.key]);
@@ -230,7 +231,7 @@ export function FormEngine({ form, prefilled = {}, preview = false, clientId, su
         return;
       }
       complete(step, index);
-      if (window.parent !== window) window.parent.postMessage({ type: "ma:lead", leadId: data.leadId, redirect: data.redirect }, "*");
+      if (window.parent !== window) window.parent.postMessage({ type: "ma:lead", leadId: data.leadId }, "*");
       window.location.assign(data.redirect);
     } catch {
       setGlobalError("Connessione non riuscita, riprova.");

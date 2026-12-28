@@ -7,6 +7,8 @@ import { db } from "@/lib/db";
 import { STATUS_LABEL, StatusBadge } from "../LeadTable";
 import { AdsPanel } from "./AdsPanel";
 import { AssignPanel } from "./AssignPanel";
+import { paths } from "@/lib/site";
+import { budgetLeggibile, tempiLeggibili } from "@/modules/leads/etichette";
 import { suggestAgencies } from "@/modules/leads/assign";
 import { percorsoLead } from "@/modules/leads/percorso";
 
@@ -30,7 +32,7 @@ export default async function LeadDetail({ params, searchParams }: { params: Pro
   const msg = typeof sp.msg === "string" ? sp.msg : "";
   const l = await db.lead.findUnique({
     where: { id },
-    include: { service: true, city: true, agency: true, form: { select: { name: true, slug: true } }, submission: true, notificationLogs: { include: { notification: true }, orderBy: { createdAt: "desc" } }, uploads: true, assignments: { include: { agency: { select: { id: true, slug: true, name: true, email: true } } }, orderBy: { createdAt: "asc" } } },
+    include: { service: true, city: true, agency: true, form: { select: { name: true, slug: true } }, submission: true, notificationLogs: { include: { notification: true }, orderBy: { createdAt: "desc" } }, uploads: true, assignments: { include: { agency: { select: { id: true, slug: true, name: true, email: true, phone: true } } }, orderBy: { createdAt: "asc" } } },
   });
   if (!l) notFound();
   const suggestions = await suggestAgencies(l.id, 5);
@@ -79,7 +81,7 @@ export default async function LeadDetail({ params, searchParams }: { params: Pro
 
           {percorso.atterratoAltrove && (
             <p className="t-meta mb-3 rounded-slot bg-tonal px-3 py-2 text-ink-2">
-              È entrato da una pagina diversa da quella dell&apos;professionista richiesto: l&apos;ha trovata girando il sito.
+              È entrato da una pagina diversa da quella del professionista richiesto: l&apos;ha trovato girando il sito.
             </p>
           )}
 
@@ -155,9 +157,9 @@ export default async function LeadDetail({ params, searchParams }: { params: Pro
           <dl>
             <Row k="Servizio" v={l.service?.plural} />
             <Row k="Città" v={l.city?.name} />
-            <Row k="Professionista richiesto" v={l.agency && <Link href={`/agenzia/${l.agency.slug}/`} className="text-action">{l.agency.name}</Link>} />
-            <Row k="Budget" v={l.budget} />
-            <Row k="Tempi" v={l.timing} />
+            <Row k="Professionista richiesto" v={l.agency && <Link href={paths.agency(l.agency.slug)} className="text-action">{l.agency.name}</Link>} />
+            <Row k="Budget" v={budgetLeggibile(l.budget)} />
+            <Row k="Tempi" v={tempiLeggibili(l.timing)} />
             <Row k="Valore stimato" v={l.value !== null ? `${l.value} ${l.currency}` : null} />
           </dl>
           {l.description && <p className="t-body mt-3 whitespace-pre-line rounded-slot bg-surface p-3 text-ink-2">{l.description}</p>}

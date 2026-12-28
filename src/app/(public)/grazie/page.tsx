@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button, Kicker } from "@/design/ui";
 import { PROMISE } from "@/lib/cta";
-import { firma } from "@/lib/crypto";
+import { firma, firmaValida, valoreGrazie } from "@/lib/crypto";
 import { db } from "@/lib/db";
 import { settings } from "@/lib/settings";
 import { paths } from "@/lib/site";
 import { pagineEsistenti } from "@/modules/directory/pages";
 import { pageMeta } from "@/modules/directory/seo";
+import { budgetLeggibile, tempiLeggibili } from "@/modules/leads/etichette";
 import { parseFormConfig } from "@/modules/leadforms/schema";
 import { ConversionFire } from "./ConversionFire";
 
@@ -21,10 +22,6 @@ export const metadata: Metadata = pageMeta({
 });
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
-
-// Etichette leggibili per le risposte chiuse del form di default.
-const BUDGET: Record<string, string> = { lt200: "meno di 200 €", "200-1000": "200 – 1.000 €", "1000-5000": "1.000 – 5.000 €", gt5000: "oltre 5.000 €", unknown: "budget da definire" };
-const TIMING: Record<string, string> = { urgent: "urgente", now: "entro una settimana", "1m": "entro un mese", "3m": "entro tre mesi", explore: "tempi flessibili" };
 
 const NEXT = [
   ["Entro un giorno lavorativo", "scegliamo fino a 3 professionisti in base alle recensioni pubbliche e ti scriviamo la selezione."],
@@ -42,12 +39,16 @@ const QUESTIONS = [
 export default async function ThanksPage({ searchParams }: { searchParams: Search }) {
   const sp = await searchParams;
   const leadId = Array.isArray(sp.lead) ? sp.lead[0] : sp.lead;
-  const lead = leadId
+  const k = Array.isArray(sp.k) ? sp.k[0] : sp.k;
+  // La pagina mostra i dati di chi ha scritto: servono la firma messa al momento
+  // dell'invio e un giorno al massimo. L'id da solo gira in email e statistiche.
+  const trovato = leadId && firmaValida(valoreGrazie(leadId), k)
     ? await db.lead.findUnique({
         where: { id: leadId },
         include: { form: { include: { conversions: { where: { enabled: true } } } }, service: true, city: true, submission: { select: { answers: true } } },
       })
     : null;
+  const lead = trovato && Date.now() - trovato.createdAt.getTime() < 864e5 ? trovato : null;
   const config = lead?.form ? parseFormConfig(lead.form.config) : parseFormConfig({});
   const firstName = lead?.name?.split(" ")[0];
   // La classifica si propone solo se esiste: sotto PUBLISH_THRESHOLD la pagina
@@ -60,8 +61,8 @@ export default async function ThanksPage({ searchParams }: { searchParams: Searc
   const recap = lead
     ? [
         [lead.service?.plural, lead.city?.name].filter(Boolean).join(" a "),
-        lead.budget ? (BUDGET[lead.budget] ?? lead.budget) : null,
-        lead.timing ? (TIMING[lead.timing] ?? lead.timing) : null,
+        budgetLeggibile(lead.budget),
+        tempiLeggibili(lead.timing),
       ].filter(Boolean)
     : [];
 
@@ -84,7 +85,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Searc
             <Button href={paths.request(lead.id, firma(lead.id))} arrow>
               Segui la tua richiesta
             </Button>
-            <p className="t-meta mt-2">Vedi a chi è arrivata e chi ha già risposto. Il link è anche nell&apos;email.</p>
+            <p className="t-meta mt-2">Vedi a chi è arrivata e chi ha già risposto. {mailSent ? "Il link è anche nell'email." : "Apri la pagina e salvala tra i preferiti: è il solo modo per ritrovarla."}</p>
           </div>
         )}
         {lead?.email && mailSent && <p className="t-meta mt-1">Ti abbiamo scritto a {lead.email}: se non trovi l&apos;email, guarda nella posta indesiderata.</p>}
@@ -112,7 +113,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Searc
             </li>
           ))}
         </ul>
-        <p className="t-meta mt-3">Se una risposta è vaga, passa alla prossimo professionista.</p>
+        <p className="t-meta mt-3">Se una risposta è vaga, passa al prossimo professionista.</p>
       </section>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -158,7 +159,8 @@ export default async function ThanksPage({ searchParams }: { searchParams: Searc
             gclid: lead.gclid,
             campaign: lead.utmCampaign,
             keyword: lead.utmTerm,
-            answers: (lead.submission?.answers as Record<string, unknown> | null) ?? undefined,
+            // Il testo libero resta fuori dagli strumenti di misura: può contenere di tutto.
+            answers: Object.fromEntries(Object.entries((lead.submission?.answers as Record<string, unknown> | null) ?? {}).filter(([c]) => c !== "descrizione")),
             conversions: (lead.form?.conversions ?? []).map((c) => ({ gadsId: c.gadsId, gadsLabel: c.gadsLabel, value: c.value, currency: c.currency })),
             gtmId: config.gtmId,
             gtmMode: config.gtmMode,

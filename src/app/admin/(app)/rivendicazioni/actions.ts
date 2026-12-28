@@ -4,12 +4,12 @@ import { randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { BASE_URL } from "@/lib/site";
-import { requireAdmin } from "@/lib/auth";
+import { requireScrittura } from "@/lib/auth";
 import { sendEmail } from "@/modules/notify/email";
 
 /** Approva una rivendicazione: da qui in poi il titolare entra nell'area. */
 export async function approveClaim(fd: FormData) {
-  await requireAdmin();
+  await requireScrittura();
   const id = String(fd.get("id") ?? "");
   const note = String(fd.get("note") ?? "").trim().slice(0, 500) || null;
   const c = await db.agencyClaim.findUnique({ where: { id }, include: { agency: { select: { id: true, name: true, slug: true, email: true } } } });
@@ -35,7 +35,7 @@ export async function approveClaim(fd: FormData) {
 
 /** Respinge la richiesta: la scheda resta com'era. */
 export async function rejectClaim(fd: FormData) {
-  await requireAdmin();
+  await requireScrittura();
   const id = String(fd.get("id") ?? "");
   const note = String(fd.get("note") ?? "").trim().slice(0, 500) || null;
   const c = await db.agencyClaim.findUnique({ where: { id }, include: { agency: { select: { slug: true, name: true } } } });

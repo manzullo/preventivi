@@ -8,12 +8,10 @@ import { Badge, Button, Kicker, Rating } from "@/design/ui";
 import { firmaValida } from "@/lib/crypto";
 import { db } from "@/lib/db";
 import { paths } from "@/lib/site";
+import { budgetLeggibile, tempiLeggibili } from "@/modules/leads/etichette";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "La tua richiesta", robots: { index: false, follow: false } };
-
-const BUDGET: Record<string, string> = { lt200: "meno di 200 €", "200-1000": "200 – 1.000 €", "1000-5000": "1.000 – 5.000 €", gt5000: "oltre 5.000 €", unknown: "da definire" };
-const TIMING: Record<string, string> = { urgent: "urgente", now: "entro una settimana", "1m": "entro un mese", "3m": "entro tre mesi", explore: "flessibile" };
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
@@ -46,8 +44,8 @@ export default async function RichiestaPage({ params, searchParams }: { params: 
       <h1 className="t-h1">{what || "Richiesta di preventivo"}</h1>
       <p className="t-meta mt-2">
         Inviata il {l.createdAt.toLocaleDateString("it-IT", { day: "numeric", month: "long" })}
-        {l.budget ? ` · budget ${BUDGET[l.budget] ?? l.budget}` : ""}
-        {l.timing ? ` · ${TIMING[l.timing] ?? l.timing}` : ""}
+        {l.budget ? ` · budget ${budgetLeggibile(l.budget)}` : ""}
+        {l.timing ? ` · ${tempiLeggibili(l.timing)}` : ""}
       </p>
       {l.description && <p className="t-body mt-4 whitespace-pre-line rounded-card bg-surface p-4 text-ink-2">{l.description}</p>}
 
@@ -72,11 +70,11 @@ export default async function RichiestaPage({ params, searchParams }: { params: 
               <li key={a.slug} className="rounded-card border border-line bg-canvas p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="t-title">
+                    <h3 className="t-title">
                       <Link href={paths.agency(a.slug)} className="hover:text-action">
                         {a.name}
                       </Link>
-                    </p>
+                    </h3>
                     <p className="t-meta mt-0.5">
                       {a.city?.name}
                       {respondedAt ? ` · ha accettato il ${respondedAt.toLocaleDateString("it-IT", { day: "numeric", month: "long" })}` : ""}
@@ -95,7 +93,7 @@ export default async function RichiestaPage({ params, searchParams }: { params: 
                     Vedi profilo e recensioni
                   </Button>
                   {a.phone && (
-                    <a href={`tel:${a.phone.replace(/\s/g, "")}`} className="t-meta inline-flex items-center font-bold text-action">
+                    <a href={`tel:${a.phone.replace(/\s/g, "")}`} className="t-meta inline-flex min-h-11 items-center font-bold text-action">
                       Chiama {a.phone}
                     </a>
                   )}

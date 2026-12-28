@@ -1,3 +1,4 @@
+import { paths } from "@/lib/site";
 import Link from "next/link";
 import { ownerLogout } from "./actions";
 
@@ -16,7 +17,7 @@ export function AreaNav({ attiva, nome, slug }: { attiva: "scheda" | "richieste"
           <h1 className="t-h2 mt-1">{nome}</h1>
         </div>
         <div className="t-meta flex items-center gap-4">
-          <Link href={`/agenzia/${slug}/`} className="text-ink hover:text-action">Vedi la scheda pubblica ↗</Link>
+          <Link href={paths.agency(slug)} className="text-ink hover:text-action">Vedi la scheda pubblica ↗</Link>
           <form action={ownerLogout}>
             <button type="submit" className="text-ink-3 hover:text-ink">Esci</button>
           </form>

@@ -3,23 +3,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge, Button, Kicker } from "@/design/ui";
+import { Badge, Kicker } from "@/design/ui";
 import { db } from "@/lib/db";
 import { PROMISE } from "@/lib/cta";
 import { paths } from "@/lib/site";
+import { budgetLeggibile, oscuraContatti, tempiLeggibili } from "@/modules/leads/etichette";
+import { InvioButton } from "../InvioButton";
 import { acceptLeadAction, declineLeadAction } from "../actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Richiesta per la vostra attività", robots: { index: false, follow: false } };
 
-const BUDGET: Record<string, string> = { lt200: "meno di 200 €", "200-1000": "200 – 1.000 €", "1000-5000": "1.000 – 5.000 €", gt5000: "oltre 5.000 €", unknown: "da definire" };
-const TIMING: Record<string, string> = { urgent: "urgente", now: "entro una settimana", "1m": "entro un mese", "3m": "entro tre mesi", explore: "flessibile" };
-
 function Row({ k, v }: { k: string; v: React.ReactNode }) {
   return (
     <div className="flex justify-between gap-4 border-b border-line py-2 text-sm last:border-0">
       <dt className="text-ink-2">{k}</dt>
-      <dd className="text-right font-medium">{v ?? "—"}</dd>
+      <dd className="min-w-0 break-words text-right font-medium">{v ?? "—"}</dd>
     </div>
   );
 }
@@ -31,7 +30,9 @@ export default async function LeadResponsePage({ params }: { params: Promise<{ t
   if (!a) notFound();
   const expired = a.tokenExpiresAt ? a.tokenExpiresAt < new Date() : false;
   const l = a.lead;
-  const open = a.status === "proposed" || a.status === "sent";
+  const chiusa = l.status === "rejected";
+  const open = !chiusa && (a.status === "proposed" || a.status === "sent");
+  const accettata = a.status === "accepted" && !chiusa;
 
   return (
     <div className="mx-auto max-w-2xl px-5 py-14">
@@ -40,21 +41,21 @@ export default async function LeadResponsePage({ params }: { params: Promise<{ t
       <p className="t-lead mt-3">Un cliente ha descritto il lavoro su Mister Wolf e vi abbiamo selezionati tra i professionisti con le recensioni migliori. {PROMISE}</p>
 
       <section className="mt-8 rounded-card border border-line bg-canvas p-5">
-        <p className="t-kicker mb-3">Il progetto</p>
+        <h2 className="t-kicker mb-3">Il progetto</h2>
         <dl>
           <Row k="Servizio" v={l.service?.plural} />
           <Row k="Città" v={l.city?.name} />
-          <Row k="Budget indicato" v={l.budget ? (BUDGET[l.budget] ?? l.budget) : null} />
-          <Row k="Partenza" v={l.timing ? (TIMING[l.timing] ?? l.timing) : null} />
+          <Row k="Budget indicato" v={budgetLeggibile(l.budget)} />
+          <Row k="Partenza" v={tempiLeggibili(l.timing)} />
           <Row k="Azienda" v={l.company} />
           <Row k="Ricevuta il" v={l.createdAt.toLocaleDateString("it-IT")} />
         </dl>
-        {l.description && <p className="t-body mt-3 whitespace-pre-line rounded-slot bg-surface p-3 text-ink-2">{l.description}</p>}
+        {l.description && <p className="t-body mt-3 whitespace-pre-line rounded-slot bg-surface p-3 text-ink-2">{accettata ? l.description : oscuraContatti(l.description)}</p>}
       </section>
 
-      {a.status === "accepted" && (
+      {accettata && (
         <section className="mt-6 rounded-card border border-line bg-canvas p-5">
-          <div className="mb-3 flex items-center gap-2"><p className="t-kicker">Contatto del cliente</p><Badge>Accettata</Badge></div>
+          <div className="mb-3 flex items-center gap-2"><h2 className="t-kicker">Contatto del cliente</h2><Badge>Accettata</Badge></div>
           <dl>
             <Row k="Nome" v={l.name} />
             <Row k="Email" v={l.email && <a href={`mailto:${l.email}`} className="text-action">{l.email}</a>} />
@@ -66,15 +67,17 @@ export default async function LeadResponsePage({ params }: { params: Promise<{ t
 
       {a.status === "declined" && <p className="t-body mt-6 rounded-slot bg-surface p-4 text-ink-2">Avete rifiutato questa richiesta. Se cambiate idea scriveteci indicando il riferimento {l.id.slice(-8)}.</p>}
 
+      {chiusa && <p className="t-body mt-6 rounded-slot bg-surface p-4 text-ink-2">Questa richiesta è stata chiusa.</p>}
+
       {open && expired && <p className="t-body mt-6 rounded-slot bg-surface p-4 text-ink-2">Il link è scaduto. Scriveteci con il riferimento {l.id.slice(-8)} e ve lo rimandiamo.</p>}
 
       {open && !expired && (
         <section className="mt-6 rounded-panel bg-surface p-6">
-          <p className="t-title">Vi interessa questo progetto?</p>
+          <h2 className="t-title">Vi interessa questo progetto?</h2>
           <p className="t-body mt-1 text-ink-2">Accettando vedete subito nome, email e telefono e contattate il cliente direttamente.</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <form action={acceptLeadAction}><input type="hidden" name="token" value={token} /><Button type="submit" arrow>Accetto, mostrami il contatto</Button></form>
-            <form action={declineLeadAction}><input type="hidden" name="token" value={token} /><Button type="submit" variant="outline">Non mi interessa</Button></form>
+            <form action={acceptLeadAction}><input type="hidden" name="token" value={token} /><InvioButton arrow>Accetto, mostrami il contatto</InvioButton></form>
+            <form action={declineLeadAction}><input type="hidden" name="token" value={token} /><InvioButton variant="outline">Non mi interessa</InvioButton></form>
           </div>
         </section>
       )}

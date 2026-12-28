@@ -3,11 +3,12 @@
 // Server action dell'admin. Ogni azione ricontrolla la sessione.
 
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { Prisma } from "@/generated/prisma";
-import { ADMIN_COOKIE, TTL_BREVE_MS, TTL_LUNGO_MS, checkCredentials, isAdmin, makeToken } from "@/lib/auth";
+import { ADMIN_COOKIE, TTL_BREVE_MS, TTL_LUNGO_MS, checkCredentials, requireScrittura, makeToken } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { azzera, consenti, ipDi } from "@/lib/limiti";
 import { savePayloadSchema } from "@/modules/leadforms/save-schema";
 
 export async function login(formData: FormData) {
@@ -16,9 +17,14 @@ export async function login(formData: FormData) {
   // Dove tornare dopo: solo indirizzi di questo sito, altrimenti il campo
   // diventa un modo per spedire la gente altrove partendo da una nostra pagina.
   const torna = String(formData.get("torna") ?? "");
-  const destinazione = torna.startsWith("/") && !torna.startsWith("//") ? torna : "/admin/";
+  const destinazione = /^\/(?![/\\])/.test(torna) ? torna : "/admin/";
+  const ip = ipDi(await headers());
+  const chi = email.trim().toLowerCase();
+  if (!consenti("accesso", ip) || !consenti("accessoEmail", chi)) redirect("/admin/login/?errore=troppi");
   const s = await checkCredentials(email, pw);
   if (!s) redirect(`/admin/login/?errore=1${torna ? `&torna=${encodeURIComponent(torna)}` : ""}`);
+  azzera("accesso", ip);
+  azzera("accessoEmail", chi);
   const ricorda = formData.get("ricorda") === "1";
   const c = await cookies();
   c.set(ADMIN_COOKIE, makeToken(s.email, s.ruolo, ricorda ? TTL_LUNGO_MS : TTL_BREVE_MS), {
@@ -39,7 +45,7 @@ export async function logout() {
 }
 
 async function guard() {
-  if (!(await isAdmin())) throw new Error("Non autorizzato");
+  await requireScrittura();
 }
 
 // ---------- Form ----------
@@ -159,7 +165,7 @@ export async function proposeAssignmentAction(formData: FormData) {
   const bySlug = String(formData.get("agencySlug") ?? "").trim();
   const { proposeAssignment } = await import("@/modules/leads/assign");
   const id = agencyId || (bySlug ? (await db.agency.findUnique({ where: { slug: bySlug }, select: { id: true } }))?.id : undefined);
-  if (!id) redirect(`/admin/lead/${leadId}/?msg=${encodeURIComponent("Professionista non trovata")}`);
+  if (!id) redirect(`/admin/lead/${leadId}/?msg=${encodeURIComponent("Professionista non trovato")}`);
   const r = await proposeAssignment(leadId, id);
   await db.changelogEntry.create({ data: { area: "lead", action: "propose", subject: leadId, diff: { agencyId: id, ok: r.ok } as Prisma.InputJsonValue, actor: "admin" } });
   revalidatePath(`/admin/lead/${leadId}/`);
@@ -195,10 +201,11 @@ export async function assignmentStatusAction(formData: FormData) {
   const status = String(formData.get("status") ?? "");
   const price = formData.get("price") ? Number(formData.get("price")) : null;
   const { setAssignmentStatus } = await import("@/modules/leads/assign");
-  await setAssignmentStatus(id, status, price);
+  const r = await setAssignmentStatus(id, status, price);
   await db.changelogEntry.create({ data: { area: "lead", action: `assignment_${status}`, subject: leadId, diff: { assignment: id, price } as Prisma.InputJsonValue, actor: "admin" } });
   revalidatePath(`/admin/lead/${leadId}/`);
   revalidatePath("/admin/lead/");
+  if (!r.ok) redirect(`/admin/lead/${leadId}/?msg=${encodeURIComponent(r.message)}`);
 }
 
 export async function removeAssignmentAction(formData: FormData) {

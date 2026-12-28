@@ -1,7 +1,7 @@
 // Accesso al pannello: utenti con ruolo nella tabella AdminUser, più le
 // credenziali in variabile d'ambiente come porta di servizio del proprietario.
-// La sessione è un cookie firmato che porta email e ruolo, così ogni pagina sa
-// chi ha davanti senza interrogare il database.
+// La sessione è un cookie firmato che porta email e ruolo; a ogni richiesta si
+// controlla in tabella che l'utente sia ancora attivo.
 
 import { timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
@@ -40,7 +40,16 @@ export async function checkCredentials(email: string, pw: string): Promise<Sessi
 
 export async function sessione(): Promise<Sessione | null> {
   const c = await cookies();
-  return leggiToken(c.get(ADMIN_COOKIE)?.value);
+  const s = leggiToken(c.get(ADMIN_COOKIE)?.value);
+  if (!s) return null;
+  // Il cookie può durare un anno: se l'utente è stato spento o ha cambiato
+  // ruolo vale la tabella, non quello che c'era scritto all'accesso.
+  const email = s.email.trim().toLowerCase();
+  const u = email ? await db.adminUser.findUnique({ where: { email }, select: { active: true, role: true } }) : null;
+  if (u) return u.active ? { email, ruolo: (u.role in RUOLI ? u.role : "viewer") as Ruolo } : null;
+  // Fuori tabella resta solo il proprietario delle variabili d'ambiente.
+  const proprietario = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+  return proprietario && email === proprietario && s.ruolo === "owner" ? s : null;
 }
 
 export async function isAdmin(): Promise<boolean> {

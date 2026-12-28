@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
+import { requireScrittura } from "@/lib/auth";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 
@@ -15,7 +15,7 @@ function quando(fd: FormData, k: string): Date | null {
 
 /** Mette un professionista nella corsia in evidenza di una pagina: tutto il servizio, tutta la città, o l'incrocio dei due. */
 export async function creaPosizione(fd: FormData) {
-  await requireAdmin();
+  await requireScrittura();
   const cercata = str(fd, "professionista");
   const professionista = await db.agency.findFirst({
     where: { OR: [{ slug: cercata.toLowerCase() }, { name: { equals: cercata, mode: "insensitive" } }] },
@@ -48,7 +48,7 @@ export async function creaPosizione(fd: FormData) {
 }
 
 export async function togliPosizione(fd: FormData) {
-  await requireAdmin();
+  await requireScrittura();
   const id = str(fd, "id");
   const p = await db.placement.findUnique({ where: { id }, select: { agency: { select: { slug: true } } } });
   await db.placement.delete({ where: { id } });

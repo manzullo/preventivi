@@ -2,8 +2,9 @@
 // derivata da APP_SECRET.
 
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { appSecret } from "./segreto";
 
-const key = () => createHash("sha256").update(process.env.APP_SECRET || "dev-secret-change-me").digest();
+const key = () => createHash("sha256").update(appSecret()).digest();
 
 export function encrypt(plain: string): string {
   const iv = randomBytes(12);
@@ -34,3 +35,6 @@ export function firmaValida(value: string, k: string | undefined): boolean {
   const b = Buffer.from(k);
   return a.length === b.length && timingSafeEqual(a, b);
 }
+
+/** Cosa si firma per la pagina di ringraziamento: diverso dalla pagina della richiesta, così una chiave non apre l'altra. */
+export const valoreGrazie = (leadId: string) => `grazie:${leadId}`;

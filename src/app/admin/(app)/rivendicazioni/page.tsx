@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { paths } from "@/lib/site";
 import { requireAdmin } from "@/lib/auth";
 import { approveClaim, rejectClaim } from "./actions";
 
@@ -39,7 +40,7 @@ export default async function Rivendicazioni() {
           <li key={r.id} className="rounded-card border border-line bg-canvas p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <p className="t-title">
-                <Link href={`/agenzia/${r.agency.slug}/`} className="hover:text-action" target="_blank">{r.agency.name} ↗</Link>
+                <Link href={paths.agency(r.agency.slug)} className="hover:text-action" target="_blank">{r.agency.name} ↗</Link>
               </p>
               <span className="t-meta">{r.createdAt.toLocaleDateString("it-IT")} · {STATO[r.status]}</span>
             </div>

@@ -2,6 +2,7 @@
 // database né next/headers, perché lo usa anche il proxy (src/proxy.ts).
 
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { appSecret } from "./segreto";
 
 export const ADMIN_COOKIE = "ma_admin";
 // Senza "Ricordati di me" la sessione dura un giorno e il cookie sparisce alla
@@ -9,7 +10,7 @@ export const ADMIN_COOKIE = "ma_admin";
 export const TTL_BREVE_MS = 1000 * 60 * 60 * 24;
 export const TTL_LUNGO_MS = 1000 * 60 * 60 * 24 * 365;
 
-const secret = () => process.env.APP_SECRET || "dev-secret-change-me";
+const secret = appSecret;
 
 function sign(payload: string): string {
   return createHmac("sha256", secret()).update(payload).digest("hex");

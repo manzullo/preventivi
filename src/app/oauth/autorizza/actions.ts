@@ -3,11 +3,11 @@
 import { randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { requireAdmin } from "@/lib/auth";
+import { requireRuolo } from "@/lib/auth";
 
 /** Il codice vive cinque minuti: il tempo che serve e non uno di più. */
 export async function autorizza(fd: FormData) {
-  const sessione = await requireAdmin();
+  const sessione = await requireRuolo("owner", "editor");
   const clientId = String(fd.get("client_id") ?? "");
   const redirectUri = String(fd.get("redirect_uri") ?? "");
   const stato = String(fd.get("state") ?? "");

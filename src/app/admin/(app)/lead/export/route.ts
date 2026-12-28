@@ -4,7 +4,10 @@ import { db } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 const esc = (v: unknown) => {
-  const s = v === null || v === undefined ? "" : String(v);
+  let s = v === null || v === undefined ? "" : String(v);
+  // Un testo che inizia con = + - @ in Excel diventa una formula: chi compila
+  // il modulo potrebbe scriverne una. L'apostrofo la lascia testo.
+  if (typeof v === "string" && /^[=+\-@\t\r]/.test(s) && !/^\+[\d\s().-]+$/.test(s)) s = `'${s}`;
   return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
