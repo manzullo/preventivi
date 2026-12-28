@@ -207,7 +207,8 @@ export default async function LeadDetail({ params, searchParams }: { params: Pro
           <p className="t-kicker mb-3">Stato</p>
           <form action={setLeadStatus} className="space-y-3">
             <input type="hidden" name="id" value={l.id} />
-            <select name="status" defaultValue={l.status} className="w-full rounded-slot border-[1.5px] border-line px-3 py-2 text-sm">
+            {/* key: dopo uno smistamento lo stato cambia, e il menu deve seguirlo o un salvataggio lo riporterebbe indietro. */}
+            <select key={l.status} name="status" defaultValue={l.status} className="w-full rounded-slot border-[1.5px] border-line px-3 py-2 text-sm">
               {Object.entries(STATUS_LABEL).map(([k, v]) => (
                 <option key={k} value={k}>
                   {v}

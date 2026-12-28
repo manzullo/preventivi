@@ -61,7 +61,7 @@ export default async function RichiestaPage({ params, searchParams }: { params: 
           {l.assignments.length === 0
             ? "Entro un giorno lavorativo giriamo la richiesta ai professionisti della zona con le recensioni migliori. Questa pagina si aggiorna da sola: tienila tra i preferiti."
             : "Chi accetta vede i tuoi contatti e ti chiama o ti scrive. Qui sotto trovi i loro profili per confrontarli con calma."}
-          {inAttesa > 0 && accettate.length > 0 ? ` Altri ${inAttesa} non hanno ancora risposto.` : ""}
+          {inAttesa > 0 && accettate.length > 0 ? inAttesa === 1 ? " Un altro non ha ancora risposto." : ` Altri ${inAttesa} non hanno ancora risposto.` : ""}
         </p>
 
         {accettate.length > 0 && (
