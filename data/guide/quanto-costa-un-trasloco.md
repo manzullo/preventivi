@@ -6,7 +6,7 @@ servizio: traslocatori
 lavoro: Trasloco casa
 verificata: 2026-12-28
 ---
-> Nella stessa città, con imballaggio e smontaggio a carico tuo, un bilocale costa di solito tra 350 e 800 € e un trilocale tra 400 e 900 €. Se la ditta smonta e rimonta, ed eventualmente imballa, per un trilocale trovi stime da 850 a oltre 2.000 €. Verso un'altra città si parte da circa 800 €.
+> Nella stessa città, con imballaggio e smontaggio a carico tuo, un bilocale costa di solito tra 350 e 800 € e un trilocale tra 400 e 900 €. Se la ditta smonta e rimonta, ed eventualmente imballa, per un trilocale trovi stime da 850 a oltre 2.000 €. Verso un'altra città spesso si parte da circa 800 €.
 
 Queste cifre uniscono i minimi e i massimi delle fonti nella tabella. Sono stime pubblicate online, non tariffe, e nessuna delle quattro fonti dice se l'IVA è compresa.
 
@@ -52,13 +52,13 @@ Se il camion o l'autoscala occupano la strada può servire un'autorizzazione del
 
 | Città | Anticipo | Costi e regole |
 |---|---|---|
-| Roma | Non indicato nel modulo | Marca da bollo da 16 € sulla domanda e un'altra al ritiro, più diritti di istruttoria e canone. Procedura per traslochi con automezzo fino a 3 giorni ([modulo di Roma Capitale, 2018](https://www.comune.roma.it/web-resources/cms/documents/OSP_modello_richiesta_OSP_giugno2018.pdf)) |
+| Roma | Non indicato nel modulo | Marca da bollo da 16 € sulla domanda e un'altra al ritiro, più canone e diritti comunali. Fino a 3 giorni e per dimensioni limitate non serve un tecnico abilitato ([modulo di Roma Capitale, 2018](https://www.comune.roma.it/web-resources/cms/documents/OSP_modello_richiesta_OSP_giugno2018.pdf)) |
 | Torino, caso semplice | Almeno 5 giorni | Due marche da 16 € e canone di almeno 35 € ([Comune, marzo 2026](https://www.comune.torino.it/servizi/richiedere-loccupazione-suolo-pubblico-per-traslochi-lavori-urgenti)) |
 | Torino, aree riservate o traffico modificato | Almeno 20 giorni | Come sopra, più 31,81 € di diritti e segreteria ([Comune, febbraio 2026](https://www.comune.torino.it/servizi/traslochi-aree-riservate-modifiche-transito-veicolare)) |
-| Parma | Almeno 20 giorni | Diritti di segreteria e canone, importi non indicati nella pagina ([Comune](https://www.comune.parma.it/it/servizi/imprese-e-commercio/occupazione-temporanea-di-suolo-pubblico-istanza)) |
+| Parma | Almeno 20 giorni | Bollo, diritti di segreteria e canone, importi non indicati nella pagina ([Comune](https://www.comune.parma.it/it/servizi/imprese-e-commercio/occupazione-temporanea-di-suolo-pubblico-istanza)) |
 | Verona | Nessuna concessione | Carico e scarico di mobili fino a un giorno, senza particolare intralcio ([regolamento comunale, art. 7](https://www.comune.verona.it/content/download/2502/48703/file/REGOLAMENTO_CANONE_UNICO_PATRIMONIALE_definitivo_emendato.pdf)) |
 
-A Torino il canone si calcola: 0,1111 € per metri quadri per ore, con un minimo di 8 ore il primo giorno. Per 20 metri quadri e 8 ore fanno 17,78 €, quindi paghi il minimo di 35 €. Con le due marche sono **67 €** nel caso semplice. I cartelli di divieto vanno messi [almeno 48 ore prima](https://www.comune.torino.it/servizi/richiedere-loccupazione-suolo-pubblico-per-traslochi-lavori-urgenti).
+A Torino il canone si calcola: 0,1111 € per metri quadri per ore, con un minimo di 8 ore il primo giorno e possibili maggiorazioni dal 30 all'80%. Per 20 metri quadri e 8 ore fanno 17,78 € (32 € con l'80% in più), quindi paghi il minimo di 35 €. Con le due marche sono **67 €** nel caso semplice. I cartelli di divieto vanno messi [almeno 48 ore prima](https://www.comune.torino.it/servizi/richiedere-loccupazione-suolo-pubblico-per-traslochi-lavori-urgenti).
 
 Per Roma non abbiamo trovato un importo ufficiale aggiornato, né un termine per la domanda. Una ditta romana consiglia di muoversi [20-30 giorni prima](https://www.moracciservice.it/occupazione-suolo-pubblico-osp-per-trasloco-quando-serve-e-quanto-tempo-prima-muoversi/), 10-15 nei casi semplici. Chiedi conferma al tuo Municipio.
 
@@ -75,11 +75,11 @@ La spesa più facile da tagliare è il volume: portare via il 20% in meno può v
 
 ## Se rompono qualcosa, la legge ti copre poco
 
-Il vettore risponde di perdita e danni [da quando riceve le cose a quando le riconsegna](https://www.brocardi.it/codice-civile/libro-quarto/titolo-iii/capo-viii/sezione-iii/art1693.html). Nei trasporti nazionali su strada, però, il risarcimento si ferma a **1 € per chilo** di peso lordo ([art. 1696 del codice civile](https://brocardi.it/codice-civile/libro-quarto/titolo-iii/capo-viii/sezione-iii/art1696.html)). Un televisore di 15 chili vale quindi al massimo 15 €. Il limite cade se provi dolo o colpa grave.
+Il vettore risponde di perdita e danni [da quando riceve le cose a quando le riconsegna](https://www.brocardi.it/codice-civile/libro-quarto/titolo-iii/capo-viii/sezione-iii/art1693.html). Se il contratto è un trasporto nazionale su strada, però, il risarcimento si ferma a **1 € per chilo** di peso lordo ([art. 1696 del codice civile](https://brocardi.it/codice-civile/libro-quarto/titolo-iii/capo-viii/sezione-iii/art1696.html)). Un televisore di 15 chili vale quindi al massimo 15 €. Il limite cade se provi dolo o colpa grave.
 
 Per questo chiedi se la polizza offerta copre solo quel limite o il valore reale. Una copertura "all risk" costa circa l'[1-2% del valore dichiarato](https://www.money.it/quanto-costa-davvero-un-trasloco): su 20.000 € di beni, 200-400 €.
 
-Alla consegna controlla prima di firmare e scrivi i danni sul documento. Se ricevi tutto senza riserve e paghi, di regola [perdi le azioni contro il vettore](https://brocardi.it/codice-civile/libro-quarto/titolo-iii/capo-viii/sezione-iii/art1698.html). Per i danni che non potevi vedere subito hai otto giorni per denunciarli. I diritti che nascono dal trasporto si prescrivono [in un anno](https://brocardi.it/codice-civile/libro-sesto/titolo-v/capo-i/sezione-iv/art2951.html).
+Alla consegna controlla prima di firmare e scrivi i danni sul documento. Se ricevi tutto senza riserve e paghi, di regola [perdi le azioni contro il vettore](https://brocardi.it/codice-civile/libro-quarto/titolo-iii/capo-viii/sezione-iii/art1698.html), salvo dolo o colpa grave. Per una sentenza del 1972 (Cassazione n. 3615) non vale se chi spedisce e chi riceve coincidono, ma non farci conto. Per i danni che non potevi vedere subito hai otto giorni per denunciarli. I diritti che nascono dal trasporto si prescrivono [in un anno](https://brocardi.it/codice-civile/libro-sesto/titolo-v/capo-i/sezione-iv/art2951.html).
 
 ## Controlla l'Albo prima di versare un acconto
 
@@ -88,11 +88,11 @@ Chi trasporta cose per conto di altri [deve essere iscritto all'Albo degli autot
 I problemi tipici si vedono nei reclami pubblicati da Altroconsumo, che raccontano la versione del cliente:
 
 - Un preventivo online da 750 € è diventato [915 € con l'IVA](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/segnalazione-mancata-trasparen/cef1b4890e4b8466b4) dopo l'acconto, nel 2025. La piattaforma ha risposto che la dicitura era visibile.
-- Nel 2023 un cliente ha pagato in anticipo con bonifico istantaneo, senza contratto né fattura. Racconta un [prezzo aumentato durante il trasloco](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/trasloco-non-concluso-e-danni-/CPTIT01868417-03) e un lavoro mai finito.
+- Nel 2023 una persona racconta di aver pagato in anticipo con bonifico istantaneo, senza contratto firmato né fattura, e parla di un [prezzo aumentato durante il trasloco](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/trasloco-non-concluso-e-danni-/CPTIT01868417-03) e di un lavoro mai finito. Sulla pagina non c'è una risposta della ditta.
 
 Non abbiamo trovato un dato affidabile su quale acconto sia normale. Tienilo basso, paga con un metodo tracciabile e lega il saldo alla consegna.
 
-**Quando il prezzo è troppo basso.** Il prezzario 2026 dell'Abruzzo, fatto per i lavori pubblici, valuta un operaio comune edile [27,28 € l'ora](https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-regione-abruzzo-2026-manodopera-noli-prestazioni.pdf) (voce ABR26_RU_1.5.5.a). Non è una tariffa dei traslocatori, ma come esempio tre persone per 8 ore fanno circa 655 €, senza camion. Se ti offrono 400 € per una giornata intera di tre persone, chiedi chi verrà e che cosa resta fuori.
+**Quando il prezzo è troppo basso.** Il prezzario 2026 dell'Abruzzo, fatto per i lavori pubblici, valuta un operaio comune edile [27,28 € l'ora](https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-regione-abruzzo-2026-manodopera-noli-prestazioni.pdf) (voce ABR26_RU_1.5.5.a). Non è una tariffa dei traslocatori, ma come esempio tre persone per 8 ore fanno circa 655 €, senza camion né utile dell'impresa. Se ti offrono 400 € per una giornata intera di tre persone, chiedi chi verrà e che cosa resta fuori.
 
 **Quando è gonfiato.** Diffida di un'autoscala proposta senza aver visto scale e ascensore, o di un permesso a forfait senza ricevute.
 
@@ -112,7 +112,7 @@ Poi fai tre domande: "Il prezzo è fisso o cambia se il volume è diverso?", "Qu
 
 ## Detrazioni: il trasloco non ne ha
 
-Il trasloco non si detrae, nemmeno se svuoti casa per ristrutturare: la guida dell'Agenzia delle Entrate esclude [trasloco e custodia dei mobili](https://www.agenziaentrate.gov.it/portale/documents/20143/233439/Ristrutturazioni+edilizie+it_Guida%20_Ristrutturazioni_edilizie_Maggio2019.pdf/ed587c35-c2d6-7346-b79f-e2409b6a8c92) (edizione 2019, l'ultima che abbiamo potuto leggere). L'IVA è quella ordinaria, [al 22%](https://www.cosedicasa.com/esperto-risponde/cambiare-casa-le-spese-del-trasloco-sono-detraibili-41233). È diverso il caso dei mobili nuovi: se hai diritto al bonus mobili, puoi includere [il loro trasporto e montaggio](https://www1.agenziaentrate.gov.it/web_app_entrate/guida_bonus_mobili.html).
+Il trasloco non si detrae, nemmeno se svuoti casa per ristrutturare: la guida dell'Agenzia delle Entrate esclude [trasloco e custodia dei mobili](https://www.agenziaentrate.gov.it/portale/documents/20143/233439/Ristrutturazioni+edilizie+it_Guida%20_Ristrutturazioni_edilizie_Maggio2019.pdf/ed587c35-c2d6-7346-b79f-e2409b6a8c92) (edizione 2019, l'ultima che abbiamo potuto leggere). L'IVA è quella ordinaria, [al 22%](https://www.cosedicasa.com/esperto-risponde/cambiare-casa-le-spese-del-trasloco-sono-detraibili-41233). È diverso il caso dei mobili nuovi: se hai diritto al bonus mobili, puoi includere [il loro trasporto e montaggio](https://www1.agenziaentrate.gov.it/web_app_entrate/guida_bonus_mobili.html). Per il 2027 il bonus è nel [testo approvato dalla Camera](https://www.lavoripubblici.it/news/legge-bilancio-2027-approvata-camera-condono-edilizio-bonus-edilizi-39407), ma al 28 dicembre manca il voto finale del Senato, atteso per il 29.
 
 [citta servizio="traslocatori" numero="12"]
 
@@ -138,5 +138,5 @@ Abbiamo letto le pagine il 28 dicembre 2026. Non abbiamo trovato un listino uffi
 - [Legge 298 del 1974, copia della Città metropolitana di Torino](https://www.cittametropolitana.torino.it/sites/default/files/pagina/ub0_uc3/documenti/conto%20proprio/298_1974.pdf)
 - [Albo degli autotrasportatori, imprese iscritte](https://www.alboautotrasporto.it/web/portale-albo/imprese-iscritte)
 - [Regione Abruzzo, prezzario 2026](https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-regione-abruzzo-2026-manodopera-noli-prestazioni.pdf)
-- [Agenzia delle Entrate, guida ristrutturazioni, maggio 2019](https://www.agenziaentrate.gov.it/portale/documents/20143/233439/Ristrutturazioni+edilizie+it_Guida%20_Ristrutturazioni_edilizie_Maggio2019.pdf/ed587c35-c2d6-7346-b79f-e2409b6a8c92)
+- [Agenzia delle Entrate, guida ristrutturazioni, luglio 2019](https://www.agenziaentrate.gov.it/portale/documents/20143/233439/Ristrutturazioni+edilizie+it_Guida%20_Ristrutturazioni_edilizie_Maggio2019.pdf/ed587c35-c2d6-7346-b79f-e2409b6a8c92)
 - [Altroconsumo, trasloco, 8 febbraio 2017](https://www.altroconsumo.it/casa-energia/casa-condominio/news/trasloco)

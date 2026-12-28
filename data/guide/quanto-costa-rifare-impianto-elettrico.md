@@ -10,7 +10,7 @@ verificata: 2026-12-28
 
 ## Prima domanda: devi davvero rifarlo tutto?
 
-L'età da sola non basta a condannare un impianto. Per le abitazioni con impianto precedente al 13 marzo 1990, il DM 37/2008 considera adeguato quello che ha sezionamento e protezione dalle sovracorrenti all'origine, più la protezione dai contatti diretti e indiretti oppure un differenziale (il "salvavita") da non più di 30 mA ([DM 37/2008, art. 6](https://www.tb.camcom.gov.it/uploads/CCIAA/normative-/DM37_2008.pdf)). È una soglia minima: anche con il salvavita possono esserci altri difetti.
+L'età da sola non basta a condannare un impianto. Per le abitazioni con impianto precedente al 13 marzo 1990, il DM 37/2008 considera adeguato quello che ha sezionamento e protezione dalle sovracorrenti all'origine, la protezione dai contatti diretti e, contro quelli indiretti, una protezione apposita oppure un differenziale (il "salvavita") da non più di 30 mA ([DM 37/2008, art. 6](https://www.tb.camcom.gov.it/uploads/CCIAA/normative-/DM37_2008.pdf)). È una soglia minima: anche con il salvavita possono esserci altri difetti.
 
 Questi indizi giustificano una verifica: prese senza terra, un solo circuito per tutta la casa, giunzioni chiuse con il nastro. Con odore di bruciato, annerimenti, placche calde o piccole scosse, smetti di usare quella parte e chiama un elettricista abilitato. Una verifica strumentale parte da alcune centinaia di euro ([Edilizia.com, 2026](https://www.edilizia.com/casa/impianti-elettrici-civili-la-tua-casa-e-a-norma)).
 
@@ -48,7 +48,7 @@ Il prezzario 2026 della Regione Abruzzo, fatto per gli appalti pubblici, separa 
 - Punto presa sottotraccia, fino a 5 m di cavo: 32,71 € (EL.10.20.10.a), più 12,87 € di opere murarie (EL.10.20.30.a). Totale 45,58 €.
 - Punto luce semplice, fino a 5 m: 30,77 € (EL.10.10.10.a), più 13,64 € di opere murarie (EL.10.10.30.a1). Totale 44,41 €. L'interruttore è una voce a parte: 30,43 € (EL.10.10.10.c).
 
-Le opere murarie comprendono scasso, ripristino e rasatura, non la tinteggiatura ([Regione Abruzzo, impianti elettrici 2026](https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-impianti-elettrici-regione-abruzzo-2026.pdf)). I prezzi includono spese generali e utile dell'impresa, ma non l'IVA, e valgono per lavori "di una certa consistenza": per quelli modesti il progettista può aumentarli fino al 30% ([Regione Abruzzo, avvertenze 2026](https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-avvertenze-generali-2026.pdf)).
+La placca di plastica è compresa; la linea dorsale, cioè i cavi fino alla scatola di derivazione della zona, è esclusa. Le opere murarie comprendono scasso, ripristino e rasatura, non la tinteggiatura ([Regione Abruzzo, impianti elettrici 2026](https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-impianti-elettrici-regione-abruzzo-2026.pdf)). I prezzi includono spese generali e utile dell'impresa, ma non l'IVA, e valgono per lavori "di una certa consistenza": per quelli modesti il progettista può aumentarli fino al 30% ([Regione Abruzzo, avvertenze 2026](https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-avvertenze-generali-2026.pdf)).
 
 [preventivi servizio="elettricisti" lavoro="Rifacimento impianto elettrico"]
 
@@ -60,7 +60,7 @@ Le opere murarie comprendono scasso, ripristino e rasatura, non la tinteggiatura
 
 ## Livello 1, 2 o 3: quante prese ti spettano
 
-Il capitolo 37 della norma CEI 64-8 vale per gli impianti nuovi e per i rifacimenti completi durante una ristrutturazione. Il livello 1 è il minimo ([Certifico, 2024](https://www.certifico.com/id/6209)). Ecco le differenze più concrete ([Studio Madera, 2026](https://www.studiomadera.it/news/639-dotazione-minima-elettrico)):
+Il capitolo 37 della norma CEI 64-8 vale per gli impianti nuovi e per i rifacimenti completi durante una ristrutturazione, esclusi gli edifici tutelati. Il livello 1 è il minimo ([Certifico, 2024](https://www.certifico.com/id/6209)). Ecco le differenze più concrete ([Studio Madera, 2026](https://www.studiomadera.it/news/639-dotazione-minima-elettrico)):
 
 | Dotazione minima | Livello 1 | Livello 2 | Livello 3 |
 |---|---|---|---|
@@ -76,7 +76,7 @@ A ogni livello i cavi devono essere sfilabili, salvo elementi prefabbricati, e l
 
 L'aumento si chiede al venditore di energia, non all'elettricista. Per le case fino a 6 kW il contributo 2026 è 62,30 € per ogni kW in più, da aumentare del 10% ([Luce-gas.it, 2026](https://luce-gas.it/guida/contatore/potenza/aumento); importo nelle [tabelle ARERA 2026](https://www.arera.it/fileadmin/allegati/docs/25/575-2025-R-eel-TABELLE_TIC.pdf)). Si sommano 23 € per la pratica nei servizi regolati, mentre nel mercato libero decide il contratto ([ARERA](https://www.arera.it/consumatori/potenza-del-contatore)).
 
-Con 23 € di pratica e IVA al 10%, il nostro calcolo dà circa 138 € per passare da 3 a 4,5 kW e 251 € per arrivare a 6 kW. Ogni kW aggiunge poi circa 26 € l'anno in bolletta, IVA inclusa. Se in passato avevi ridotto la potenza su quel contatore, il contributo per kW non è dovuto quando la riporti su ([ARERA](https://www.arera.it/consumatori/potenza-del-contatore)).
+Con 23 € di pratica e IVA al 10%, il nostro calcolo dà circa 138 € per passare da 3 a 4,5 kW e 251 € per arrivare a 6 kW. Ogni kW aggiunge poi circa 26 € l'anno in bolletta, IVA inclusa. Se in passato la potenza era stata ridotta su quel contatore, il contributo per kW non è dovuto per tornare al livello di prima ([ARERA](https://www.arera.it/consumatori/potenza-del-contatore)).
 
 ## Permessi e detrazione
 
@@ -100,7 +100,7 @@ L'IVA sulle manutenzioni in casa è al 10%, ma non sui materiali che compri tu (
 
 **Troppo bassa.** Diffida se mancano tracce, quadro o numero di punti, o se la dichiarazione di conformità è rimandata a dopo. Per legge i lavori vanno affidati a un'impresa abilitata ([DM 37/2008, art. 8](https://www.tb.camcom.gov.it/uploads/CCIAA/normative-/DM37_2008.pdf)): chiedi la visura camerale prima di firmare.
 
-**Troppo alta.** Sopra i 100 € al mq, il limite alto delle stime citate, fatti spiegare il motivo: domotica, placche costose, muri difficili o molti punti in più possono giustificarlo. La norma non obbliga alla domotica: basta il livello 1.
+**Troppo alta.** Sopra i 100 € al mq, il limite alto delle stime al mq citate, fatti spiegare il motivo: domotica, placche costose, muri difficili o molti punti in più possono giustificarlo. La norma non obbliga alla domotica: basta il livello 1.
 
 [citta servizio="elettricisti" numero="12"]
 

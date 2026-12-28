@@ -21,3 +21,10 @@ npm run dev                       # http://localhost:4450
 ```
 
 `npm run fixture:clear` toglie le schede finte.
+
+## Guide ai prezzi
+
+I testi stanno in `data/guide/*.md`, con le fonti in fondo a ciascuno. `npm run guide` li porta
+in `/admin/pagine/` come bozze: si leggono con "Anteprima" e si pubblicano una per una.
+Le guide già presenti non si toccano; `npm run guide -- --aggiorna --solo <slug>` riscrive
+testo e titolo dal file, sovrascrivendo le correzioni fatte in admin, e lascia lo stato com'è.

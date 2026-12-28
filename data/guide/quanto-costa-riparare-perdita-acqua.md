@@ -21,7 +21,7 @@ Se hai solo una bolletta alta o una macchia, chiudi i rubinetti, spegni gli elet
 | Voce | Prezzo indicato | Fonte |
 |---|---|---|
 | Uscita in orario normale | 30-80 € | [Expert Zoom, marzo 2026](https://expert-zoom.com/it/rivista/artigiani-per-la-casa/idraulico) |
-| Uscita per pronto intervento | 80-150 € | [deQuo, marzo 2026](https://www.dequo.it/articoli/diritto-chiamata) |
+| Uscita per pronto intervento | 80-150 €, fino a 250 € | [deQuo, marzo 2026](https://www.dequo.it/articoli/diritto-chiamata) e [Expert Zoom](https://expert-zoom.com/it/rivista/artigiani-per-la-casa/idraulico) |
 | Un'ora di idraulico | 40-70 € | [Cronoshare, senza data](https://www.cronoshare.it/quanto-costa/idraulico) |
 | Perdita su tubo a vista | 120-400 € | [Ticalcolo, 2026](https://www.ticalcolo.com/quanto-costa-un-idraulico.html) |
 | Ricerca con geofono (ascolto del tubo) | 150-250 € | [Spurghi Roma, senza data](https://spurghi.roma.it/ricerca-perdite-acqua-roma/) |
@@ -42,7 +42,7 @@ Le fonti non concordano. Per una riparazione in un punto accessibile Edilizia.co
 
 **La superficie da controllare.** Una ditta che lavora a Milano chiede 150-200 € fino a 80 mq, 200-300 € fino a 120 mq e 300-450 € oltre, IVA esclusa ([Be-Idraulico, dicembre 2026](https://www.beidraulico.it/ricerca-perdite-acqua-con-termocamera-a-milano/)).
 
-**Lo strumento sbagliato.** Il geofono ascolta il rumore, la termocamera legge la temperatura, il gas si immette nel tubo e si cerca dove esce. In un [reclamo su Altroconsumo di novembre 2026](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/perdita-oculta/34d8726d1b07e89b2d) una cliente dice di aver pagato 854 € di domenica per una perdita nel riscaldamento, mai trovata, e che le hanno chiesto altri 1.300 € per il gas. La ditta risponde che il preventivo era stato accettato. Chiedi prima che cosa paghi se non trovano nulla.
+**Lo strumento sbagliato.** Il geofono ascolta il rumore, la termocamera legge la temperatura, il gas si immette nel tubo e si cerca dove esce. In un [reclamo su Altroconsumo di novembre 2026](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/perdita-oculta/34d8726d1b07e89b2d) chi scrive dice di aver pagato 854 € di domenica per una sospetta perdita nel riscaldamento, non trovata, e di aver ricevuto una richiesta di altri 1.300 € per il gas. La ditta risponde che il preventivo era stato accettato e che non trovare la perdita non significa non aver lavorato. Chiedi prima che cosa paghi se non trovano nulla.
 
 **Il muro.** La ricerca di solito non comprende demolizione e ripristino ([Bagnoman](https://bagnoman.it/blog/quanto-costa-ricerca-perdite-acqua-2026)). Come riferimento, la sola posa a parete di piastrelle da 20×20 a 60×60 cm vale 45,73 € al mq nel prezzario Piemonte 2026, codice 02.P70.Q30.020, senza IVA e senza piastrelle ([valore riportato da Ristrutturalo](https://ristrutturalo.it/posa-piastrelle-prezzo-al-mq/)). Su superfici piccole conta di più l'uscita: Instapro indica un [minimo di 100-250 €](https://www.instapro.it/costruzione-ristrutturazione-casa/prezzi-costo/muratore) per lavori piccoli o urgenti. Se le tue piastrelle non si trovano più, chiedi se si può aprire dall'altro lato della parete.
 
@@ -56,7 +56,7 @@ Le fonti non concordano. Per una riparazione in un punto accessibile Edilizia.co
 | Tubo che serve soltanto casa tua | Il proprietario dell'appartamento |
 | Braga, il raccordo tra il tuo scarico e la colonna | Il proprietario, secondo l'orientamento prevalente |
 | Tubo nel muro di una casa in affitto | Il proprietario |
-| Flessibili e accessori esterni in affitto | L'inquilino |
+| Flessibili esterni in affitto | L'inquilino, di regola |
 
 Fonte: [deQuo, dicembre 2026](https://www.dequo.it/articoli/rottura-tubo-in-condominio). Per la legge gli impianti idrici sono comuni fino al punto in cui si diramano verso le singole proprietà ([art. 1117 del codice civile](https://www.brocardi.it/codice-civile/libro-terzo/titolo-vii/capo-ii/art1117.html)).
 
@@ -68,7 +68,7 @@ In affitto, le riparazioni spettano al proprietario, tranne la piccola manutenzi
 
 "Acqua condotta" riguarda i danni fatti dall'acqua, "ricerca del guasto" il lavoro per trovare e sistemare il tubo. Tre contratti mostrano quanto cambiano:
 
-- **Nobis Casa e Noi (2026):** fino a 20.000 € per l'acqua condotta, ma al massimo 3.000 € per la ricerca e riparazione, sempre entro il 10% della somma assicurata. Franchigia di 250 € per sinistro, tubi interrati esclusi ([set informativo](https://www.nobis.it/Sites/394/WebExplorer/AreeBisogno/Privati/Casa/CasaeNoi/NCE.2022-2026.001_NOBIS%20CASA%20e%20NOI_set.pdf)).
+- **Nobis Casa e Noi (2026):** fino a 20.000 € per l'acqua condotta, ma al massimo 3.000 € per la ricerca e riparazione, sempre entro il 10% della somma assicurata. Franchigia di 250 € per sinistro; i tubi interrati sono coperti solo con un'estensione a pagamento ([set informativo](https://www.nobis.it/Sites/394/WebExplorer/AreeBisogno/Privati/Casa/CasaeNoi/NCE.2022-2026.001_NOBIS%20CASA%20e%20NOI_set.pdf)).
 - **Allianz Direct (ottobre 2026):** la garanzia comprende ricerca, riparazione, demolizione e ripristino, ma esclude i danni da umidità, stillicidio e gelo ([set informativo](https://www.allianzdirect.it/dam/documents/set-informativi/prodotti/casaefamiglia/Set-informativo-casa.pdf)).
 - **Groupama Casa Senza Confini (maggio 2026):** acqua condotta e ricerca del guasto sono facoltative e si pagano a parte ([set informativo](https://cdn.groupama.it/app/uploads/2021/08/Set-Informativo-Casa-Senza-Confini-Ed.-05-2026.pdf)).
 
@@ -84,7 +84,7 @@ Puoi chiederle se il consumo è almeno il doppio della tua media giornaliera, ca
 - niente fognatura e depurazione, se dimostri che l'acqua si è dispersa nell'ambiente;
 - la rateizzazione, e la tutela anche sulle bollette successive per almeno tre mesi.
 
-Per chiederla di nuovo il gestore può farti aspettare al massimo tre anni. Leggi anche il regolamento locale: [Acea Ato 5](https://www.aceaato5.a-acqua.it/content/dam/acea-ato5/pdf/perdite-occulte/regolamento-perdita-occulta.pdf), per esempio, non considera occulte le perdite degli apparecchi idraulici né quelle che danno macchie di umidità o allagamenti. Tieni fattura, foto e lettura del contatore del giorno della riparazione.
+Per chiederla di nuovo il gestore può farti aspettare al massimo tre anni. Leggi anche il regolamento locale: [Acea Ato 5](https://www.aceaato5.a-acqua.it/content/dam/acea-ato5/pdf/perdite-occulte/regolamento-perdita-occulta.pdf), per esempio, non considera occulte le perdite degli apparecchi idraulici né quelle che causano estese macchie di umidità in casa o allagamenti dei terreni. Tieni fattura, foto e lettura del contatore del giorno della riparazione.
 
 ## Che cosa far scrivere nel preventivo
 
@@ -98,9 +98,9 @@ Il professionista deve comunicarti il prezzo totale con le imposte o almeno il m
 
 ## Prezzi che devono insospettirti
 
-**Troppo basso al telefono.** In un'indagine della Guardia di Finanza di Brescia, i preventivi telefonici erano a volte di 50-150 € e le richieste finali di 600-1.000 €, dopo la firma di un modulo senza costi ([ANSA, aprile 2026](https://www.ansa.it/lombardia/notizie/2026/04/14/pronto-intervento-idraulico-con-truffa-interviene-la-gdf-due-indagati_8ac4f132-c5bd-4594-bdf3-fc8d9f455495.html)). Non firmare fogli senza cifre.
+**Troppo basso al telefono.** In un'indagine della Guardia di Finanza di Brescia, ancora senza condanne secondo l'articolo, i preventivi telefonici erano a volte di 50-150 € e le richieste finali di 600-1.000 €, dopo la firma di un modulo senza costi ([ANSA, aprile 2026](https://www.ansa.it/lombardia/notizie/2026/04/14/pronto-intervento-idraulico-con-truffa-interviene-la-gdf-due-indagati_8ac4f132-c5bd-4594-bdf3-fc8d9f455495.html)). Non firmare fogli senza cifre.
 
-**Troppo alto per il lavoro fatto.** Un altro [reclamo su Altroconsumo, luglio 2026](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/contestazione-intervento-idrau/69273ae5dd3d2622a4) riguarda 585,60 € per circa 40 minuti, di sera, su un tubo flessibile del frigorifero. È la versione della cliente, ma cambiare i flessibili è indicato a [15-30 €](https://expert-zoom.com/it/rivista/artigiani-per-la-casa/pronto-intervento-idraulico).
+**Troppo alto per il lavoro fatto.** Un altro [reclamo su Altroconsumo, luglio 2026](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/contestazione-intervento-idrau/69273ae5dd3d2622a4) riguarda 585,60 € per circa 40 minuti, di sera, sul tubicino del filtro di un frigorifero: 390 € di intervento, 90 € di uscita e l'IVA. È la versione della cliente, che dice di aver saputo il prezzo solo a lavoro finito.
 
 ## Quando puoi spendere meno
 

@@ -8,11 +8,12 @@ verificata: 2026-12-28
 ---
 > Molte riparazioni stanno tra 100 e 400 € ([Altroconsumo, marzo 2026](https://www.altroconsumo.it/casa-energia/caldaie-condensazione/consigli/malfunzionamenti-caldaia)); scheda elettronica e scambiatore primario possono costare di più. Se il preventivo supera metà del prezzo di una caldaia nuova, fatti quotare anche la sostituzione.
 
-## Prima di chiamare: tre casi diversi
+## Prima di chiamare: quattro casi diversi
 
-- **Odore di gas o di bruciato, fiamma anomala, fumi in casa.** Spegni, arieggia e chiama l'assistenza ([Altroconsumo](https://www.altroconsumo.it/casa-energia/caldaie-condensazione/consigli/malfunzionamenti-caldaia)). Non cercare di farla ripartire.
+- **Odore di gas.** Non usare fiamme, interruttori, campanelli o telefoni in casa. Apri le finestre, chiudi il rubinetto del gas, esci e chiama da fuori il 115 o il 112 ([Geopop, che cita i Vigili del Fuoco, febbraio 2026](https://www.geopop.it/fuga-di-gas-come-riconoscere-chi-chiamare-cosa-fare-segnali-cause-indicazioni-vigili-del-fuoco/)).
+- **Odore di bruciato, fiamma anomala, fumi in casa.** Spegni, arieggia e chiama l'assistenza; se qualcuno sta male, uscite e chiamate il 112 ([Altroconsumo](https://www.altroconsumo.it/casa-energia/caldaie-condensazione/consigli/malfunzionamenti-caldaia)). Non cercare di farla ripartire.
 - **Caldaia in blocco.** Un reset fatto come dice il manuale può bastare, e in quel caso non spendi nulla. Se il blocco ritorna, non insistere: annota il codice di errore e leggilo al telefono al tecnico.
-- **Pressione che scende.** A freddo il manometro dovrebbe segnare circa 1-1,5 bar, e sotto 0,8 la caldaia può bloccarsi. Se la pressione cala in fretta, la stessa fonte indica come cause probabili una perdita o il vaso di espansione.
+- **Pressione che scende.** A freddo il manometro dovrebbe segnare circa 1-1,5 bar, e sotto 0,8 la caldaia può bloccarsi. Se la pressione cala in fretta, Altroconsumo indica come cause probabili una perdita o il vaso di espansione.
 
 Per la ricerca di una perdita non abbiamo trovato un prezzo affidabile: dipende da quale pezzo o tubo perde. Chiedi prima il costo della diagnosi, poi quello della riparazione.
 
@@ -107,7 +108,7 @@ Una nuova caldaia a gas si può comprare, ma senza detrazioni ([Money.it, 2026](
 Per chi sostituisce l'impianto con una pompa di calore ci sono due strade alternative, non sommabili sulle stesse spese ([Altroconsumo, gennaio 2026](https://www.altroconsumo.it/casa-energia/elettricita-e-gas/news/conto-termico-30)):
 
 - **Ecobonus 2026:** detrazione del 50% per il proprietario, o titolare di altro diritto reale, sull'abitazione principale, e del 36% negli altri casi. Vale anche per i sistemi ibridi ([ENEA](https://www.efficienzaenergetica.enea.it/images/detrazioni/TABELLA_ECOBONUS_2026.pdf)). Per il 2027 il testo approvato dalla Camera il 22 dicembre 2026 conferma 50 e 36%; al 28 dicembre manca il voto finale del Senato ([LavoriPubblici](https://www.lavoripubblici.it/news/legge-bilancio-2027-approvata-camera-condono-edilizio-bonus-edilizi-39407)).
-- **Conto termico 3.0:** è un contributo del GSE, non una detrazione. Il 65% è il massimo, non la cifra garantita: per le pompe aria-acqua Altroconsumo stima il 10-20% nelle zone più calde e il 35-60% in quelle più fredde. La domanda va fatta entro 90 giorni dalla fine dei lavori, e fino a 15.000 € il pagamento è in un'unica rata.
+- **Conto termico 3.0:** è un contributo del GSE, non una detrazione. Il 65% è il massimo, non la cifra garantita: per le pompe aria-acqua Altroconsumo stima il 10-20% nelle zone più calde e il 35-60% in quelle più fredde, nei casi più favorevoli. La domanda va fatta entro 90 giorni dalla fine dei lavori, e fino a 15.000 € il pagamento è in un'unica rata.
 
 Attenzione se la caldaia è già ferma. Per l'ecobonus il vecchio impianto deve essere funzionante o riattivabile con una manutenzione, anche straordinaria ([ENEA](https://www.efficienzaenergetica.enea.it/detrazioni-fiscali/ecobonus/faq-ecobonus/d-impianti-termici-comma-347.html)). Anche il GSE chiede un impianto esistente funzionante ([GSE](https://assistenza.clienti.gse.it/csm/it/conto-termico-3-0-requisiti-dell-edificio?id=faq&amp=&numCat=1&amp=&sys_id=a9ac0456fb5a325083f3f12c6eefdc99)). Prima di farla smontare, chiedi a un tecnico una relazione sul guasto e sulla possibilità di ripararla.
 
@@ -120,6 +121,7 @@ Abbiamo confrontato le pagine citate nel testo; la verifica è del 28 dicembre 2
 ### Fonti
 
 - [Altroconsumo, malfunzionamenti della caldaia, 26 marzo 2026](https://www.altroconsumo.it/casa-energia/caldaie-condensazione/consigli/malfunzionamenti-caldaia)
+- [Geopop, che cosa fare con una fuga di gas, 25 febbraio 2026](https://www.geopop.it/fuga-di-gas-come-riconoscere-chi-chiamare-cosa-fare-segnali-cause-indicazioni-vigili-del-fuoco/)
 - [Businessonline, guasti e costi di caldaie e termosifoni, 18 novembre 2026](https://www.businessonline.it/news/caldaie-e-termosifoni-che-riscaldano-poco-tecnico-spiega-quando-sono-veri-guasti-o-si-possono-sistemare-da-soli-e-costi_n89001.html)
 - [Edilizia.com, valvola a tre vie, 30 settembre 2026](https://www.edilizia.com/guide/valvola-tre-vie-caldaia-funzionamento-sintomi-diagnosi-sostituzione/)
 - [Edilizia.com, scambiatore della caldaia, 13 settembre 2026](https://www.edilizia.com/?p=97814)

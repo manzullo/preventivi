@@ -6,7 +6,7 @@ servizio: fabbri
 lavoro: Apertura porte
 verificata: 2026-12-28
 ---
-> Di giorno i listini pubblicati online indicano 80-150 € per una porta semplice e 120-250 € per una blindata; di notte e nei festivi 150-300 €. Fatti scrivere il totale con IVA e uscita prima che il fabbro parta: "50 euro di uscita" non è il prezzo.
+> Di giorno i listini pubblicati online indicano 80-150 € per una porta semplice e 120-250 € per una blindata; di notte e nei festivi un portale indica 150-300 €. Fatti scrivere il totale con IVA e uscita prima che il fabbro parta: "50 euro di uscita" non è il prezzo.
 
 ## Sei fuori adesso: fai questo, in ordine
 
@@ -32,15 +32,15 @@ Solo Helpdone dice che l'IVA è compresa. Negli altri casi chiedilo: con l'IVA a
 
 Sul supplemento per la notte e i festivi le fonti non concordano: 20-40 € per un [fabbro di Milano](https://www.fabbro24hmilano.com/apertura-porte/), dal 20% al 50% in più per la [guida di Torino](https://www.iloveartigianato.com/quali-sono-i-prezzi-medi-per-lapertura-di-una-porta-blindata-a-torino-guida-completa/). Non esiste una tariffa uguale per tutti, quindi fattelo dire in euro.
 
-## Quanto paga davvero chi non ha chiesto il totale
+## Che cosa raccontano i clienti scontenti
 
-Abbiamo letto quindici segnalazioni su fabbri di pronto intervento pubblicate sulla bacheca reclami di Altroconsumo tra aprile 2025 e dicembre 2026: le cifre chieste vanno da 200 a 2.440 €. Sono versioni di clienti scontenti, non verificate, e non rappresentano la media.
+Abbiamo letto quindici segnalazioni su fabbri di pronto intervento pubblicate sulla bacheca reclami di Altroconsumo tra aprile 2025 e dicembre 2026: le cifre chieste vanno da 200 a [2.440 €](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/prezzo-ingiustificato-e-non-co/13c427a3a1eb55610c). Sono versioni di clienti scontenti, non verificate, e non rappresentano la media.
 
 | Cosa racconta il cliente | Conto finale |
 |---|---|
-| Blindata, sera, circa 15 minuti, nessun pezzo cambiato | [200 €, dicembre 2025](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/intervento-fabro-per-portata-b/4ce37e368de98e7e5f) |
+| Blindata, circa 15 minuti, nessun pezzo cambiato | [200 €, dicembre 2025](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/intervento-fabro-per-portata-b/4ce37e368de98e7e5f) |
 | Blindata con chiavi dentro e nessun giro di chiave, lunedì pomeriggio, meno di 5 minuti | [366 €, luglio 2026](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/apertura-porta-blindata-senza-/f5523cd362fd346d55) |
-| Porta senza mandate a Roma, sera di Capodanno | [585,60 €, gennaio 2026](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/reclamo-per-prezzo-sproporzion/2655a3b21db07b4305) |
+| Porta a Roma con le chiavi infilate dall'interno, sera del 1° gennaio | [585,60 €, gennaio 2026](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/reclamo-per-prezzo-sproporzion/2655a3b21db07b4305) |
 | Porta d'ingresso, circa 15 minuti, nessuna riparazione | [610 €, aprile 2026](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/porta-bloccata/e261a4a46c338acdcc) |
 | Serratura inceppata, sera, circa 2 minuti | [976 €, luglio 2026](https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/aprofittarsi-di-persone-in-sta/3745930d86dae11102) |
 
@@ -58,9 +58,9 @@ Di' anche se c'è una chiave infilata dall'interno e com'è fatta la chiave. Con
 
 Se la porta era solo tirata e la serratura dopo l'apertura funziona, chiedi perché andrebbe cambiata. Il cambio ha senso se il cilindro è guasto o è stato rovinato per aprire, oppure se hai perso le chiavi o te le hanno rubate.
 
-Il pezzo da solo può costare molto meno del lavoro finito. Una selezione di dicembre 2026 riporta cilindri di sicurezza da 42,92 a 127,70 € su Amazon ([Tom's Hardware](https://www.tomshw.it/altro/migliori-cilindri-di-sicurezza-per-porte-blindate)). Montati, si va dai 120-250 € del listino di Milano ai 200-500 € di [Business Online, 2025](https://www.businessonline.it/articoli/quanto-costa-cambiare-e-sostituire-serratura-di-una-porta-blindata-prezzi-medi.html): il modello pesa molto, quindi fatti scrivere marca e sigla.
+Il pezzo da solo può costare molto meno del lavoro finito. Una selezione di dicembre 2026 riporta cilindri di sicurezza da 42,92 a 127,70 € su Amazon ([Tom's Hardware](https://www.tomshw.it/altro/migliori-cilindri-di-sicurezza-per-porte-blindate)). Per il lavoro finito si va dai 120-250 € del listino di Milano ai 250-500 € che la [guida di Torino](https://www.iloveartigianato.com/quali-sono-i-prezzi-medi-per-lapertura-di-una-porta-blindata-a-torino-guida-completa/) indica per l'apertura con serratura sostituita: il modello pesa molto, quindi fatti scrivere marca e sigla.
 
-Attento al ricarico sul pezzo. Nella prova di Altroconsumo a Milano, su un box e non su una porta di casa, quattro fabbri hanno presentato conti da 125 a 439,20 € per lo stesso problema. Nel caso più caro una serratura stimata circa 25 € è stata messa in conto 341 € ([Altroconsumo, marzo 2025](https://www.altroconsumo.it/vita-privata-famiglia/servizi-e-contratti/news/costi-pronto-intervento-fabbri)). Se la porta chiude, puoi far aprire stasera e cambiare il cilindro con calma nei giorni dopo.
+Attento al ricarico sul pezzo. Nella prova di Altroconsumo a Milano, su un box e non su una porta di casa, quattro fabbri hanno presentato conti da 125 a 439,20 € per lo stesso problema. Nel caso più caro una serratura stimata circa 25 € è stata messa in conto 341 € ([Altroconsumo, marzo 2025](https://www.altroconsumo.it/vita-privata-famiglia/servizi-e-contratti/news/costi-pronto-intervento-fabbri)). Se la porta chiude e le chiavi non sono in mano ad altri, puoi far aprire stasera e cambiare il cilindro con calma nei giorni dopo.
 
 ## Le domande da fare prima che parta
 
@@ -70,15 +70,15 @@ Attento al ricarico sul pezzo. Nella prova di Altroconsumo a Milano, su un box e
 - Chi viene, e quale ditta fa la fattura? Con i siti multiservizio spesso risponde un call center che non si assume la responsabilità del lavoro.
 - Mi scrivi tutto in un messaggio adesso?
 
-La domanda sulla rinuncia conta. A novembre 2026 il Dolomiti ha raccontato di una donna in provincia di Bergamo che aveva sentito parlare di circa 50 € al telefono. Sul posto le sono stati chiesti 800 € per aprire, oppure 500 € anche rinunciando dopo i primi minuti ([il Dolomiti](https://www.ildolomiti.it/cronaca/2026/fabbro-bergamo-truffa-serratura-costi-intervento)).
+La domanda sulla rinuncia conta. A novembre 2026 il Dolomiti ha raccontato di una donna in provincia di Bergamo a cui al telefono avevano indicato circa 50 € di uscita. Sul posto le sono stati chiesti 800 € per aprire, oppure 500 € anche rinunciando dopo i primi minuti ([il Dolomiti](https://www.ildolomiti.it/cronaca/2026/fabbro-bergamo-truffa-serratura-costi-intervento)).
 
 ## Quando il prezzo non torna
 
-**Troppo basso.** Se ti dicono solo il costo dell'uscita, non hai un prezzo. In cinque delle segnalazioni lette il cliente aveva sentito "50 euro" al telefono; i conti finali vanno da 366 a 2.440 €.
+**Troppo basso.** Se ti dicono solo il costo dell'uscita, non hai un prezzo. In cinque delle segnalazioni lette il cliente aveva sentito "50 euro" al telefono, quasi sempre per la sola uscita; i conti finali vanno da 366 a 2.440 €.
 
 **Troppo alto.** Sopra i 300 €, il massimo dei listini in tabella per una semplice apertura, chiedi una spiegazione precisa prima di dire sì. Fermati anche se il fabbro risponde "dipende da quanto ci metto", vuole solo contanti o parla subito di trapanare e cambiare tutto.
 
-Se il prezzo sul posto è diverso da quello scritto, puoi non far iniziare il lavoro. Se ti minacciano o ti impediscono di andartene, chiama il 112.
+Se il prezzo sul posto è diverso da quello scritto, puoi non far iniziare il lavoro, ma l'uscita concordata può restare da pagare. Se ti minacciano o ti impediscono di andartene, chiama il 112.
 
 ## Preventivo, fattura e ripensamento
 
@@ -86,7 +86,7 @@ Quando il fabbro lavora a casa tua, prima che tu sia vincolato deve darti su car
 
 Il prezzo va indicato con le imposte o, se non si può calcolare prima, con il metodo di calcolo. Le spese aggiuntive che non ti hanno comunicato non sono dovute ([art. 49](https://miolegale.it/codici/codice-consumo/art-49/)): è la norma da citare se l'uscita o il supplemento compaiono solo alla fine.
 
-Non contare sul ripensamento per l'apertura. Se hai chiamato tu per una riparazione e hai dato il consenso espresso a iniziare, a lavoro finito perdi il diritto di recesso. Il recesso resta invece per i servizi in più e per i beni che non erano pezzi di ricambio necessari ([art. 59](https://miolegale.it/codici/codice-consumo/art-59/)). Il termine è di 14 giorni, e si allunga di 12 mesi se il professionista non ti ha informato ([Ministero delle Imprese](https://www.mimit.gov.it/it/assistenza/domande-frequenti/diritto-di-recesso-domande-frequenti-faq)).
+Non contare sul ripensamento per l'apertura. Se hai chiesto tu la visita per una riparazione urgente, il recesso è escluso. Resta invece per i servizi in più e per i beni che non erano pezzi di ricambio necessari ([art. 59](https://miolegale.it/codici/codice-consumo/art-59/)). Il termine è di 14 giorni, e si allunga di 12 mesi se il professionista non ti ha informato ([Ministero delle Imprese](https://www.mimit.gov.it/it/assistenza/domande-frequenti/diritto-di-recesso-domande-frequenti-faq)).
 
 Paga con carta e pretendi la fattura con apertura, pezzi e uscita su righe separate. Tieni anche i messaggi. Altroconsumo consiglia di segnalare le scorrettezze all'Antitrust (AGCM).
 
@@ -129,7 +129,6 @@ Abbiamo aperto le pagine elencate qui sotto il 28 dicembre 2026. I listini vengo
 - [I Love Artigianato, Torino, 12 febbraio 2026](https://www.iloveartigianato.com/quali-sono-i-prezzi-medi-per-lapertura-di-una-porta-blindata-a-torino-guida-completa/)
 - [Fabbro Milano, listino senza data](https://www.fabbro24hmilano.com/apertura-porte/)
 - [Tom's Hardware, cilindri di sicurezza, 6 dicembre 2026](https://www.tomshw.it/altro/migliori-cilindri-di-sicurezza-per-porte-blindate)
-- [Business Online, serrature di porte blindate, 5 luglio 2025](https://www.businessonline.it/articoli/quanto-costa-cambiare-e-sostituire-serratura-di-una-porta-blindata-prezzi-medi.html)
 - [Poste, Assistenza all'Abitazione, dicembre 2024](https://www.media.poste.it/8f91b287-95e0-4cfe-8baa-af6a0a035e24/web/assistenzaabitazione)
 - [TIM Protezione Casa Smart, set informativo 2026](https://www.netinsurance.it/wp-content/uploads/2026/03/Set-Informativo-TIM-Protezione-Casa-Smart.pdf)
 - [Selectra, chiavi dentro e assistenza, 17 ottobre 2026](https://selectra.net/assicurazione/attualita/porta-chiusa-fuori-chiavi-dentro-fabbro-assistenza)

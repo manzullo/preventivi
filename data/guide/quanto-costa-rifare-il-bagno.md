@@ -1,12 +1,12 @@
 ---
 slug: quanto-costa-rifare-il-bagno
 title: Quanto costa rifare il bagno, tra voci, extra, IVA e bonus
-description: Rifare tutto un bagno di 4-6 mq, tubi compresi, costa circa 8.000-17.000 € più IVA. Le voci, gli extra da farsi scrivere, quando spetta il bonus.
+description: Rifare tutto un bagno di 4-6 mq, tubi compresi, costa circa 8.000-17.000 €. Le voci, gli extra da farsi scrivere, quando spetta il bonus.
 servizio: imprese-edili
 lavoro: Ristrutturazione bagno
 verificata: 2026-12-28
 ---
-> Per rifare da capo un bagno di 4-6 mq, tubi compresi e scarichi al loro posto, la stima più recente che abbiamo trovato va da 8.000 a 17.000 € più IVA ([Edilizia.com, dicembre 2026](https://www.edilizia.com/guide/quanto-costa-ristrutturare-bagno-lavori-prezzi-preventivo-imprevisti/)). Se ti offrono molto meno, controlla per prima cosa se tubi e massetto sono compresi.
+> Per rifare da capo un bagno di 4-6 mq, tubi compresi e scarichi al loro posto, la stima più recente che abbiamo trovato va da 8.000 a 17.000 € ([Edilizia.com, dicembre 2026](https://www.edilizia.com/guide/quanto-costa-ristrutturare-bagno-lavori-prezzi-preventivo-imprevisti/)). La fonte non dice se queste fasce comprendono l'IVA: nel preventivo fattela indicare. Se ti offrono molto meno, controlla per prima cosa se tubi e massetto sono compresi.
 
 ## Perché online trovi 4.000 € e anche 15.000 €
 
@@ -14,15 +14,15 @@ Le fonti non concordano, e la differenza è troppo grande per farne una media. S
 
 | Che cosa si fa | Prezzo | Fonte |
 | --- | --- | --- |
-| Rifacimento completo, 4 mq | 8.000-13.000 € + IVA | [Edilizia.com, 2026](https://www.edilizia.com/guide/quanto-costa-ristrutturare-bagno-lavori-prezzi-preventivo-imprevisti/) |
-| Rifacimento completo, 5 mq | 9.000-15.000 € + IVA | [Edilizia.com, 2026](https://www.edilizia.com/guide/quanto-costa-ristrutturare-bagno-lavori-prezzi-preventivo-imprevisti/) |
-| Rifacimento completo, 6 mq | 10.000-17.000 € + IVA | [Edilizia.com, 2026](https://www.edilizia.com/guide/quanto-costa-ristrutturare-bagno-lavori-prezzi-preventivo-imprevisti/) |
+| Rifacimento completo, 4 mq | 8.000-13.000 €, IVA non precisata | [Edilizia.com, 2026](https://www.edilizia.com/guide/quanto-costa-ristrutturare-bagno-lavori-prezzi-preventivo-imprevisti/) |
+| Rifacimento completo, 5 mq | 9.000-15.000 €, IVA non precisata | [Edilizia.com, 2026](https://www.edilizia.com/guide/quanto-costa-ristrutturare-bagno-lavori-prezzi-preventivo-imprevisti/) |
+| Rifacimento completo, 6 mq | 10.000-17.000 €, IVA non precisata | [Edilizia.com, 2026](https://www.edilizia.com/guide/quanto-costa-ristrutturare-bagno-lavori-prezzi-preventivo-imprevisti/) |
 | Ristrutturazione completa, da 4 a 6 mq | 3.200-7.200 € | [Idealista, 2024](https://www.idealista.it/news/immobiliare/residenziale/2024/03/12/179831-quanto-costa-rifare-un-bagno-variabili-da-considerare-e-tabelle-indicative) |
-| Piastrelle, mobile, wc, bidet e box doccia nuovi, senza toccare tubi sotto il pavimento e massetto | da 4.639 a 6.959 € secondo la zona | [Leroy Merlin, 2026](https://www.leroymerlin.it/servizi/ristrutturazione-bagno/rinnova-tuo-bagno-con-senza-demolizione.html) |
+| Piastrelle a parete, mobile, wc, bidet e box doccia nuovi, pavimento posato sopra il vecchio, senza toccare tubi sotto il pavimento e massetto | da 4.639 a 6.959 € secondo la zona | [Leroy Merlin, 2026](https://www.leroymerlin.it/servizi/ristrutturazione-bagno/rinnova-tuo-bagno-con-senza-demolizione.html) |
 | Solo mobile, wc, bidet e box doccia, con posa | da 1.559 a 1.719 € secondo la zona | [Leroy Merlin, 2026](https://www.leroymerlin.it/servizi/ristrutturazione-bagno/rinnova-tuo-bagno-con-senza-demolizione.html) |
 | Vasca sostituita con doccia | da 1.849 a 2.659 € secondo la zona, senza sconti | [Leroy Merlin, ottobre 2026](https://www.leroymerlin.it/servizi/ristrutturazione-bagno/trasforma-tua-vasca-in-doccia.html) |
 
-Il confronto utile è tra la quarta e la quinta riga. Una catena chiede già 4.639-6.959 € come prezzo di partenza per un rinnovo che lascia i vecchi tubi sotto il pavimento. Per questo consideriamo le cifre di Idealista troppo basse per un rifacimento con impianti nuovi. Money.it scende ancora, a 800-3.500 € per 4 mq ([Money.it, marzo 2025](https://www.money.it/quanto-costa-rifare-un-bagno-i-costi-della-ristrutturazione)), ma nello stesso articolo riporta un preventivo con circa 7.500 € di soli impianti.
+Il confronto utile è tra la quarta e la quinta riga. Una catena chiede già 4.639-6.959 € come prezzo di partenza per un rinnovo che lascia i vecchi tubi sotto il pavimento. Per questo consideriamo le cifre di Idealista troppo basse per un rifacimento con impianti nuovi. Money.it scende ancora, a 800-3.500 € per 4 mq ([Money.it, marzo 2025](https://www.money.it/quanto-costa-rifare-un-bagno-i-costi-della-ristrutturazione)), ma nello stesso articolo riporta un preventivo con circa 7.500 € più IVA di soli impianti.
 
 ## Un bagno di 5 mq, voce per voce
 
@@ -43,9 +43,9 @@ Questo è l'esempio di calcolo pubblicato da [Edilizia.com](https://www.edilizia
 | Tecnico e coordinamento | 900 € | Edilizia.com |
 | **Totale** | **13.500 €** | somma delle voci |
 
-I listini ufficiali danno numeri più bassi. Un computo per un bagno di circa 8 mq, fatto con il prezzario dei lavori pubblici della Campania 2026, arriva a 3.783 €. Restano però fuori cinque voci, tra cui wc, piatto doccia e trasporto delle macerie, e il massetto non viene rifatto ([BibLus, dicembre 2026](https://biblus.acca.it/computo-metrico-per-la-ristrutturazione-di-un-bagno-come-si-ricavano-le-quantita-voce-per-voce/)). È un prezzario pensato per gli appalti pubblici: usalo per capire quali voci mancano, non come prezzo da pretendere.
+I conti fatti con i listini ufficiali sembrano più bassi, ma spesso non coprono tutto. Un computo per un bagno di circa 8 mq, fatto con il prezzario dei lavori pubblici della Campania 2026, arriva a 3.783 €. Restano però fuori cinque voci, tra cui wc, piatto doccia e trasporto delle macerie, e il massetto non viene rifatto ([BibLus, dicembre 2026](https://biblus.acca.it/computo-metrico-per-la-ristrutturazione-di-un-bagno-come-si-ricavano-le-quantita-voce-per-voce/)). È un prezzario pensato per gli appalti pubblici: usalo per capire quali voci mancano, non come prezzo da pretendere.
 
-Il listino della Camera di Commercio di Milano (terzo trimestre 2024) indica 49,30 € per ogni sanitario rimosso, 33 € a tonnellata per lo smaltimento dei rifiuti misti di cantiere e 38,15 € al mq per la posa di un rivestimento, senza i materiali di posa ([Cose di Casa, maggio 2025](https://www.cosedicasa.com/ristrutturare/progetti-ristrutturazione/quanto-costa-ristrutturare-69615)). Nell'esempio qui sopra la posa costa 75 € al mq (1.650 € diviso 22). Se la tua offerta è più alta, chiedi perché.
+Il listino della Camera di Commercio di Milano (terzo trimestre 2024) indica 49,30 € per ogni sanitario rimosso, trasporto escluso, 33 € a tonnellata per lo smaltimento dei rifiuti misti di cantiere e 38,15 € al mq per la posa di un rivestimento in ceramica fino a 30x60 cm, senza i materiali di posa ([Cose di Casa, maggio 2025](https://www.cosedicasa.com/ristrutturare/progetti-ristrutturazione/quanto-costa-ristrutturare-69615)). Nell'esempio qui sopra la posa costa 75 € al mq (1.650 € diviso 22). Se la tua offerta è più alta, chiedi perché.
 
 [preventivi servizio="imprese-edili" lavoro="Ristrutturazione bagno"]
 
@@ -59,25 +59,25 @@ Il listino della Camera di Commercio di Milano (terzo trimestre 2024) indica 49,
 
 ## Quando non serve demolire tutto
 
-Se tubi e scarichi sono in buono stato e non ci sono infiltrazioni, puoi cambiare solo sanitari, mobile e box, oppure solo la vasca. I prezzi sono nelle ultime tre righe della prima tabella. Prima di posare piastrelle nuove, però, fai controllare i tubi da un idraulico.
+Se tubi e scarichi sono in buono stato e non ci sono infiltrazioni, puoi cambiare solo piastrelle, sanitari, mobile e box, oppure solo la vasca. I prezzi sono nelle ultime tre righe della prima tabella. Prima di posare piastrelle nuove, però, fai controllare i tubi da un idraulico.
 
 ## CILA: il punto in cui le regole sono meno chiare
 
 Cambiare sanitari, pavimento e rivestimenti è edilizia libera: il [glossario nazionale](https://www.regione.calabria.it/website/portalmedia/2020-01/Glossario-Edilizia-Libera.pdf) comprende anche il rinnovamento dell'impianto igienico e degli scarichi. Realizzare o integrare i servizi igienici è invece manutenzione straordinaria per il [Testo unico dell'edilizia](https://www.bosettiegatti.eu/INFO/norme/statali/2001_0380.htm).
 
-Il rifacimento totale, tubi compresi, sta in mezzo. Un esperto del Sole 24 Ore ritiene probabile che serva la CILA e consiglia di chiedere al Comune ([NT+ Fisco, 2023](https://ntplusfisco.ilsole24ore.com/art/si-detrazioni-il-rifacimento-bagno-edilizia-libera-AExbH2WD)). Fallo prima di iniziare e conserva la risposta, perché la CILA mancante costa 1.000 € di sanzione. Per una pratica semplice il tecnico chiede in genere alcune centinaia di euro, più i diritti decisi dal Comune ([Cose di Casa, settembre 2026](https://www.cosedicasa.com/esperto-risponde/risposte-soluzioni/cila-scia-e-permesso-di-costruire-quando-servono-differenze-e-quanto-costano-18890)).
+Il rifacimento totale, tubi compresi, sta in mezzo. Un esperto del Sole 24 Ore ritiene probabile che sia manutenzione straordinaria, con CILA salvo regole regionali più larghe, e consiglia di chiedere al Comune ([NT+ Fisco, 2023](https://ntplusfisco.ilsole24ore.com/art/si-detrazioni-il-rifacimento-bagno-edilizia-libera-AExbH2WD)). Fallo prima di iniziare e conserva la risposta, perché la CILA mancante costa 1.000 € di sanzione, ridotta di due terzi se la presenti spontaneamente a lavori in corso. Per una pratica semplice il tecnico chiede in genere alcune centinaia di euro, più i diritti decisi dal Comune ([Cose di Casa, settembre 2026](https://www.cosedicasa.com/esperto-risponde/risposte-soluzioni/cila-scia-e-permesso-di-costruire-quando-servono-differenze-e-quanto-costano-18890)).
 
 ## Bonus: sì con i tubi, no con i soli sanitari
 
-Sostituire soltanto wc, lavabo, vasca o box doccia non dà la detrazione. La dà il rifacimento integrale dell'impianto idraulico del bagno, e in quel caso rientrano anche i sanitari nuovi: lo dice la circolare 3/E del 2016 dell'Agenzia delle Entrate ([testo commentato](https://www.finanzaefisco.com/dalle-spese-per-sostituire-la-caldaia-alla-deduzione-per-gli-interessi-passivi-dei-mutui-in-una-circolare-le-risposte-ai-quesiti-dei-caf-e-degli-operatori/)). Fa eccezione la doccia accessibile con le misure tecniche del DM 236/1989, agevolabile anche da sola ([Ediltecnico, gennaio 2026](https://ediltecnico.it/agevolazioni-box-doccia-iva-al-4-e-detrazione-50/)).
+Sostituire soltanto wc, lavabo, vasca o box doccia non dà la detrazione. La dà il rifacimento integrale dell'impianto idraulico del bagno con materiali innovativi, e in quel caso rientrano anche i sanitari nuovi: lo dice la circolare 3/E del 2016 dell'Agenzia delle Entrate ([testo commentato](https://www.finanzaefisco.com/dalle-spese-per-sostituire-la-caldaia-alla-deduzione-per-gli-interessi-passivi-dei-mutui-in-una-circolare-le-risposte-ai-quesiti-dei-caf-e-degli-operatori/)). Fa eccezione la doccia accessibile con le misure tecniche del DM 236/1989, agevolabile anche da sola se la fattura indica che le rispetta ([Ediltecnico, gennaio 2026](https://ediltecnico.it/agevolazioni-box-doccia-iva-al-4-e-detrazione-50/)).
 
 Per le spese del 2026 recuperi il 50% se sei proprietario, o hai un altro diritto reale, e il bagno è nella tua abitazione principale. Negli altri casi recuperi il 36%. Il tetto è 96.000 € per unità, in 10 quote annuali, e si paga con bonifico parlante ([Altroconsumo, giugno 2026](https://www.altroconsumo.it/soldi/730/consigli/ristrutturazione-documenti)). Per il 2027 il testo approvato dalla Camera il 22 dicembre 2026 conferma le due aliquote; al 28 dicembre manca il voto finale del Senato, atteso il 29 ([LavoriPubblici](https://www.lavoripubblici.it/news/legge-bilancio-2027-approvata-camera-condono-edilizio-bonus-edilizi-39407)).
 
 ## IVA: 10% sul lavoro, con due trappole
 
-L'impresa applica il 10%, ma sanitari e rubinetteria sono "beni significativi": hanno il 10% solo fino al valore del resto della prestazione, poi si passa al 22%. Pagano sempre il 22% il tecnico e i materiali che compri tu ([LavoriPubblici, febbraio 2026](https://www.lavoripubblici.it/news/iva-ristrutturazioni-2026-beni-significativi-10-percento-37447)).
+Per la manutenzione l'impresa applica il 10%, ma sanitari e rubinetteria sono "beni significativi": hanno il 10% solo fino al valore del resto della prestazione, poi si passa al 22%. Pagano il 22% il tecnico e, nella manutenzione, i materiali che compri tu ([LavoriPubblici, febbraio 2026](https://www.lavoripubblici.it/news/iva-ristrutturazioni-2026-beni-significativi-10-percento-37447)).
 
-Nell'esempio da 13.500 € i sanitari valgono 1.800 €, molto meno del resto, quindi restano al 10%. Se i 900 € del tecnico sono fatturati da un professionista, l'IVA è 1.260 € su 12.600 € e 198 € su 900 €. Il totale diventa 14.958 €.
+Nell'esempio da 13.500 € i sanitari valgono 1.800 €, molto meno del resto, quindi restano al 10% se li fornisce l'impresa. Se i 900 € del tecnico sono fatturati da un professionista, l'IVA è 1.260 € su 12.600 € e 198 € su 900 €. Il totale diventa 14.958 €.
 
 ## Che cosa far scrivere nel preventivo
 
@@ -98,7 +98,7 @@ Lega ogni pagamento a un lavoro che puoi vedere. Per esempio: demolizione e mace
 
 **Troppo alto:** c'è un totale a corpo senza quantità, oppure una riga "imprevisti" già inclusa e mai spiegata. Chiedi di dividerlo nelle voci della tabella e confronta voce con voce.
 
-Se trovi difetti, in un contratto d'appalto devi denunciarli entro 60 giorni dalla scoperta ([Altroconsumo, marzo 2026](https://www.altroconsumo.it/casa-energia/casa-condominio/modelli-lettere/contestazione-durante-lesecuzione-del-lavoro)).
+Se trovi difetti, scrivi subito: hai 60 giorni dalla scoperta con un contratto d'appalto, ma solo 8 con un contratto d'opera, tipico dell'artigiano che lavora in prima persona ([Altroconsumo, marzo 2026](https://www.altroconsumo.it/casa-energia/casa-condominio/modelli-lettere/contestazione-durante-lesecuzione-del-lavoro)).
 
 [citta servizio="imprese-edili" numero="12"]
 

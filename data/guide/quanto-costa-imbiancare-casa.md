@@ -39,20 +39,21 @@ Tutti i prezzi sono al mq di superficie, salvo dove è scritto altro.
 | Pittura antimuffa | 8-18 € | [Instapro, agosto 2026](https://www.instapro.it/tinteggiatura/prezzi-costo/quanto-costa-imbiancare-casa) |
 | Stuccatura di crepe e fori, in aggiunta | 2-4 € | [Abitar.it, 2026](https://www.abitar.it/costi-per-imbiancare-casa/) |
 | Rasatura, in aggiunta alla pittura | 8-15 € | [Handoo, 2026](https://www.handoo.it/guide/quanto-costa-imbiancare-casa) |
+| Rasatura a due mani, in aggiunta | 10-18 € | [Abitar.it, 2026](https://www.abitar.it/costi-per-imbiancare-casa/) |
 | Una camera di 15 mq, soffitto compreso | 250-400 € in tutto | [Handoo, 2026](https://www.handoo.it/guide/quanto-costa-imbiancare-casa) |
 | Trilocale di 90 mq | 1.500-3.000 € in tutto | [Handoo, 2026](https://www.handoo.it/guide/quanto-costa-imbiancare-casa) |
 
-Le fonti non concordano. Per una camera di 12-14 mq l'impresa Max Bassi parla di circa 550 €, più dei 250-400 € di Handoo. Per 100 mq la distanza cresce: Instapro scrive [1.000-2.500 €](https://www.instapro.it/tinteggiatura/prezzi-costo/quanto-costa-imbiancare-casa), Max Bassi [3.000-3.600 €](https://www.maxbassi.it/pages/prezzi-imbianchino-milano). Una parte della differenza nasce dalla trappola di prima: Ristrutturalo, che indica [1.000-1.800 €](https://ristrutturalo.it/tinteggiatura-prezzi-guida/), moltiplica il prezzo per i metri calpestabili. Dividendo 1.000 € per 300 mq di pareti e soffitti restano circa 3,30 € al mq, meno dei 5 € al mq che la stessa Instapro indica come minimo per una tinteggiatura standard. Non usare quella cifra come budget.
+Le fonti non concordano. Per una camera di 12-14 mq l'impresa Max Bassi parte da circa 550 €, più dei 250-400 € che Handoo indica per 15 mq. Per 100 mq la distanza cresce: Instapro scrive [1.000-2.500 €](https://www.instapro.it/tinteggiatura/prezzi-costo/quanto-costa-imbiancare-casa), Max Bassi parte da [3.000-3.600 €](https://www.maxbassi.it/pages/prezzi-imbianchino-milano). Una parte della differenza nasce dalla trappola di prima: Ristrutturalo, che indica [1.000-1.800 €](https://ristrutturalo.it/tinteggiatura-prezzi-guida/), arriva a un totale che corrisponde al suo prezzo al mq (10-18 €) moltiplicato per i metri calpestabili. Dividendo 1.000 € per 300 mq di pareti e soffitti restano circa 3,30 € al mq, meno dei 5 € al mq che la stessa Instapro indica come minimo per una tinteggiatura standard. Non usare quella cifra come budget.
 
 ### Il confronto con gli appalti pubblici
 
-Per l'idropittura lavabile il prezzario della Lombardia dà 5,08 € al mq (codice LOM261.OC.EEA.Pa06.C1234.Ca015), quello della Toscana 8,07 € (TOS26_01.F04.004.004) e quello del Veneto 21,53 € (VEN26-01.28.05.a). Le voci non descrivono lavori identici. Le abbiamo lette nella [raccolta di Quoto](https://quotoai.app/prezzi/prezzo-imbiancatura-al-mq), un sito privato, perché non siamo riusciti ad aprire quelle dei documenti ufficiali. Sono prezzi per lavori pubblici, di norma senza IVA ([così il prezzario del Centro Italia](https://sisma2016.gov.it/wp-content/uploads/2026/06/PUC26-PREMESSA-NTM.pdf)): servono a capire l'ordine di grandezza, non a pretendere lo stesso prezzo per una camera sola.
+Per l'idropittura lavabile il prezzario della Lombardia dà 5,08 € al mq (codice LOM261.OC.EEA.Pa06.C1234.Ca015), quello della Toscana 8,07 € (TOS26_01.F04.004.004) e quello del Veneto 21,53 € (VEN26-01.28.05.a). Lombardia e Veneto sono i due estremi: le altre regioni della raccolta stanno tra 7,35 e 13,12 €. Le voci non descrivono lavori identici: quella toscana, per esempio, comprende il fissativo. Le abbiamo lette nella [raccolta di Quoto](https://quotoai.app/prezzi/prezzo-imbiancatura-al-mq), un sito privato, perché non siamo riusciti ad aprire quelle dei documenti ufficiali. Sono prezzi per lavori pubblici, di norma senza IVA ([così il prezzario del Centro Italia](https://sisma2016.gov.it/wp-content/uploads/2026/06/PUC26-PREMESSA-NTM.pdf)): servono a capire l'ordine di grandezza, non a pretendere lo stesso prezzo per una camera sola.
 
 [preventivi servizio="imbianchini" lavoro="Tinteggiatura interni"]
 
 ## Cosa fa salire il conto, e di quanto
 
-- **Muri rovinati.** È la voce che pesa di più. Nella camera dell'esempio, rasare i 43,2 mq di pareti a 8-15 € al mq aggiunge circa 350-650 €. La stuccatura chiude buchi e crepe; la rasatura rifà lo strato superficiale di tutto il muro. Fatti dire quali pareti ne hanno davvero bisogno.
+- **Muri rovinati.** È la voce che pesa di più. Nella camera dell'esempio, rasare i 43,2 mq di pareti a 8-18 € al mq aggiunge circa 350-780 €. La stuccatura chiude buchi e crepe; la rasatura rifà lo strato superficiale di tutto il muro. Fatti dire quali pareti ne hanno davvero bisogno.
 - **Soffitti.** Costano 1-2 € al mq più delle pareti ([Handoo](https://www.handoo.it/guide/quanto-costa-imbiancare-casa)). Sopra i 3 metri l'aumento indicato è del 10-30% ([Instapro](https://www.instapro.it/tinteggiatura/prezzi-costo/quanto-costa-imbiancare-casa)).
 - **Casa arredata.** Spostare e coprire i mobili costa 100-250 € a forfait per [Abitar.it](https://www.abitar.it/costi-per-imbiancare-casa/), 100-500 € per [Instapro](https://www.instapro.it/tinteggiatura/prezzi-costo/quanto-costa-imbiancare-casa). Se puoi, svuota le stanze prima.
 - **Colori intensi.** Dal 15 al 25% in più del bianco, spesso perché serve la terza mano ([Abitar.it](https://www.abitar.it/costi-per-imbiancare-casa/)).
@@ -69,13 +70,13 @@ La bonifica costa 5-10 € al mq, solo sulle zone colpite ([Abitar.it](https://w
 
 ## Detrazione no, IVA al 10% sì
 
-Imbiancare il proprio appartamento è manutenzione ordinaria, e per le singole abitazioni questa non dà diritto alla detrazione ([Agenzia delle Entrate, circolare 17/E del 2023](https://www.agenziaentrate.gov.it/portale/documents/20143/5432949/10-Recupero_Patrimonio_Edilizio.pdf/7579f0b4-55fd-2b55-1b19-51c22442382e)). Cambia se la pittura completa un lavoro agevolato, come lo spostamento di un muro, o se riguarda parti comuni del condominio, come le scale ([Ediltecnico](https://ediltecnico.it/bonus-ristrutturazioni-il-caso-delle-tinteggiature-interne-ed-esterne/)).
+Imbiancare il proprio appartamento è manutenzione ordinaria, e per le singole abitazioni questa non dà diritto alla detrazione ([Agenzia delle Entrate, raccolta delle circolari 2023](https://www.agenziaentrate.gov.it/portale/documents/20143/5432949/10-Recupero_Patrimonio_Edilizio.pdf/7579f0b4-55fd-2b55-1b19-51c22442382e)). Cambia se la pittura completa un lavoro agevolato, come lo spostamento di un muro, o se riguarda parti comuni del condominio, come le scale ([Ediltecnico](https://ediltecnico.it/bonus-ristrutturazioni-il-caso-delle-tinteggiature-interne-ed-esterne/)).
 
 L'IVA scende al 10% sul lavoro dell'impresa nelle abitazioni, ma non sulla pittura che compri tu ([LavoriPubblici, febbraio 2026](https://www.lavoripubblici.it/news/iva-ristrutturazioni-2026-beni-significativi-10-percento-37447)).
 
 ## Sei in affitto: devi ridipingere quando esci?
 
-In generale no, se i muri mostrano solo l'uso normale. Il codice civile chiede di restituire la casa com'era, salvo il deterioramento dovuto all'uso previsto dal contratto ([articolo 1590](https://brocardi.it/codice-civile/libro-quarto/titolo-iii/capo-vi/sezione-i/art1590.html)). Per il Tribunale di Milano anche la necessità di ritinteggiare rientra nell'uso normale, e tocca al proprietario provare i danni ([sentenza 9637 del 2021](https://ntplusdiritto.ilsole24ore.com/art/affitto-non-c-e-danno-se-casa-viene-resa-senza-tinteggiatura-AEBpeaz)).
+In generale no, se i muri mostrano solo l'uso normale. Il codice civile chiede di restituire la casa com'era, salvo il deterioramento dovuto all'uso previsto dal contratto ([articolo 1590](https://brocardi.it/codice-civile/libro-quarto/titolo-iii/capo-vi/sezione-i/art1590.html)). Per il Tribunale di Milano anche la necessità di ritinteggiare rientra nell'uso normale, e tocca al proprietario provare i danni e l'uso scorretto, mentre l'inquilino deve mostrare di aver usato la casa normalmente ([sentenza 9637 del 2021](https://ntplusdiritto.ilsole24ore.com/art/affitto-non-c-e-danno-se-casa-viene-resa-senza-tinteggiatura-AEBpeaz)).
 
 Se il contratto ti obbliga a imbiancare, la risposta è incerta. La Cassazione ha giudicato nulla una clausola simile ([sentenza 29329 del 2019](https://www.studiocataldi.it/articoli/36444-affitto-l-inquilino-non-ha-l-obbligo-di-imbiancare-casa-a-fine-contratto.asp)), ma in base a una norma abrogata per gli affitti abitativi, e c'è chi oggi ritiene valido il patto ([Brocardi](https://brocardi.it/notizie-giuridiche/apposta-contratto-locazione-clausola-impone-conduttore-ritinteggiare/2122.html)). Controlla anche se il contratto richiama la tabella ministeriale delle spese del 2017, che mette la tinteggiatura interna a carico dell'inquilino ([allegato D](https://ance.it/wp-content/uploads/archive/28004-Allegato%20D.pdf)). Prima di pagare, o di trattenere la cauzione, fai leggere il contratto a un sindacato inquilini o a un'associazione di proprietari.
 
@@ -108,12 +109,12 @@ Abbiamo confrontato pagine aperte entro il 28 dicembre 2026. Sono prezzi pubblic
 ### Fonti
 
 - [Abitar.it, Costi per imbiancare casa](https://www.abitar.it/costi-per-imbiancare-casa/), 19 agosto 2026
-- [Handoo, Quanto costa imbiancare casa](https://www.handoo.it/guide/quanto-costa-imbiancare-casa), 19 luglio 2026
+- [Handoo, Quanto costa imbiancare casa](https://www.handoo.it/guide/quanto-costa-imbiancare-casa), 19 luglio 2026, prezzi aggiornati a ottobre
 - [Instapro, Quanto costa imbiancare casa](https://www.instapro.it/tinteggiatura/prezzi-costo/quanto-costa-imbiancare-casa), 21 agosto 2026
 - [Max Bassi, Listino imbianchino Milano](https://www.maxbassi.it/pages/prezzi-imbianchino-milano), 2026
 - [Ristrutturalo, Guida ai prezzi della tinteggiatura](https://ristrutturalo.it/tinteggiatura-prezzi-guida/), 24 novembre 2026
 - [Quoto, voci dei prezzari regionali](https://quotoai.app/prezzi/prezzo-imbiancatura-al-mq), 2026
 - [Prezzario unico cratere Centro Italia 2026, norme di misurazione](https://sisma2016.gov.it/wp-content/uploads/2026/06/PUC26-PREMESSA-NTM.pdf), giugno 2026
-- [Agenzia delle Entrate, circolare 17/E, recupero del patrimonio edilizio](https://www.agenziaentrate.gov.it/portale/documents/20143/5432949/10-Recupero_Patrimonio_Edilizio.pdf/7579f0b4-55fd-2b55-1b19-51c22442382e), 26 giugno 2023
+- [Agenzia delle Entrate, recupero del patrimonio edilizio, dalle circolari 14, 15 e 17 del 2023](https://www.agenziaentrate.gov.it/portale/documents/20143/5432949/10-Recupero_Patrimonio_Edilizio.pdf/7579f0b4-55fd-2b55-1b19-51c22442382e), 2023
 - [Decreto 16 gennaio 2017, allegato D](https://ance.it/wp-content/uploads/archive/28004-Allegato%20D.pdf), copia sul sito Ance
 - [Altroconsumo, Muffa, condensa e isolamento termico](https://www.altroconsumo.it/casa-energia/casa-condominio/consigli/isolamento-termico), gennaio 2026
